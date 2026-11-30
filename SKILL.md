@@ -173,7 +173,8 @@ z=sorted(os.path.getsize(f) for f in glob.glob(d+'/classes/*.json')); \
 print('dump', os.path.getsize(os.path.realpath(d+'/dumps/latest.json')), 'B | n', len(z), \
 'min', z[0], 'median', int(s.median(z)), 'mean', int(s.mean(z)), 'max', z[-1])"
 
-cat ~/RobloxDocs/RobloxAPI/classes/<ClassName>.json
+# Query one member. Do not read a full class file (large classes exceed 100 KB).
+# Use jq below. AgentRules projects can also use Get-RobloxApiMember.ps1 from AgentRules.
 jq '.Members[] | select(.Name == "<MemberName>")' ~/RobloxDocs/RobloxAPI/classes/<ClassName>.json
 cat ~/RobloxDocs/RobloxAPI/service-index.json
 cat ~/RobloxDocs/RobloxAPI/deprecated-index.json
@@ -212,7 +213,7 @@ If `~/RobloxDocs` does not exist, point the user to the installer's `--docs-only
 
 ### Lookup Workflow
 1. Check the matching **reference file** (Routing Table) and, when MCP is connected, `get_roblox_skill`.
-2. Check **`~/RobloxDocs/RobloxAPI/classes/<Name>.json`** (`Security`, `Capabilities`, `Tags`).
+2. Query the single member in **`~/RobloxDocs/RobloxAPI/classes/<Name>.json`** (`Security`, `Capabilities`, `Tags`) with `jq` (or `Get-RobloxApiMember.ps1` in AgentRules). Do not read the full class file.
 3. Fetch per-page markdown (`https://create.roblox.com/docs/en-us/{path}.md`) or browse `llms.txt`.
 4. For **Open Cloud / REST**, check `https://create.roblox.com/docs/cloud/llms.txt` (call via `open_cloud_invoke` from MCP — no API key needed).
 5. **Fallback**: Context7 (`resolve-library-id` → `query-docs`, or `npx ctx7@latest library "Roblox"` → `docs <id> "<question>"`).
