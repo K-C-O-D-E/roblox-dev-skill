@@ -605,3 +605,76 @@ local copy = table.clone(original)
 -- for k, v in pairs(t) do end  → for k, v in t do end
 -- name .. " scored " .. tostring(score) → `{name} scored {score}`
 ```
+
+---
+
+## Script Template
+
+When creating new scripts, use this template as a starting point (section order aligns with standard Luau layout: `Services`, `Dependencies`, `Constants`, `Types`, `State`, `Private functions`, and `Public API` for ModuleScripts or `Initialization` for Scripts and LocalScripts):
+
+```lua
+--!strict
+--[[
+	PlayerSessionScript
+	Location: ServerScriptService.Server.PlayerSessionScript (Script)   |   Runs on: server
+
+	OVERVIEW
+	This script tracks per-player event connections and disconnects them when a player leaves.
+
+	OBJECTIVE
+	This script makes sure that per-player connections do not leak after a player leaves.
+
+	FLOW
+	1. On PlayerAdded, create a connection list for the player and run setup.
+	2. On PlayerRemoving, disconnect each stored connection and clear the player entry.
+
+	API
+	None (Script entry point; ModuleScripts list each public function, field, and signal here).
+]]
+
+----- Services -----
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+----- Dependencies -----
+-- local SomeModule = require(ReplicatedStorage.Modules.SomeModule)
+
+----- Constants -----
+local MAX_VALUE = 100
+
+----- Types -----
+type PlayerData = {
+    coins: number,
+    level: number,
+    inventory: { string },
+}
+
+----- State -----
+local activeConnections: { [Player]: { RBXScriptConnection } } = {}
+
+----- Private functions -----
+local function cleanup(player: Player)
+    local connections = activeConnections[player]
+    if connections then
+        for _, connection in connections do
+            connection:Disconnect()
+        end
+        activeConnections[player] = nil
+    end
+end
+
+local function onPlayerAdded(player: Player)
+    activeConnections[player] = {}
+    -- Setup logic here
+end
+
+----- Initialization -----
+-- ModuleScripts use ----- Public API ----- instead of ----- Initialization -----
+Players.PlayerAdded:Connect(onPlayerAdded)
+Players.PlayerRemoving:Connect(cleanup)
+
+-- Handle players already in game (Studio hot-reload)
+for _, player in Players:GetPlayers() do
+    task.spawn(onPlayerAdded, player)
+end
+```

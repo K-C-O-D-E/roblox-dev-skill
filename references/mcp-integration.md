@@ -635,3 +635,113 @@ version does not reintroduce them.
 | Roblox's `rbx-*` skills are "more current than this skill" | They go deeper, and some steps in them are stale (8 of 12 large `rbx-*` skills still name `skill`, 2 call `set_active_studio`, 1 calls `ask_questions`). Verify before running. | Runs 2026-11-07 & 2026-11-23 |
 | `get_roblox_skill` and `subagent` absent from this file | Both are real and officially documented. Roblox ships 7 first-party `rbx-*` skills that partly supersede hand-rolled approaches (9 on 2026-10-29, 14 on 2026-11-05, 17 on 2026-11-07 & 2026-11-23). | Official docs + live schemas |
 | `set_active_studio` is a tool | Does not exist. Targeting is per call via `studio_id`. (Corrected in v2.7.0, kept here as a guard.) | Official docs |
+
+---
+
+## Quick Reference: MCP Pre-Flight, 39-Tool Index, `rbx-*` Routing, and Common Workflows
+
+### Mandatory MCP Pre-Flight & Built-in `rbx-*` Skill Gate
+
+**This skill is a knowledge base, not an MCP server.** It ships no tools. The tools below belong
+to **Roblox's own MCP server built into Studio** (https://create.roblox.com/docs/studio/mcp). When
+Studio MCP tools are available, run this gate automatically without waiting for the user to remind
+you:
+
+1. **Pin target & mode**: Call `list_roblox_studios` (pass `studio_id` on every call; no
+   `set_active_studio` tool exists), then `get_studio_state` (`Edit` / `Client` / `Server`).
+2. **Load Studio's built-in `rbx-*` skill first when the domain matches**: Call
+   `list_roblox_skills` → `get_roblox_skill` (`list_skills` / `skill` on older Studio hosts)
+   whenever a task involves debugging/breakpoints, profiling/heap/scene/network/device simulation,
+   streaming conversion, analytics, Open Cloud/permissions, model import, IAS migration,
+   `ConfigService`, `ProcessReceipt` audit, or unit tests. See **Built-in `rbx-*` Skill Routing**
+   below — and verify known stale `rbx-*` steps against `references/mcp-integration.md`.
+3. **Safety first**: Before the first mutation of any session, read `references/agent-safety.md`.
+   There is no dry-run and no reliable undo; confirm which place you are targeting first.
+
+### Official Roblox MCP (`Roblox_Studio` server)
+
+`create.roblox.com/docs/studio/mcp` lists **30 tools**. Studio **0.748.0.7481526** exposes **39**
+(those plus `open_cloud_invoke` and undocumented/newer generation, skill, save, capture, and
+feedback tools; full count history in `references/mcp-integration.md`). Detect what your host
+exposes rather than trusting this table.
+
+| Tool | Purpose |
+|------|---------|
+| `list_roblox_studios` | Enumerate connected Studio instances (name, `studio_id`, place ID) |
+| `get_studio_state` | Play state **and which `datamodel_type` values are currently available** |
+| `list_roblox_skills` / `get_roblox_skill` | List & load Roblox's 17 first-party `rbx-*` guides (older hosts: `list_skills` / `skill`) |
+| `create_skill` / `edit_skill` | Publish/edit a user skill (persistent on Roblox account; ask first) |
+| `execute_luau` | Run Luau in Studio at plugin privilege (`Edit`/`Client`/`Server`) — **returns result or error**; HTTP & DataStores go through MCP Permissions |
+| `open_cloud_invoke` | Call Open Cloud without an API key, gated by MCP Permissions; uploads create permanent assets (ask first) |
+| `multi_edit` | Exact-match sequential edits to **ONE** script (`Edit` datamodel only; creates if missing) |
+| `script_read` | Read script source (`LINE→CONTENT`), whole or by line range |
+| `script_search` / `script_grep` | Find scripts by name (fuzzy, ≤10) or content (≤50 matches; confirm line numbers with `script_read`) |
+| `search_game_tree` / `inspect_instance` | Explore DataModel (`datamodel_type` required) or inspect one instance's properties/attributes |
+| `subagent` | Launch a Studio-side subagent (`explore`, `screen_capture`, `unit_test` — check schema) |
+| `start_stop_play` | Start or stop playtesting |
+| `save_place` | Save open place (Ctrl+S equivalent; creates Roblox version or writes local file; **never publishes**; don't call every edit) |
+| `get_console_output` | Read Output/console logs (history capped at 512 lines; store test telemetry in attributes too) |
+| `screen_capture` | Capture viewport (`capture_id` required; `camera_position` + `look_at_position` as `[x,y,z]` arrays together) |
+| `video_capture` | Record playtest video (`Client` only; returned `Target is not reachable` in 0.748.0.7481526 — keep `screen_capture` primary) |
+| `character_navigation` | Move character to a position or instance path (`Client` only; requires walkable navmesh) |
+| `user_mouse_input` / `user_keyboard_input` | Simulate ordered mouse/keyboard actions (`Client` only) |
+| `search_asset` / `insert_asset` | Search Creator Store + Inventory; insert by asset ID |
+| `store_image` / `upload_image` | `store_image`: local png/jpg ≤5 MB → `IMAGEID_` URI. `upload_image`: HTTP(S) URLs → asset IDs |
+| `generate_mesh` / `generate_procedural_model` | Generate textured 3D mesh or attribute-driven `ProceduralModel` (accepts `attachedImageUri`, default `async: true`) |
+| `generate_material` | Generate a `MaterialVariant`; returns `BaseMaterial` + `Name` |
+| `generate_texture` | Re-texture an existing MeshPart/Model — **replaces source in place** (duplicate first) |
+| `segment_mesh` | Split a **single `MeshPart`** into ≤5 named parts (errors `SegmentRequiresSingleMeshPart` on multi-part Models) |
+| `generate_scene` | Generate models/parts in an optional bounding box; **runs the generated script in the DataModel** |
+| `generate_avatar` / `auto_setup_avatar` | Generate & upload persistent rigged R15 avatar, or rig static Model (3–5 min) |
+| `generate_animation` | Generate R15+ animation from `textPrompt` (1–30s) or upscale R6 `inputAssetId` |
+| `wait_job_finished` | Await `jobId` from `async: true`; **45 s** per-call cap for external MCP clients (loop while `status == "Running"`) |
+| `http_get` | Fetch Roblox docs **from allowlist** (`.md` or `llms.txt` only) |
+| `submit_feedback` | Send ≤4000-byte feedback on Studio/MCP tools (never include source code, PII, or credentials; respect user opt-out) |
+
+> **Core MCP constraints**: `execute_luau` accepts `Edit`/`Client`/`Server`, whereas `multi_edit`
+> accepts **`Edit` only** (stop playtest first) and `script_read` first so `old_string` matches
+> verbatim. Confirm `script_grep` lines with `script_read`. There is **no `run_as_job` tool** —
+> async is a per-tool `async: true` arg returning a `jobId`.
+
+
+### Built-in `rbx-*` Skill Routing (when Studio MCP is connected)
+
+Studio's 17 `rbx-*` skills (`list_roblox_skills` / `get_roblox_skill`) own **Studio MCP execution
+recipes**; this repo's `references/` own **`--!strict` Luau, security, architecture, and engine
+truth** (and catch stale `rbx-*` steps). Load both when a task spans both:
+
+| Task Domain | Call `get_roblox_skill(...)` | Pair with `roblox-dev-skill` Reference |
+|---|---|---|
+| Breakpoints / runtime thread inspection | `rbx-debug` | `mcp-integration.md` |
+| MicroProfiler, Luau heap, SceneAnalysis | `rbx-perf-profiling`, `rbx-luau-heap-profiling`, `rbx-scene-analysis` | `performance-optimization.md` + `mcp-integration.md` |
+| Network lag / Device UI sim / Streaming | `rbx-network-simulator`, `rbx-device-simulator-lua`, `rbx-convert-to-streaming` | `performance-optimization.md` + `mcp-integration.md` (stale-step fixes) |
+| Input Action System / `ConfigService` | `rbx-input-action-system`, `rbx-configs-experimentation` | `project-structure.md` |
+| `ProcessReceipt` audit / Analytics / Unit tests | `rbx-process-receipt-misuse`, `rbx-instrument-analytics`, `rbx-unit-test` | `monetization.md` (`BindReceiptHandler`), `luau-fundamentals.md` |
+| Open Cloud / Permissions / FBX-glTF import | `rbx-permissions`, `rbx-open-cloud-usage`, `rbx-import-asset` | `mcp-integration.md` + `agent-safety.md` + `file-formats-and-assets.md` |
+| Docs search / Custom Studio skill | `rbx-docs-search`, `rbx-create-skill` | `mcp-integration.md` |
+
+## Common Workflows
+
+### New Feature
+1. Run MCP Pre-Flight (`list_roblox_studios`, `get_studio_state`, `list_roblox_skills` / `get_roblox_skill` if domain matches — e.g. `rbx-configs-experimentation`, `rbx-input-action-system`, `rbx-instrument-analytics`)
+2. Read existing project structure (`search_game_tree`) and matching `references/*.md`
+3. Create `--!strict` ModuleScript(s) in the appropriate container (`multi_edit`)
+4. Wire up validated server/client communication if needed
+5. Test via playtest (`start_stop_play` + `get_console_output` + `execute_luau` assertions)
+
+### Debug Issue
+1. Check `list_roblox_skills` / `get_roblox_skill("rbx-debug")` when breakpoints or thread inspection are needed
+2. Read console output (`get_console_output`) and the offending script (`script_read` — confirm `script_grep` line numbers first)
+3. Inspect live state (`execute_luau` on `Server`/`Client`), then **stop playtest** (`start_stop_play`) before editing
+4. Apply minimal exact-match fix (`multi_edit` in `Edit` datamodel) and verify via playtest (`0` errors, `0` new warnings)
+
+### Concept-Image / 3D Generation & Automated Playtest
+1. Local concept image → `store_image` (≤5 MB png/jpg → `IMAGEID_`) → `generate_procedural_model` / `generate_mesh` / `generate_material` / `generate_animation` (`async: true` → loop `wait_job_finished` while `status == "Running"`, 45s per-call cap). Duplicate before `generate_texture`; pass a single `MeshPart` to `segment_mesh`.
+2. Add `--!strict` physics/gameplay scripts (`multi_edit`), then `start_stop_play` → `character_navigation` / `user_keyboard_input` / `user_mouse_input` → `execute_luau` (`Server`/`Client` attribute assertions) → `screen_capture` (keep primary; `video_capture` failed in 0.748.0.7481526) → stop playtest → `save_place` only when asked.
+
+### Code Review
+1. Read scripts in the project (`script_grep` + `script_read`)
+2. Check against Core Coding Standards above and `references/security-hardening.md`
+3. Flag security issues (client trust, exposed data) and performance issues (hot loops, part count)
+4. Suggest improvements with before/after examples
+
