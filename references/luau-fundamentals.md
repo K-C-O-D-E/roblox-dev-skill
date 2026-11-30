@@ -630,9 +630,6 @@ When creating new scripts, use this template as a starting point (section order 
 
 	API
 	None (Script entry point; ModuleScripts list each public function, field, and signal here).
-
-	REMOTES
-	None (omit this section when the script uses no remotes).
 ]]
 
 ----- Services -----
