@@ -6,7 +6,7 @@ Every factual claim a reader could act on wrongly, with how it was verified. **s
 
 | File | studio | docs | dump | source | advice | unverified | false |
 |---|---|---|---|---|---|---|---|
-| `SKILL.md` | 2 | 0 | 1 | 0 | 10 | 0 | 16 |
+| `SKILL.md` | 2 | 0 | 1 | 0 | 11 | 0 | 16 |
 | `references/agent-safety.md` | 12 | 10 | 0 | 0 | 23 | 0 | 4 |
 | `references/api-lookup.md` | 6 | 0 | 1 | 3 | 5 | 0 | 0 |
 | `references/datastore-persistence.md` | 6 | 18 | 0 | 6 | 10 | 0 | 6 |
@@ -23,7 +23,7 @@ Every factual claim a reader could act on wrongly, with how it was verified. **s
 | `references/studio-plugins-and-limits.md` | 18 | 1 | 1 | 1 | 9 | 0 | 0 |
 | `references/ui-systems.md` | 17 | 13 | 3 | 1 | 3 | 0 | 5 |
 | `references/worked-examples.md` | 22 | 9 | 3 | 1 | 23 | 3 | 1 |
-| **total** | **536** | **286** | **97** | **98** | **129** | **3** | **138** |
+| **total** | **536** | **286** | **97** | **98** | **130** | **3** | **138** |
 
 ## Verified claims
 

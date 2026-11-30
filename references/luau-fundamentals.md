@@ -614,9 +614,26 @@ When creating new scripts, use this template as a starting point (section order 
 
 ```lua
 --!strict
--- [ScriptName]
--- [Brief description of what this script does]
--- Container: [ServerScriptService/StarterPlayerScripts/ReplicatedStorage]
+--[[
+	PlayerSessionScript
+	Location: ServerScriptService.Server.PlayerSessionScript (Script)   |   Runs on: server
+
+	OVERVIEW
+	This script tracks per-player event connections and disconnects them when a player leaves.
+
+	OBJECTIVE
+	This script makes sure that per-player connections do not leak after a player leaves.
+
+	FLOW
+	1. On PlayerAdded, create a connection list for the player and run setup.
+	2. On PlayerRemoving, disconnect each stored connection and clear the player entry.
+
+	API
+	None (Script entry point; ModuleScripts list each public function, field, and signal here).
+
+	REMOTES
+	None (omit this section when the script uses no remotes).
+]]
 
 ----- Services -----
 local Players = game:GetService("Players")

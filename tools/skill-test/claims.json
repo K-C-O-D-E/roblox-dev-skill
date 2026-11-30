@@ -12897,6 +12897,16 @@
    "source": "",
    "evidence": "",
    "checked": ""
+  },
+  {
+   "id": "SKILL-102",
+   "file": "SKILL.md",
+   "quote": "Inspect `Security`, `Capabilities`, and `Tags` on every member before using it in code: reject any class or member tagged `Deprecated` or `Hidden` (check `deprecated-index.json` and `deprecated/<ClassName>.json`), and honor Script and `PluginOrOpenCloud` capability restrictions.",
+   "status": "advice",
+   "kind": "negative",
+   "source": "",
+   "evidence": "",
+   "checked": ""
   }
  ]
 }

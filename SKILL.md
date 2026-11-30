@@ -70,7 +70,7 @@ Check local pre-split API files in `~/RobloxDocs/RobloxAPI/` first. Query one me
 jq '.Members[] | select(.Name == "<MemberName>")' ~/RobloxDocs/RobloxAPI/classes/<ClassName>.json
 ```
 
-In AgentRules projects, use `Get-RobloxApiMember.ps1` from AgentRules. For obsolescence checks, live web docs (`create.roblox.com/docs`), `http_get` allowlist rules, and Context7 fallback, read `references/api-lookup.md`.
+Inspect `Security`, `Capabilities`, and `Tags` on every member before using it in code: reject any class or member tagged `Deprecated` or `Hidden` (check `deprecated-index.json` and `deprecated/<ClassName>.json`), and honor Script and `PluginOrOpenCloud` capability restrictions. In AgentRules projects, use `Get-RobloxApiMember.ps1` from AgentRules. For obsolescence checks, live web docs (`create.roblox.com/docs`), `http_get` allowlist rules, and Context7 fallback, read `references/api-lookup.md`.
 
 ---
 
