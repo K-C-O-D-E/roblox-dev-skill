@@ -70,7 +70,7 @@ The user can trigger a full knowledge update at any time by asking for one in pl
 1. **Research** — Search for latest Roblox changes since `last_updated` timestamp
    - DevForum release notes, API changelog, deprecation notices
    - Use web search for "Roblox developer updates {year}" and "Roblox API changes {month} {year}"
-   - Visit https://devforum.roblox.com/c/updates/release-notes/58
+   - Visit https://devforum.roblox.com/c/updates/release-notes/62
 2. **Compare** — Cross-check findings against existing reference files
 3. **Report** — Present findings to user with clear "what changed" summary
 4. **Discuss** — QnA with user on any decisions (add/remove/modify content)

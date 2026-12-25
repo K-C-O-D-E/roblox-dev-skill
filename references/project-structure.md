@@ -609,7 +609,7 @@ MyGame/
 ## Studio Script Sync
 
 > Full release: 2026-06-17 ("[Full Release] Studio Script Sync", Roblox staff).
-> Source: https://create.roblox.com/docs/studio/script-sync
+> Source: https://create.roblox.com/docs/scripting/sync
 
 **Studio Script Sync** enables collaborative scripting between Roblox Studio and
 external editors (VS Code, Neovim, etc.) via a real-time bidirectional file
@@ -645,15 +645,17 @@ vice versa.
 ### Quick Start
 
 ```text
-1. In Studio: File → Script Sync → Enable Script Sync
-2. Choose or create a local sync folder
-3. Open the folder in your external editor
+1. In the Explorer, right-click a folder → Script Sync → Sync with Directory…
+2. Choose or create a local directory
+3. Open the directory in your external editor
 4. Edits in either location are reflected immediately
 ```
 
-> **Tip:** Script Sync respects the same `.server.luau`, `.client.luau`, and
-> `.luau` file extensions as Rojo. Files without these extensions are treated
-> as ModuleScripts.
+> **Tip:** The extension sets the script type, and it is **not** the same as in Rojo: `.client.luau` is a
+> `Script` with the `Client` run context, and `.local.luau` is a `LocalScript`. `.server.luau`,
+> `.legacy.luau` and `.plugin.luau` are a `Script` with that run context, and `.luau` is a `ModuleScript`.
+> Script Sync ignores attributes and tags, so do not sync a script that has them. Limits: 10,000
+> scripts per top-level synced instance and 128 top-level synced instances.
 
 ---
 

@@ -141,16 +141,6 @@
       "checked": "2026-10-11, engine 0.742.0.7421053"
     },
     {
-      "id": "mcp-integration-014",
-      "file": "references/mcp-integration.md",
-      "quote": "Roblox places. Make sure to only connect clients you trust.\"* Read",
-      "status": "docs",
-      "kind": "negative",
-      "source": "Roblox/creator-docs studio/mcp.md (read 2026-10-11)",
-      "evidence": "Quoted verbatim.",
-      "checked": "2026-10-11, engine 0.742.0.7421053"
-    },
-    {
       "id": "mcp-integration-018",
       "file": "references/mcp-integration.md",
       "quote": "`script_read` | Reads a script by dot-notation path. Output is `LINE_NUMBER→LINE_CONTENT`. Reads the whole script by default; for large scripts pass `should_read_entire_file: false` with `start_line_one_indexed` + `end_line_one_indexed_inclusive`. Never creates a script.",
@@ -959,6 +949,16 @@
       "source": "Studio MCP 0.751.0.7511598",
       "evidence": "Enumerated 50 tools and 21 Roblox skills. Retrieved all 21 guides. Studio MCP guide dated Dec 18 has 33 tool rows.",
       "checked": "2026-12-24"
+    },
+    {
+      "id": "mcp-integration-vds-01",
+      "file": "references/mcp-integration.md",
+      "quote": "open in Studio, not only the place you have open. Make sure to only connect clients you trust.\"* Read",
+      "status": "docs",
+      "kind": "negative",
+      "source": "https://create.roblox.com/docs/studio/mcp (last_updated 2026-12-18)",
+      "evidence": "Quoted verbatim: \"MCP clients can read and modify content in any place you can open in Studio, not only the place you have open. Make sure to only connect clients you trust.\"",
+      "checked": "2026-12-25"
     }
   ]
 }

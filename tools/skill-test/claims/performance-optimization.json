@@ -101,16 +101,6 @@
       "checked": "2026-10-11, engine 0.742.0.7421053"
     },
     {
-      "id": "performance-optimization-006",
-      "file": "references/performance-optimization.md",
-      "quote": "`Precise` | Highest | Only when pixel-perfect collision is required",
-      "status": "docs",
-      "kind": "negative",
-      "source": "Roblox/creator-docs performance-optimization/improve.md",
-      "evidence": "Precise collision has the highest cost; docs advise reducing precise fidelity. \"Only when pixel-perfect\" is the skill's guidance on top.",
-      "checked": "2026-10-11, engine 0.742.0.7421053"
-    },
-    {
       "id": "performance-optimization-007",
       "file": "references/performance-optimization.md",
       "quote": "### ⚠️ Fidelity properties are plugin-only — a game Script cannot write them",
@@ -929,6 +919,46 @@
       "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
       "evidence": "Superseded in Studio 0.748.0.7481526: GetCollisionGeometryMemoryAsync now succeeds (FFlagSceneAnalysisCollisionGeometryMemoryEnabled=True) across Edit, Server, Client, and Actor.",
       "checked": "2026-11-23"
+    },
+    {
+      "id": "performance-optimization-vds-01",
+      "file": "references/performance-optimization.md",
+      "quote": "`PreciseConvexDecomposition` | Highest | Only when pixel-perfect collision is required",
+      "status": "dump",
+      "kind": "negative",
+      "source": "API dump 0.751.0.7511605",
+      "evidence": "Enum.CollisionFidelity items: Default, Hull, Box, PreciseConvexDecomposition = 3, Tunable = 4. MeshPart.CollisionPrecision: write PluginSecurity.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "performance-optimization-vds-02",
+      "file": "references/performance-optimization.md",
+      "quote": "`Tunable` | Variable | You set the precision with `MeshPart.CollisionPrecision` (plugin-only write)",
+      "status": "dump",
+      "kind": "negative",
+      "source": "API dump 0.751.0.7511605",
+      "evidence": "Enum.CollisionFidelity items: Default, Hull, Box, PreciseConvexDecomposition = 3, Tunable = 4. MeshPart.CollisionPrecision: write PluginSecurity.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "performance-optimization-vds-03",
+      "file": "references/performance-optimization.md",
+      "quote": "NPCs. This way, when a new NPC is required to respawn, you can simply reactivate one of the",
+      "status": "docs",
+      "kind": "fact",
+      "source": "Roblox/creator-docs performance-optimization/improve.md",
+      "evidence": "Quoted verbatim.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-collision-precise",
+      "file": "references/performance-optimization.md",
+      "quote": "| `Precise`",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "The enum item is PreciseConvexDecomposition.",
+      "checked": "2026-12-25"
     }
   ]
 }

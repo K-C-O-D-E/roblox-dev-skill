@@ -161,16 +161,6 @@
       "checked": "2026-10-11, engine 0.742.0.7421053"
     },
     {
-      "id": "security-hardening-021",
-      "file": "references/security-hardening.md",
-      "quote": "immediately leaves the game. If the trade completes but their DataStore save fails, they",
-      "status": "advice",
-      "kind": "negative",
-      "source": "",
-      "evidence": "",
-      "checked": ""
-    },
-    {
       "id": "security-hardening-022",
       "file": "references/security-hardening.md",
       "quote": "Implement error handling that **reverts all changes** if any part fails",
@@ -391,16 +381,6 @@
       "checked": "2026-12-06"
     },
     {
-      "id": "security-hardening-072",
-      "file": "references/security-hardening.md",
-      "quote": "that `Sandboxed = true` does nothing unless `Workspace.SandboxedInstanceMode` (`NotScriptable`)",
-      "status": "dump",
-      "kind": "negative",
-      "source": "0.740-0.749 API dumps + creator-docs",
-      "evidence": "Workspace.SandboxedInstanceMode is NotScriptable; Sandboxed=true has no effect until enabled in Studio Properties.",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "security-hardening-085",
       "file": "references/security-hardening.md",
       "quote": "`UseFixedSimulation`, `StreamingEnabled`). Since 0.746 a Script and a LocalScript can **read**",
@@ -549,6 +529,66 @@
       "source": "Roblox/creator-docs reference/engine/classes/GlobalDataStore.md#UpdateAsync",
       "evidence": "Omitting userIds or metadata in the UpdateAsync transform return clears existing associated IDs and metadata.",
       "checked": "2026-11-26, engine 0.748.0.7481526"
+    },
+    {
+      "id": "security-hardening-vds-01",
+      "file": "references/security-hardening.md",
+      "quote": "immediately leaves the game. If the trade completes but their DataStore save fails due to invalid",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs scripting/security/client-server-boundary.md (last_updated 2026-12-18)",
+      "evidence": "Quoted verbatim.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "security-hardening-vds-02",
+      "file": "references/security-hardening.md",
+      "quote": "Since 2026-05-13 Studio puts each asset that you insert from the Creator Store in a **sandbox**",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4634642 (Roblox Staff, 2026-05-13)",
+      "evidence": "\"when you insert an asset from the Creator Store, Studio will automatically sandbox it\"; banned capabilities LoadUnownedAsset, LoadAsset, LoadString, CapabilityControl; \"sandboxed assets will not be able to use getfenv /setfenv\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "security-hardening-vds-03",
+      "file": "references/security-hardening.md",
+      "quote": "them. It does not replace the review: the other capabilities still work, and the post names only assets",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4634642 (Roblox Staff, 2026-05-13)",
+      "evidence": "\"when you insert an asset from the Creator Store, Studio will automatically sandbox it\"; banned capabilities LoadUnownedAsset, LoadAsset, LoadString, CapabilityControl; \"sandboxed assets will not be able to use getfenv /setfenv\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "security-hardening-vds-04",
+      "file": "references/security-hardening.md",
+      "quote": "that your own `Sandboxed = true` does nothing unless `Workspace.SandboxedInstanceMode` (`NotScriptable`)",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.740-0.749 API dumps + creator-docs",
+      "evidence": "Workspace.SandboxedInstanceMode is NotScriptable; Sandboxed=true has no effect until enabled in Studio Properties.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "security-hardening-vds-05",
+      "file": "references/security-hardening.md",
+      "quote": "and Tools \"aren't fully supported\" yet;",
+      "status": "docs",
+      "kind": "fact",
+      "source": "Roblox/creator-docs projects/server-authority.md (last_updated 2026-12-18)",
+      "evidence": "The page says that tools \"aren't fully supported\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-tools-quote",
+      "file": "references/security-hardening.md",
+      "quote": "Tools are \"not fully supported\" yet",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "The page says \"aren't fully supported\".",
+      "checked": "2026-12-25"
     }
   ]
 }

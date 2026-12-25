@@ -311,16 +311,6 @@
       "checked": ""
     },
     {
-      "id": "datastore-persistence-036",
-      "file": "references/datastore-persistence.md",
-      "quote": "Last commit to its repository: June 2023; it does not use DataStore versioning or metadata",
-      "status": "source",
-      "kind": "negative",
-      "source": "GitHub API repos/Kampfkarren/Roblox",
-      "evidence": "pushed_at 2023-06-27.",
-      "checked": "2026-10-11, engine 0.742.0.7421053"
-    },
-    {
       "id": "false-datastore2-berezaa",
       "file": "references/datastore-persistence.md",
       "quote": "### DataStore2 (Berezaa)",
@@ -459,6 +449,156 @@
       "source": "Roblox/creator-docs cloud-services/data-stores/player-data-purchasing.md",
       "evidence": "Legacy DataStore2 writers must stop before migration so old servers do not overwrite or diverge from migrated ProfileStore sessions.",
       "checked": "2026-11-27, engine 0.748.0.7481526"
+    },
+    {
+      "id": "datastore-persistence-vds-01",
+      "file": "references/datastore-persistence.md",
+      "quote": "same data, so a server restart does not remove it. The data is **not durable**: each entry has a",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs cloud-services/memory-stores (index)",
+      "evidence": "\"in-memory data storage accessible from all servers in a live session\"; items \"vanish when reaching the maximum lifetime\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "datastore-persistence-vds-02",
+      "file": "references/datastore-persistence.md",
+      "quote": "`RemoveVersionAsync(key, version)` | Delete a specific version. **Deprecated**: do not use it in new code",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs reference/engine/classes/DataStore; API dump 0.751.0.7511605",
+      "evidence": "The reference and the dump mark DataStore:RemoveVersionAsync as deprecated.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "datastore-persistence-vds-03",
+      "file": "references/datastore-persistence.md",
+      "quote": "If the owner cannot pay the dues, Roblox **unpublishes** the experience (staff post, 2026-03-09)",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4504347 (Roblox Staff, 2026-03-09; update 2026-04-09)",
+      "evidence": "\"after a grace period of 2 weeks, the overage will result in Robux deductions\"; \"If overage dues cannot be repaid, the experience will be unpublished\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "datastore-persistence-vds-04",
+      "file": "references/datastore-persistence.md",
+      "quote": "the limit costs $0.12 per GB each month, and the smallest monthly budget is $0.50 USD (checked",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs cloud-services/extended-services.md (last_updated 2026-12-18)",
+      "evidence": "\"The minimum monthly budget you can set is $0.50 USD\"; Data store storage \"$0.12 / GB per month\"; only Compute has a free part (100K playtime hours).",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "datastore-persistence-vds-05",
+      "file": "references/datastore-persistence.md",
+      "quote": "2026-12-25). In Creator Hub, select the game under **Creations**, then **Extended Services**.",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs cloud-services/extended-services.md (last_updated 2026-12-18)",
+      "evidence": "\"The minimum monthly budget you can set is $0.50 USD\"; Data store storage \"$0.12 / GB per month\"; only Compute has a free part (100K playtime hours).",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "datastore-persistence-vds-06",
+      "file": "references/datastore-persistence.md",
+      "quote": "Last commit to its repository: March 2023; it does not use DataStore versioning or metadata",
+      "status": "source",
+      "kind": "negative",
+      "source": "GitHub API repos/Kampfkarren/Roblox/commits",
+      "evidence": "Newest commit on master: 2023-03-17. pushed_at 2023-06-27 is a push to a different branch.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "datastore-persistence-vds-07",
+      "file": "references/datastore-persistence.md",
+      "quote": "replacement for DataStoreService. Expect each entry to go away when its TTL ends.",
+      "status": "docs",
+      "kind": "fact",
+      "source": "Roblox/creator-docs cloud-services/memory-stores (index)",
+      "evidence": "Items are evicted after they expire.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "datastore-persistence-vds-08",
+      "file": "references/datastore-persistence.md",
+      "quote": "**100%** | Overage begins; Robux deductions start after the grace period",
+      "status": "docs",
+      "kind": "fact",
+      "source": "DevForum topic 4504347 (Roblox Staff, 2026-03-09; update 2026-04-09)",
+      "evidence": "\"after a grace period of 2 weeks, the overage will result in Robux deductions\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "datastore-persistence-vds-09",
+      "file": "references/datastore-persistence.md",
+      "quote": "**Monitoring → Data Stores** (the observability dashboard): real-time charts of the request counts",
+      "status": "docs",
+      "kind": "fact",
+      "source": "Roblox/creator-docs cloud-services/data-stores/data-stores-manager.md; observability.md",
+      "evidence": "Manager: Summary section with Total Size, Storage Limit and Est. Monthly Costs. Observability dashboard: \"real-time charts on your request counts\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "datastore-persistence-vds-10",
+      "file": "references/datastore-persistence.md",
+      "quote": "Saves on `game:BindToClose`. It does **not** listen to `PlayerRemoving`: your code must call",
+      "status": "source",
+      "kind": "fact",
+      "source": "ProfileStore.luau (official repo, version 1.0.3)",
+      "evidence": "The module connects game:BindToClose. The source has 0 PlayerRemoving connections; Profile:EndSession() starts the last save.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "datastore-persistence-vds-11",
+      "file": "references/datastore-persistence.md",
+      "quote": "**API style** | Yielding load call and listeners | Yielding session call and signals (`OnSessionEnd`, `OnSave`)",
+      "status": "source",
+      "kind": "fact",
+      "source": "ProfileStore.luau (official repo) / ProfileService.lua",
+      "evidence": "The ProfileStore source has 0 matches for \"promise\". StartSessionAsync yields and the profile has signals.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-memorystore-restart",
+      "file": "references/datastore-persistence.md",
+      "quote": "Data loss is expected on server restarts",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "All servers use the same data. Items go away when they expire, not at a server restart.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-extended-free-tier",
+      "file": "references/datastore-persistence.md",
+      "quote": "**Extended Services** free monthly tier",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "Extended Services is paid use above the default limits. Only Compute has a free part.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-profilestore-playerremoving",
+      "file": "references/datastore-persistence.md",
+      "quote": "Saves on `PlayerRemoving` and `game:BindToClose`",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "The ProfileStore source connects only BindToClose. The game must call EndSession().",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-profilestore-promise",
+      "file": "references/datastore-persistence.md",
+      "quote": "Promise/session-based",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "The ProfileStore source has 0 matches for promise.",
+      "checked": "2026-12-25"
     }
   ]
 }

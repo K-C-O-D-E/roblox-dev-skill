@@ -301,16 +301,6 @@
       "checked": "2026-12-06"
     },
     {
-      "id": "engine-release-history-210",
-      "file": "references/engine-release-history.md",
-      "quote": "`ContextActionService:BindAction()` and the related binding methods are \"not recommended for new work and planned for deprecation\" in favour of the Input Action System | **Not deprecated yet**: `BindAction` has no `Deprecated` tag in the 0.745 dump. Write new input code with IAS (`input-action-system.md`); existing CAS code keeps working",
-      "status": "docs",
-      "kind": "negative",
-      "source": "ContextActionService creator-docs (2026-10-22) + 0.745 dump",
-      "evidence": "Docs note BindAction is planned for deprecation while 0.745 dump has no Deprecated tag.",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "engine-release-history-211",
       "file": "references/engine-release-history.md",
       "quote": "*Users and scoped user IDs* page rewritten (2026-10-23): one **effective user ID** per game, group or app; \"`Player.User.Id` equals `Player.UserId`\"; scoped IDs \"have not rolled out broadly yet\" | **Not what Studio shows.** For the same account in Studio 0.745, `player.UserId` is `8935399566` and `player.User.Id` is `1237928291809` *(Studio)*, as in 0.742. No staff post in DevForum topic 4677155 since 2026-09-01 (checked 2026-10-29). See `legacy-migration.md` → *Scoped User Identifiers*",
@@ -2301,16 +2291,6 @@
       "checked": "2026-11-07, engine 0.746.0.7461269"
     },
     {
-      "id": "legacy-migration-282",
-      "file": "references/engine-release-history.md",
-      "quote": "`+MarketplaceService:GetPassOwnershipAsync(user: Player, gamePassId: int64)` → `Dictionary`, Yields, `AssetRead` capability | **Answers since 2026-11-07,** with `{ Owned, Active }` *(Studio)*; see the re-run of that date. Passing a UserId instead of the `Player` fails with \"Unable to cast value to Object\". There is no docs page. Keep `UserOwnsGamePassAsync(player.UserId, passId)` for now (`monetization.md`)",
-      "status": "studio",
-      "kind": "negative",
-      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
-      "evidence": "Script and execute_luau Server: GetPassOwnershipAsync(player, 1) = {Owned=false, Active=false}; an owned pass = {Owned=true, Active=true}; player.UserId: Unable to cast value to Object. http_get on MarketplaceService.md: no match for the name.",
-      "checked": "2026-11-07, engine 0.746.0.7461269"
-    },
-    {
       "id": "performance-optimization-039",
       "file": "references/engine-release-history.md",
       "quote": "Studio 0.742).",
@@ -2319,6 +2299,36 @@
       "source": "metadata.json 2.16.0 verified_by",
       "evidence": "As 038.",
       "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "engine-release-history-vds-01",
+      "file": "references/engine-release-history.md",
+      "quote": "**`MarketplaceService:GetPassOwnershipAsync(player, passId)`** | **Answers:** `{ Owned = false, Active = false }` for a pass not owned, `{ Owned = true, Active = true }` for an owned one. The Passes page now documents it for free trials (from 2026-12-02): `Active` is `true` during a trial too. Not run in a published game. See `monetization.md`",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs production/monetization/passes.md (last_updated 2026-12-18)",
+      "evidence": "The page documents Owned, Active, StartTime and EndTime for free trials from 2026-12-02.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "engine-release-history-vds-02",
+      "file": "references/engine-release-history.md",
+      "quote": "`ContextActionService:BindAction()` and the related binding methods \"aren't recommended for new work and are planned for deprecation\" in favour of the Input Action System | **Not deprecated yet**: `BindAction` has no `Deprecated` tag in the 0.745 dump. Write new input code with IAS (`input-action-system.md`); existing CAS code keeps working",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs reference/engine/classes/ContextActionService (last_updated 2026-12-18); API dump 0.751.0.7511605",
+      "evidence": "The reference says that the binding methods \"aren't recommended for new work and are planned for deprecation\". No Deprecated tag in the dump.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "engine-release-history-vds-03",
+      "file": "references/engine-release-history.md",
+      "quote": "`+MarketplaceService:GetPassOwnershipAsync(user: Player, gamePassId: int64)` → `Dictionary`, Yields, `AssetRead` capability | **Answers since 2026-11-07,** with `{ Owned, Active }` *(Studio)*; see the re-run of that date. Passing a UserId instead of the `Player` fails with \"Unable to cast value to Object\". The Passes page now documents it: check `Owned` before a permanent grant (`monetization.md`)",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "Script and execute_luau Server: GetPassOwnershipAsync(player, 1) = {Owned=false, Active=false}; an owned pass = {Owned=true, Active=true}; player.UserId: Unable to cast value to Object. The Passes page (last_updated 2026-12-18) documents Owned, Active, StartTime and EndTime.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
     }
   ]
 }

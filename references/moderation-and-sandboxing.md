@@ -217,6 +217,8 @@ fallback branch.
 > IDs "have not rolled out broadly yet" and adds **groups** as a third domain. See
 > [legacy-migration.md](legacy-migration.md) → *Scoped User Identifiers* for the `UserId` / `User.Id`
 > mismatch Studio still shows.
+> Re-checked 2026-12-25: staff plans **ban lists** for 2027-01-29, "before Scoped User IDs" (DevForum
+> topic 4984348). The rollout of the scoped IDs still has no date.
 
 ### What Changes
 
@@ -229,7 +231,9 @@ fallback branch.
 ### What Needs Adaptation
 
 - **Cross-game ban systems**: If you maintain a shared ban list across multiple experiences
-  using raw `UserId` values, those IDs will no longer match across games
+  using raw `UserId` values, those IDs will no longer match across games. The planned replacement is
+  a Roblox **ban list** (2027-01-29): `BanAsync` gets a `BanListIds` parameter, and one list can ban a
+  player in many games
 - **Cross-experience analytics**: Any system that correlates players across different
   experiences by `UserId` will need to use the new scoped identifier APIs
 - **Universe-wide bans via `BanAsync`**: The `ApplyToUniverse = true` flag should continue
@@ -261,9 +265,10 @@ end
 ## 5. Script Capabilities & Instance Sandboxing
 
 > ⚠️ **`Sandboxed = true` does nothing on its own.** Script capabilities are **experimental and
-> available as a client beta** (official docs, re-read 2026-10-11), and the whole system is **off by
-> default**. You must first change `Workspace.SandboxedInstanceMode` from `Default` to
-> `Experimental` in the Properties window — it is `NotScriptable`, so no script can flip it (unlike
+> available as a client beta** (official docs, re-read 2026-10-11), and your own sandboxes are **off by
+> default**. (Studio has its own sandbox for assets that you insert from the Creator Store since
+> 2026-05-13; see [security-hardening.md](security-hardening.md) §8.) You must first change
+> `Workspace.SandboxedInstanceMode` from `Default` to `Experimental` in the Properties window — it is `NotScriptable`, so no script can flip it (unlike
 > `Sandboxed` and `Capabilities`, which a script can set); only then does marking a `Model` /
 > `Folder` / `Script` as `Sandboxed` constrain anything.
 

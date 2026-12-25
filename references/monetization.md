@@ -17,12 +17,12 @@
 
 ## Overview
 
-Roblox monetization (checked 2026-10-11) consists of:
+Roblox monetization (checked 2026-12-25) consists of:
 1. **Game Passes** — One-time purchases granting permanent perks
 2. **Developer Products** — Repeatable purchases (consumables)
 3. **Transfers API** — Player-to-player Robux transfers (NEW, replaces cross-game sales)
 4. **Subscriptions** — Recurring in-experience subscriptions
-5. **Engagement-Based Payouts** — Automatic payouts based on player time
+5. **Creator Rewards** — Automatic rewards; they replaced Engagement-Based Payouts on July 24, 2025
 
 ---
 
@@ -52,13 +52,17 @@ end
 Players.PlayerAdded:Connect(onPlayerAdded)
 ```
 
-> **`GetPassOwnershipAsync` now answers, but it is undocumented.** Engine 0.743 added
-> `MarketplaceService:GetPassOwnershipAsync(player: Player, gamePassId)`. It refused until
-> 0.746.0.7461264; on 2026-11-07 (0.746.0.7461269) a server Script got `{ Owned, Active }`:
-> `false, false` for a pass the player does not own, and `true, true` for one they do. It takes a
-> `Player`: a UserId fails with `Unable to cast value to Object`. There is no docs page, so what
-> `Active` means is unknown, and it has not been run in a published game. Keep
-> `UserOwnsGamePassAsync` (it takes a UserId) for now.
+> **Free trials make "has the pass" different from "bought the pass".** Since December 2, 2026 a pass
+> can have a free trial of one game session (off by default). During a trial `UserOwnsGamePassAsync`
+> returns `true`, and `PromptGamePassPurchaseFinished` fires with `purchaseSuccess = true` at the
+> start of the trial. **No event fires when the trial ends**, so check again each time access matters.
+>
+> Before you grant permanent items, currency or saved data, call
+> `MarketplaceService:GetPassOwnershipAsync(player: Player, gamePassId)` and check `Owned`. It returns
+> `Owned` (the player bought the pass) and `Active` (a purchase or a trial gives access now, the same
+> answer as `UserOwnsGamePassAsync`), and `StartTime` / `EndTime` during a trial. The client can query
+> only the local player. It takes a `Player`: a UserId fails with `Unable to cast value to Object`
+> (measured in Studio 0.746.0.7461269).
 
 ### Developer Products
 Repeatable purchases (coins, potions, boosts).
@@ -203,7 +207,8 @@ MarketplaceService:PromptSubscriptionPurchase(player, SUBSCRIPTION_ID)
 - `Players.UserSubscriptionStatusChanged` fires only after the server re-checks, which it does when
   the purchase modal closes. A player who subscribed outside the experience must still be prompted
   (the prompt says they are already subscribed) before the event fires
-- Revenue split: same as other in-experience purchases
+- Revenue split: a price in Robux gives you 70% each month; a price in local currency gives you 70%
+  in the first month and 100% from the second month
 - Players can cancel anytime; access continues until the billing period ends
 - Use `GetUserSubscriptionDetailsAsync` for plan details (price, period)
 - Use `GetUserSubscriptionPaymentHistoryAsync` for payment audit trail
@@ -226,9 +231,9 @@ MarketplaceService:PromptSubscriptionPurchase(player, SUBSCRIPTION_ID)
 |-------------|--------|
 | Sender | Must have active **Roblox Plus** subscription |
 | Recipient | No subscription required |
-| Age | Sender and recipient: 18+ must be age checked; under 18 need a linked parental account and parental approval for **each** transfer |
+| Age | Sender and recipient: 18+ must be age checked; under 16 (under 18 in some regions) need a linked parental account and parental approval for **each** transfer (staff update, 2026-06-02) |
 | Per-transaction | 10–500 Robux (official *Robux transfers* page) |
-| Daily / monthly limit | 500 Robux per day, 1,000 per month. Asked whether this would scale by age or verification, Roblox said it is "intentionally starting with this limit" (staff FAQ, May 2026). No higher tier is documented |
+| Daily / monthly limit | 500 Robux per day and 1,000 per month. An account in good standing with 2-Step Verification has 5,000 per day and 10,000 per month (staff update, 2026-05-20) |
 | Reversibility | All transfers are **FINAL** |
 
 ### API Reference
@@ -326,9 +331,12 @@ end
 > Roblox staff, 2026-05-11).
 
 - **Publishing fee**: a one-time, refundable 1,000 Robux per game to publish to all ages
-- **Alternative**: an active Plus or Premium subscription (no per-game fee)
-- **Refunded** automatically 90 days after the game becomes eligible for Kids or Select accounts,
-  or 90 days after payment if it never does
+- **Alternative**: a Plus or Premium subscription that was active for 2 consecutive months (no per-game fee)
+- **Refunded** when the game keeps 25 highly engaged players for 60 days without moderation
+  (*Publish games and places* page, 2026-12-18). The staff post of 2026-05-11 gives a different rule: an
+  automatic refund 90 days after the game becomes eligible for Kids or Select. The page is newer
+- **Expedited review fee** (optional): a refundable 50,000 Robux per game for a faster review; you can
+  request the refund after 90 days
 - **Forfeited** only if the game is permanently removed for severe Community Standards violations
 
 ---
@@ -362,7 +370,7 @@ end
 - Game Passes within their OWN experience
 - Transfers API for in-game tipping/donations
 - Direct Robux transfers via Roblox Plus (platform-level)
-- Official Trading System (13+, for items)
+- Trade and resale of limited items by Plus or Premium subscribers (platform-level)
 - In-game currency systems using DataStores across your own games
 - Subscriptions within your experience
 
@@ -372,7 +380,7 @@ end
 
 ### Step-by-Step: Donation System
 
-1. **Publish your experience** (1,000 Robux fee or Roblox Plus subscription)
+1. **Publish your experience** (1,000 Robux fee, or 2 consecutive months of Roblox Plus or Premium)
 2. **Create a ServerScript** in ServerScriptService
 3. **Bind receipt handlers** for `RobuxTransferSender` and `RobuxTransferReceiver`
 4. **Create UI** (LocalScript) allowing Player A to select Player B and an amount (10–500)
@@ -398,7 +406,7 @@ peer-to-peer Robux transfers", and the change protects players "from fraud and e
 
 **Migration path**: Use the Transfers API (see above).
 
-> [!WARNING]
-> There is conflicting information about whether Robux earned via Transfers API is
-> eligible for DevEx. Always verify at:
+> [!NOTE]
+> **DevEx:** the 10% that your game earns from a transfer is eligible for the DevEx program. The Robux
+> that the recipient receives are not eligible (*Robux transfers* and *Roblox Plus* pages, 2026-12-18):
 > https://create.roblox.com/docs/production/monetization/robux-transfers

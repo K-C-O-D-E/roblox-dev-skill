@@ -80,7 +80,8 @@ Higher fidelity = more memory and computation.
 | `Box`               | Lowest   | Small parts, non-interactable, non-collidable   |
 | `Hull`              | Low      | Small-medium convex shapes                      |
 | `Default`           | Medium   | General purpose (decomposition)                 |
-| `Precise`           | Highest  | Only when pixel-perfect collision is required    |
+| `PreciseConvexDecomposition` | Highest | Only when pixel-perfect collision is required |
+| `Tunable`           | Variable | You set the precision with `MeshPart.CollisionPrecision` (plugin-only write) |
 
 **From docs:**
 - For **non-collidable objects**, use `Box` fidelity — collision geometry is still stored
@@ -410,7 +411,8 @@ end)
 ## 7. Object Pooling Pattern
 
 Per docs: *"Instead of destroying an NPC completely, send the NPC to a pool of inactive
-NPCs. This minimizes the amount of times characters need to be instantiated."*
+NPCs. This way, when a new NPC is required to respawn, you can simply reactivate one of the
+NPCs from the pool."*
 
 Instantiating and destroying models (especially with Humanoids or layered clothing) is
 expensive. Pool and reuse instead.
