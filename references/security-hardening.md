@@ -463,8 +463,13 @@ before loading, preventing data corruption from dual-sessions.
 Per Roblox docs: *"Third-party assets from the Creator Store (Toolbox) are a common source of
 security risks, as they can contain malicious scripts called backdoors."*
 
-Since 2026-05-13 Studio puts each asset that you insert from the Creator Store in a **sandbox**
-(staff post), except a short list of trusted assets. The sandbox blocks `LoadUnownedAsset`
+2 Roblox sources disagree about an automatic sandbox for these assets:
+- The *Third-party vulnerabilities* page (2026-12-18) gives it as a plan: "In the future, we plan to automatically sandbox all assets from the Creator Store with appropriate Capabilities."
+- A staff post says that since 2026-05-13 Studio puts each inserted Creator Store asset in a **sandbox**,
+  except a short list of trusted assets.
+
+Do not trust the sandbox alone. After you insert an asset, check that `Sandboxed` is on for each of its
+scripts. The staff post says that the sandbox blocks `LoadUnownedAsset`
 (`require(id)`, `LoadAssetAsync`), `LoadAsset`, `LoadString`, `CapabilityControl` and
 `getfenv` / `setfenv`. Studio sandboxes the scripts in the asset, not the `Model` or `Folder` around
 them. It does not replace the review, because the other capabilities still work. The post names only

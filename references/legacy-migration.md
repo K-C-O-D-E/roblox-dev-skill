@@ -187,7 +187,7 @@ end
 MarketplaceService.PromptGamePassPurchaseFinished:Connect(
     function(player: Player, passId: number, wasPurchased: boolean)
         if wasPurchased and passId == GAME_PASS_ID then
-            -- Grant benefit
+            -- Grant the session benefit. Check `Owned` before a permanent grant.
         end
     end
 )
@@ -438,8 +438,11 @@ end)
 
 ### `UserHasBadgeAsync` / `CheckUserBadgesAsync`
 
-`CheckUserBadgesAsync` is **deprecated**: use `GetUserBadgesAsync`. `UserHasBadgeAsync` is current. The
-documentation names no change of its return value, so keep it in a `pcall`.
+`CheckUserBadgesAsync` is **deprecated**: use `GetUserBadgesAsync`. `UserHasBadgeAsync` is current.
+Keep it in a `pcall`. It has 2 limits (*BadgeService* page, checked 2026-12-25):
+- **Server call:** for a user who was not in the server recently, it checks only the badges of the same
+  experience. For a different badge it returns `false` with no error.
+- **Client call:** it operates only for the local user.
 
 ---
 
@@ -463,7 +466,9 @@ documentation names no change of its return value, so keep it in a `pcall`.
 > the group's domain. When another domain reads a stored identity, store `user:ToString()`.
 >
 > **Re-checked 2026-12-25:** the page still says "have not rolled out broadly yet". Staff plans **ban
-> lists** for 2027-01-29, "before Scoped User IDs" (DevForum topic 4984348). The rollout has no date.
+> lists** for 2027-01-29, "before Scoped User IDs" (DevForum topic 4984348). Staff gives no exact date for the
+> scoped IDs. The same post says: "we will be sure to communicate updates on Scoped User IDs as we get closer to rollout in January."
+> The post does not say if this is the rollout of the ban lists or of the scoped IDs.
 
 ### What Does NOT Change
 - **Single-game DataStores**: `Player_{UserId}` pattern **still works**. No migration needed.

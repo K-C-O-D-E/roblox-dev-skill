@@ -313,31 +313,41 @@
     {
       "id": "input-action-system-vds-02",
       "file": "references/input-action-system.md",
-      "quote": "2026-04-08 (enable it in Avatar Settings), although the guide pages still say \"currently in beta\"",
+      "quote": "system built on IAS action definitions. The guide page (2026-12-18) says that it is",
       "status": "docs",
       "kind": "number",
       "source": "DevForum topics 4565267 (Roblox Staff, 2026-04-08), 4863739 (2026-09-10), 5023799 (2026-12-08), 5026502 (2026-12-10) and Roblox/creator-docs characters/character-controller-library.md",
-      "evidence": "\"we are officially releasing the Character Controller Library for use in live experiences\". The guide says: \"The CCL is currently in beta\". The 3 later posts are Studio Beta posts.",
+      "evidence": "\"we are officially releasing the Character Controller Library for use in live experiences\". The guide says: \"The CCL is currently in beta. Enable it through\" File, Beta Features, AvatarAbilities Character Controller Library. The 3 later posts are Studio Beta posts.",
       "checked": "2026-12-25"
     },
     {
       "id": "input-action-system-vds-03",
       "file": "references/input-action-system.md",
-      "quote": "(checked 2026-12-25). These parts are still a Studio beta: custom abilities (2026-09-10),",
+      "quote": "2026-04-08 releases the base library for live experiences and names only Avatar Settings.",
       "status": "docs",
-      "kind": "number",
+      "kind": "negative",
       "source": "DevForum topics 4565267 (Roblox Staff, 2026-04-08), 4863739 (2026-09-10), 5023799 (2026-12-08), 5026502 (2026-12-10) and Roblox/creator-docs characters/character-controller-library.md",
-      "evidence": "\"we are officially releasing the Character Controller Library for use in live experiences\". The guide says: \"The CCL is currently in beta\". The 3 later posts are Studio Beta posts.",
+      "evidence": "\"we are officially releasing the Character Controller Library for use in live experiences\". The guide says: \"The CCL is currently in beta. Enable it through\" File, Beta Features, AvatarAbilities Character Controller Library. The 3 later posts are Studio Beta posts.",
       "checked": "2026-12-25"
     },
     {
       "id": "input-action-system-vds-04",
       "file": "references/input-action-system.md",
+      "quote": "These parts are still a Studio beta: custom abilities (2026-09-10),",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topics 4565267 (Roblox Staff, 2026-04-08), 4863739 (2026-09-10), 5023799 (2026-12-08), 5026502 (2026-12-10) and Roblox/creator-docs characters/character-controller-library.md",
+      "evidence": "\"we are officially releasing the Character Controller Library for use in live experiences\". The guide says: \"The CCL is currently in beta. Enable it through\" File, Beta Features, AvatarAbilities Character Controller Library. The 3 later posts are Studio Beta posts.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "input-action-system-vds-05",
+      "file": "references/input-action-system.md",
       "quote": "High-Fidelity Motion (2026-12-08) and object abilities (2026-12-10).",
       "status": "docs",
       "kind": "number",
       "source": "DevForum topics 4565267 (Roblox Staff, 2026-04-08), 4863739 (2026-09-10), 5023799 (2026-12-08), 5026502 (2026-12-10) and Roblox/creator-docs characters/character-controller-library.md",
-      "evidence": "\"we are officially releasing the Character Controller Library for use in live experiences\". The guide says: \"The CCL is currently in beta\". The 3 later posts are Studio Beta posts.",
+      "evidence": "\"we are officially releasing the Character Controller Library for use in live experiences\". The guide says: \"The CCL is currently in beta. Enable it through\" File, Beta Features, AvatarAbilities Character Controller Library. The 3 later posts are Studio Beta posts.",
       "checked": "2026-12-25"
     }
   ]

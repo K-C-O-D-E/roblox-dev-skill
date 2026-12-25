@@ -1153,35 +1153,85 @@
     {
       "id": "legacy-migration-vds-04",
       "file": "references/legacy-migration.md",
-      "quote": "`CheckUserBadgesAsync` is **deprecated**: use `GetUserBadgesAsync`. `UserHasBadgeAsync` is current. The",
+      "quote": "`CheckUserBadgesAsync` is **deprecated**: use `GetUserBadgesAsync`. `UserHasBadgeAsync` is current.",
       "status": "docs",
       "kind": "negative",
       "source": "Roblox/creator-docs reference/engine/classes/BadgeService and API dump 0.751.0.7511605",
-      "evidence": "CheckUserBadgesAsync has the Deprecated tag with PreferredDescriptorName GetUserBadgesAsync. UserHasBadgeAsync has no such tag.",
+      "evidence": "CheckUserBadgesAsync has the Deprecated tag with PreferredDescriptorName GetUserBadgesAsync. UserHasBadgeAsync has no such tag. \"If the requested badge ID is not associated with the requesting experience and the target user has not recently been in the server, the method behaves as if the badge is not owned.\"",
       "checked": "2026-12-25"
     },
     {
       "id": "legacy-migration-vds-05",
       "file": "references/legacy-migration.md",
-      "quote": "**Re-checked 2026-12-25:** the page still says \"have not rolled out broadly yet\". Staff plans **ban",
+      "quote": "Keep it in a `pcall`. It has 2 limits (*BadgeService* page, checked 2026-12-25):",
       "status": "docs",
       "kind": "number",
-      "source": "DevForum topic 4984348 (Roblox Staff, November 2026)",
-      "evidence": "\"planning to launch ban lists on January 29th, 2027 before Scoped User IDs\". BanAsync receives an optional BanListIds parameter.",
+      "source": "Roblox/creator-docs reference/engine/classes/BadgeService and API dump 0.751.0.7511605",
+      "evidence": "CheckUserBadgesAsync has the Deprecated tag with PreferredDescriptorName GetUserBadgesAsync. UserHasBadgeAsync has no such tag. \"If the requested badge ID is not associated with the requesting experience and the target user has not recently been in the server, the method behaves as if the badge is not owned.\"",
       "checked": "2026-12-25"
     },
     {
       "id": "legacy-migration-vds-06",
       "file": "references/legacy-migration.md",
-      "quote": "lists** for 2027-01-29, \"before Scoped User IDs\" (DevForum topic 4984348). The rollout has no date.",
+      "quote": "**Server call:** for a user who was not in the server recently, it checks only the badges of the same",
       "status": "docs",
-      "kind": "number",
-      "source": "DevForum topic 4984348 (Roblox Staff, November 2026)",
-      "evidence": "\"planning to launch ban lists on January 29th, 2027 before Scoped User IDs\". BanAsync receives an optional BanListIds parameter.",
+      "kind": "negative",
+      "source": "Roblox/creator-docs reference/engine/classes/BadgeService and API dump 0.751.0.7511605",
+      "evidence": "CheckUserBadgesAsync has the Deprecated tag with PreferredDescriptorName GetUserBadgesAsync. UserHasBadgeAsync has no such tag. \"If the requested badge ID is not associated with the requesting experience and the target user has not recently been in the server, the method behaves as if the badge is not owned.\"",
       "checked": "2026-12-25"
     },
     {
       "id": "legacy-migration-vds-07",
+      "file": "references/legacy-migration.md",
+      "quote": "experience. For a different badge it returns `false` with no error.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs reference/engine/classes/BadgeService and API dump 0.751.0.7511605",
+      "evidence": "CheckUserBadgesAsync has the Deprecated tag with PreferredDescriptorName GetUserBadgesAsync. UserHasBadgeAsync has no such tag. \"If the requested badge ID is not associated with the requesting experience and the target user has not recently been in the server, the method behaves as if the badge is not owned.\"",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "legacy-migration-vds-08",
+      "file": "references/legacy-migration.md",
+      "quote": "**Client call:** it operates only for the local user.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs reference/engine/classes/BadgeService and API dump 0.751.0.7511605",
+      "evidence": "CheckUserBadgesAsync has the Deprecated tag with PreferredDescriptorName GetUserBadgesAsync. UserHasBadgeAsync has no such tag. \"If the requested badge ID is not associated with the requesting experience and the target user has not recently been in the server, the method behaves as if the badge is not owned.\"",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "legacy-migration-vds-09",
+      "file": "references/legacy-migration.md",
+      "quote": "**Re-checked 2026-12-25:** the page still says \"have not rolled out broadly yet\". Staff plans **ban",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4984348 (Roblox Staff, November 2026)",
+      "evidence": "\"planning to launch ban lists on January 29th, 2027 before Scoped User IDs\". \"we will be sure to communicate updates on Scoped User IDs as we get closer to rollout in January.\" BanAsync receives an optional BanListIds parameter.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "legacy-migration-vds-10",
+      "file": "references/legacy-migration.md",
+      "quote": "lists** for 2027-01-29, \"before Scoped User IDs\" (DevForum topic 4984348). Staff gives no exact date for the",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4984348 (Roblox Staff, November 2026)",
+      "evidence": "\"planning to launch ban lists on January 29th, 2027 before Scoped User IDs\". \"we will be sure to communicate updates on Scoped User IDs as we get closer to rollout in January.\" BanAsync receives an optional BanListIds parameter.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "legacy-migration-vds-11",
+      "file": "references/legacy-migration.md",
+      "quote": "The post does not say if this is the rollout of the ban lists or of the scoped IDs.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4984348 (Roblox Staff, November 2026)",
+      "evidence": "\"planning to launch ban lists on January 29th, 2027 before Scoped User IDs\". \"we will be sure to communicate updates on Scoped User IDs as we get closer to rollout in January.\" BanAsync receives an optional BanListIds parameter.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "legacy-migration-vds-12",
       "file": "references/legacy-migration.md",
       "quote": "Scoped and global IDs do not collide: \"A scoped user ID does not collide with any existing global user ID\"",
       "status": "docs",
@@ -1191,7 +1241,7 @@
       "checked": "2026-12-25"
     },
     {
-      "id": "legacy-migration-vds-08",
+      "id": "legacy-migration-vds-13",
       "file": "references/legacy-migration.md",
       "quote": "(official *Users and scoped user IDs* page, checked 2026-12-25)",
       "status": "docs",
@@ -1201,17 +1251,17 @@
       "checked": "2026-12-25"
     },
     {
-      "id": "legacy-migration-vds-09",
+      "id": "legacy-migration-vds-14",
       "file": "references/legacy-migration.md",
       "quote": "**Ban lists** | 2027-01-29, before the scoped IDs (staff post, November 2026) | One list bans a player in many games. `BanAsync` receives a `BanListIds` parameter",
       "status": "docs",
       "kind": "number",
       "source": "DevForum topic 4984348 (Roblox Staff, November 2026)",
-      "evidence": "\"planning to launch ban lists on January 29th, 2027 before Scoped User IDs\". BanAsync receives an optional BanListIds parameter.",
+      "evidence": "\"planning to launch ban lists on January 29th, 2027 before Scoped User IDs\". \"we will be sure to communicate updates on Scoped User IDs as we get closer to rollout in January.\" BanAsync receives an optional BanListIds parameter.",
       "checked": "2026-12-25"
     },
     {
-      "id": "legacy-migration-vds-10",
+      "id": "legacy-migration-vds-15",
       "file": "references/legacy-migration.md",
       "quote": "1,000 Robux fee per game to publish to all ages. The alternative is 2 consecutive months of a Plus/Premium subscription (rollout",
       "status": "docs",
@@ -1221,7 +1271,7 @@
       "checked": "2026-12-25"
     },
     {
-      "id": "legacy-migration-vds-11",
+      "id": "legacy-migration-vds-16",
       "file": "references/legacy-migration.md",
       "quote": "Call this on the server. A failed call does not mean \"not owned\": treat it as unknown.",
       "status": "docs",
@@ -1231,7 +1281,7 @@
       "checked": "2026-12-25"
     },
     {
-      "id": "legacy-migration-vds-12",
+      "id": "legacy-migration-vds-17",
       "file": "references/legacy-migration.md",
       "quote": "Generic assets | `MarketplaceService:PlayerOwnsAssetAsync(player, assetId)` on the server, or Open Cloud `GET /cloud/v2/users/{userId}/inventory-items`",
       "status": "docs",
@@ -1241,13 +1291,23 @@
       "checked": "2026-12-25"
     },
     {
-      "id": "legacy-migration-vds-13",
+      "id": "legacy-migration-vds-18",
       "file": "references/legacy-migration.md",
       "quote": "deprecated (use GetUserBadgesAsync)",
       "status": "dump",
       "kind": "fact",
       "source": "API dump 0.751.0.7511605",
       "evidence": "CheckUserBadgesAsync has the Deprecated tag.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "legacy-migration-vds-19",
+      "file": "references/legacy-migration.md",
+      "quote": "Grant the session benefit. Check `Owned` before a permanent grant.",
+      "status": "docs",
+      "kind": "fact",
+      "source": "Roblox/creator-docs production/monetization/passes.md (last_updated 2026-12-18)",
+      "evidence": "The page documents Owned, Active, StartTime and EndTime for free trials from 2026-12-02.",
       "checked": "2026-12-25"
     },
     {
@@ -1268,6 +1328,16 @@
       "kind": "regression",
       "source": "",
       "evidence": "The body of the staff post names PlayerOwnsAssetAsync on the server and the Open Cloud Inventory API.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-badge-return",
+      "file": "references/legacy-migration.md",
+      "quote": "Modified return behavior. Check current documentation for updated return values",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "The BadgeService page names no modified return value. It gives 2 limits of UserHasBadgeAsync.",
       "checked": "2026-12-25"
     }
   ]

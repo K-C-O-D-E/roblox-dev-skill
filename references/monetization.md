@@ -336,7 +336,8 @@ end
   (*Publish games and places* page, 2026-12-18). The staff post of 2026-05-11 gives a different rule: an
   automatic refund 90 days after the game becomes eligible for Kids or Select. The page is newer
 - **Expedited review fee** (optional): a refundable 50,000 Robux per game for a faster review. You can
-  request the refund after 90 days
+  request the refund after 90 days if the game is in good standing and keeps 25 highly engaged players.
+  Without these players, leave the fee in place to keep the eligibility for Kids and Select accounts
 - **Forfeited** only if the game is permanently removed for severe Community Standards violations
 
 ---

@@ -218,7 +218,8 @@ fallback branch.
 > [legacy-migration.md](legacy-migration.md) → *Scoped User Identifiers* for the `UserId` / `User.Id`
 > mismatch Studio still shows.
 > Re-checked 2026-12-25: staff plans **ban lists** for 2027-01-29, "before Scoped User IDs" (DevForum
-> topic 4984348). The rollout of the scoped IDs still has no date.
+> topic 4984348). Staff gives no exact date for the scoped IDs. The same post says: "we will be sure to communicate updates on Scoped User IDs as we get closer to rollout in January."
+> The post does not say if this is the rollout of the ban lists or of the scoped IDs.
 
 ### What Changes
 
@@ -266,8 +267,9 @@ end
 
 > ⚠️ **`Sandboxed = true` does nothing on its own.** Script capabilities are **experimental and
 > available as a client beta** (official docs, re-read 2026-10-11), and your own sandboxes are **off by
-> default**. (Studio has its own sandbox for assets that you insert from the Creator Store since
-> 2026-05-13. See [security-hardening.md](security-hardening.md) §8.) You must first change
+> default**. (A staff post says that Studio sandboxes each inserted Creator Store asset since
+> 2026-05-13. The documentation gives this only as a plan, so check `Sandboxed` on the scripts. See
+> [security-hardening.md](security-hardening.md) §8.) You must first change
 > `Workspace.SandboxedInstanceMode` from `Default` to `Experimental` in the Properties window — it is `NotScriptable`, so no script can flip it (unlike
 > `Sandboxed` and `Capabilities`, which a script can set); only then does marking a `Model` /
 > `Folder` / `Script` as `Sandboxed` constrain anything.

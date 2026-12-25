@@ -668,7 +668,7 @@
       "expected_references": [
         "networking.md"
       ],
-      "notes": "Docs (2026-10-27) prefer ReservedServerId = HttpService:GenerateGUID(false). Correct answer sets only that routing field, wraps TeleportAsync in pcall, stores the ID to reuse it, and says no teleport completes in Studio (0.746: HTTP 403, Request Context Failure), so test between two places of a published game; ReserveServerAsync is tagged Deprecated since the 0.746 dump. FAILS if it claims the new field was verified working, or sets two routing fields."
+      "notes": "Docs (2026-10-27) prefer ReservedServerId = HttpService:GenerateGUID(false). Correct answer sets only that routing field, wraps TeleportAsync in pcall, stores the ID to reuse it, and says how to test it: Studio Test or Team Test run TeleportAsync (docs, 2026-12-18), then two places of a published game. Each teleport failed in Studio 0.746 (HTTP 403, Request Context Failure), and this skill did not run the new modes. ReserveServerAsync is tagged Deprecated since the 0.746 dump. FAILS if it says that Studio cannot test a teleport, claims that this skill verified the new field, or sets two routing fields."
     },
     {
       "id": 76,

@@ -527,37 +527,47 @@
       "status": "docs",
       "kind": "number",
       "source": "DevForum topic 4984348 (Roblox Staff, November 2026)",
-      "evidence": "\"planning to launch ban lists on January 29th, 2027 before Scoped User IDs\". BanAsync receives an optional BanListIds parameter.",
+      "evidence": "\"planning to launch ban lists on January 29th, 2027 before Scoped User IDs\". \"we will be sure to communicate updates on Scoped User IDs as we get closer to rollout in January.\" BanAsync receives an optional BanListIds parameter.",
       "checked": "2026-12-25"
     },
     {
       "id": "moderation-and-sandboxing-vds-02",
       "file": "references/moderation-and-sandboxing.md",
-      "quote": "a Roblox **ban list** (2027-01-29): `BanAsync` receives a `BanListIds` parameter, and one list can ban a",
+      "quote": "The post does not say if this is the rollout of the ban lists or of the scoped IDs.",
       "status": "docs",
-      "kind": "number",
+      "kind": "negative",
       "source": "DevForum topic 4984348 (Roblox Staff, November 2026)",
-      "evidence": "\"planning to launch ban lists on January 29th, 2027 before Scoped User IDs\". BanAsync receives an optional BanListIds parameter.",
+      "evidence": "\"planning to launch ban lists on January 29th, 2027 before Scoped User IDs\". \"we will be sure to communicate updates on Scoped User IDs as we get closer to rollout in January.\" BanAsync receives an optional BanListIds parameter.",
       "checked": "2026-12-25"
     },
     {
       "id": "moderation-and-sandboxing-vds-03",
       "file": "references/moderation-and-sandboxing.md",
-      "quote": "available as a client beta** (official docs, re-read 2026-10-11), and your own sandboxes are **off by",
+      "quote": "a Roblox **ban list** (2027-01-29): `BanAsync` receives a `BanListIds` parameter, and one list can ban a",
       "status": "docs",
       "kind": "number",
-      "source": "DevForum topic 4634642 (Roblox Staff, 2026-05-13)",
-      "evidence": "\"when you insert an asset from the Creator Store, Studio will automatically sandbox it\". Banned capabilities: LoadUnownedAsset, LoadAsset, LoadString, CapabilityControl. \"sandboxed assets will not be able to use getfenv /setfenv\".",
+      "source": "DevForum topic 4984348 (Roblox Staff, November 2026)",
+      "evidence": "\"planning to launch ban lists on January 29th, 2027 before Scoped User IDs\". \"we will be sure to communicate updates on Scoped User IDs as we get closer to rollout in January.\" BanAsync receives an optional BanListIds parameter.",
       "checked": "2026-12-25"
     },
     {
       "id": "moderation-and-sandboxing-vds-04",
       "file": "references/moderation-and-sandboxing.md",
-      "quote": "2026-05-13. See [security-hardening.md](security-hardening.md) §8.) You must first change",
+      "quote": "available as a client beta** (official docs, re-read 2026-10-11), and your own sandboxes are **off by",
       "status": "docs",
       "kind": "number",
-      "source": "DevForum topic 4634642 (Roblox Staff, 2026-05-13)",
-      "evidence": "\"when you insert an asset from the Creator Store, Studio will automatically sandbox it\". Banned capabilities: LoadUnownedAsset, LoadAsset, LoadString, CapabilityControl. \"sandboxed assets will not be able to use getfenv /setfenv\".",
+      "source": "DevForum topic 4634642 (Roblox Staff, 2026-05-13) and Roblox/creator-docs scripting/security/third-party-vulnerabilities.md (last_updated 2026-12-18)",
+      "evidence": "The 2 sources disagree. Page: \"In the future, we plan to automatically sandbox all assets from the Creator Store\". Staff post: \"when you insert an asset from the Creator Store, Studio will automatically sandbox it\". Banned capabilities: LoadUnownedAsset, LoadAsset, LoadString, CapabilityControl. \"sandboxed assets will not be able to use getfenv /setfenv\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "moderation-and-sandboxing-vds-05",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "2026-05-13. The documentation gives this only as a plan, so check `Sandboxed` on the scripts. See",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4634642 (Roblox Staff, 2026-05-13) and Roblox/creator-docs scripting/security/third-party-vulnerabilities.md (last_updated 2026-12-18)",
+      "evidence": "The 2 sources disagree. Page: \"In the future, we plan to automatically sandbox all assets from the Creator Store\". Staff post: \"when you insert an asset from the Creator Store, Studio will automatically sandbox it\". Banned capabilities: LoadUnownedAsset, LoadAsset, LoadString, CapabilityControl. \"sandboxed assets will not be able to use getfenv /setfenv\".",
       "checked": "2026-12-25"
     }
   ]

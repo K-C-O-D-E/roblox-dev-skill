@@ -543,25 +543,35 @@
     {
       "id": "security-hardening-vds-06",
       "file": "references/security-hardening.md",
-      "quote": "Since 2026-05-13 Studio puts each asset that you insert from the Creator Store in a **sandbox**",
+      "quote": "The *Third-party vulnerabilities* page (2026-12-18) gives it as a plan",
       "status": "docs",
       "kind": "number",
-      "source": "DevForum topic 4634642 (Roblox Staff, 2026-05-13)",
-      "evidence": "\"when you insert an asset from the Creator Store, Studio will automatically sandbox it\". Banned capabilities: LoadUnownedAsset, LoadAsset, LoadString, CapabilityControl. \"sandboxed assets will not be able to use getfenv /setfenv\".",
+      "source": "DevForum topic 4634642 (Roblox Staff, 2026-05-13) and Roblox/creator-docs scripting/security/third-party-vulnerabilities.md (last_updated 2026-12-18)",
+      "evidence": "The 2 sources disagree. Page: \"In the future, we plan to automatically sandbox all assets from the Creator Store\". Staff post: \"when you insert an asset from the Creator Store, Studio will automatically sandbox it\". Banned capabilities: LoadUnownedAsset, LoadAsset, LoadString, CapabilityControl. \"sandboxed assets will not be able to use getfenv /setfenv\".",
       "checked": "2026-12-25"
     },
     {
       "id": "security-hardening-vds-07",
       "file": "references/security-hardening.md",
-      "quote": "them. It does not replace the review, because the other capabilities still work. The post names only",
+      "quote": "A staff post says that since 2026-05-13 Studio puts each inserted Creator Store asset in a **sandbox**,",
       "status": "docs",
-      "kind": "negative",
-      "source": "DevForum topic 4634642 (Roblox Staff, 2026-05-13)",
-      "evidence": "\"when you insert an asset from the Creator Store, Studio will automatically sandbox it\". Banned capabilities: LoadUnownedAsset, LoadAsset, LoadString, CapabilityControl. \"sandboxed assets will not be able to use getfenv /setfenv\".",
+      "kind": "number",
+      "source": "DevForum topic 4634642 (Roblox Staff, 2026-05-13) and Roblox/creator-docs scripting/security/third-party-vulnerabilities.md (last_updated 2026-12-18)",
+      "evidence": "The 2 sources disagree. Page: \"In the future, we plan to automatically sandbox all assets from the Creator Store\". Staff post: \"when you insert an asset from the Creator Store, Studio will automatically sandbox it\". Banned capabilities: LoadUnownedAsset, LoadAsset, LoadString, CapabilityControl. \"sandboxed assets will not be able to use getfenv /setfenv\".",
       "checked": "2026-12-25"
     },
     {
       "id": "security-hardening-vds-08",
+      "file": "references/security-hardening.md",
+      "quote": "them. It does not replace the review, because the other capabilities still work. The post names only",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4634642 (Roblox Staff, 2026-05-13) and Roblox/creator-docs scripting/security/third-party-vulnerabilities.md (last_updated 2026-12-18)",
+      "evidence": "The 2 sources disagree. Page: \"In the future, we plan to automatically sandbox all assets from the Creator Store\". Staff post: \"when you insert an asset from the Creator Store, Studio will automatically sandbox it\". Banned capabilities: LoadUnownedAsset, LoadAsset, LoadString, CapabilityControl. \"sandboxed assets will not be able to use getfenv /setfenv\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "security-hardening-vds-09",
       "file": "references/security-hardening.md",
       "quote": "Your `Sandboxed = true` does nothing unless `Workspace.SandboxedInstanceMode` (`NotScriptable`)",
       "status": "dump",
@@ -571,7 +581,7 @@
       "checked": "2026-12-06"
     },
     {
-      "id": "security-hardening-vds-09",
+      "id": "security-hardening-vds-10",
       "file": "references/security-hardening.md",
       "quote": "and Tools \"aren't fully supported\" yet.",
       "status": "docs",

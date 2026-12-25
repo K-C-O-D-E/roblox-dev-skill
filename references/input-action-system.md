@@ -199,9 +199,11 @@ valid member of "Enum.KeyCode"`).
 IAS underpins two newer systems:
 
 - **Character Controller Library:** A modular, customizable character movement
-  system built on IAS action definitions. Roblox staff released it for live experiences on
-  2026-04-08 (enable it in Avatar Settings), although the guide pages still say "currently in beta"
-  (checked 2026-12-25). These parts are still a Studio beta: custom abilities (2026-09-10),
+  system built on IAS action definitions. The guide page (2026-12-18) says that it is
+  "currently in beta" and gives 2 steps. First enable **AvatarAbilities Character Controller Library**
+  under **File**, then **Beta Features**. Then select the library in Avatar Settings. A staff post of
+  2026-04-08 releases the base library for live experiences and names only Avatar Settings.
+  These parts are still a Studio beta: custom abilities (2026-09-10),
   High-Fidelity Motion (2026-12-08) and object abilities (2026-12-10).
 - **Server Authority:** Moves character state validation to the server; fully released
   2026-07-09, and its official setup requires `PlayerScriptsUseInputActionSystem` to be enabled
