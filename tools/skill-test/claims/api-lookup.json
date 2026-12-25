@@ -1,0 +1,154 @@
+{
+  "claims": [
+    {
+      "id": "API-LOOKUP-023",
+      "file": "references/api-lookup.md",
+      "quote": "**Always check local files first** — they are pre-split and require no network.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "API-LOOKUP-026",
+      "file": "references/api-lookup.md",
+      "quote": "Read `updatedAt` OR `checkedAt` (older installs may lack `checkedAt`) from",
+      "status": "source",
+      "kind": "negative",
+      "source": "metadata.json 2.12.0 entry; tools/robloxdocs history",
+      "evidence": "Recorded when 2.12.0 changed the monitor to write both timestamps (2.14.0 corrected the SKILL.md note).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "API-LOOKUP-027",
+      "file": "references/api-lookup.md",
+      "quote": "If older than 7 days or missing, **fall back to Priority 2** and offer to refresh (never",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "API-LOOKUP-028",
+      "file": "references/api-lookup.md",
+      "quote": "If `~/RobloxDocs` does not exist, point the user to the installer's `--docs-only` (`-DocsOnly`) flag.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "API-LOOKUP-032",
+      "file": "references/api-lookup.md",
+      "quote": "### Priority 2: Live Web Sources (Fallback)",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "API-LOOKUP-033",
+      "file": "references/api-lookup.md",
+      "quote": "**Deprecated API check** | `https://robloxapi.github.io/ref/class/<Name>.html` | Visual deprecated member check",
+      "status": "studio",
+      "kind": "negative",
+      "source": "curl https://robloxapi.github.io/ref/class/Instance.html",
+      "evidence": "2026-10-11: member links carry class \"deco deprecated\" (visual marking).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "API-LOOKUP-034",
+      "file": "references/api-lookup.md",
+      "quote": "**`http_get` allowlist**: only `create.roblox.com/docs` and `github.com/Roblox/libmp` ending in",
+      "status": "studio",
+      "kind": "negative",
+      "source": "MCP tools of this session (Studio 0.742, place MieGede NewWorld)",
+      "evidence": "http_get schema allowlist: create.roblox.com/docs (+engine, cloud, performance-optimization) and github.com/Roblox/libmp, URLs ending .md or llms.txt.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "API-LOOKUP-035",
+      "file": "references/api-lookup.md",
+      "quote": "`.md` or `llms.txt` (`llms-full.txt`, `openapi.json`, `robloxapi.github.io` are rejected — use",
+      "status": "studio",
+      "kind": "negative",
+      "source": "MCP tools of this session (Studio 0.742, place MieGede NewWorld)",
+      "evidence": "2026-10-11: http_get llms-full.txt and robloxapi.github.io/ref/class/Part.html both returned \"URL not allowed\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "API-LOOKUP-036",
+      "file": "references/api-lookup.md",
+      "quote": "the host fetch tool or `curl`; read LibMP via `raw.githubusercontent.com`). Use `query` to save tokens.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "MCP tools of this session (Studio 0.742, place MieGede NewWorld)",
+      "evidence": "2026-10-11: http_get mcp.md with query returned only matching sections (\"Found 41 match(es) ... 41/168 lines shown\").",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "API-LOOKUP-038",
+      "file": "references/api-lookup.md",
+      "quote": "**Fallback**: Context7 (`resolve-library-id` → `query-docs`, or `npx ctx7@latest library \"Roblox\"` → `docs <id> \"<question>\"`).",
+      "status": "source",
+      "kind": "negative",
+      "source": "npx ctx7@latest (user rule file ~/.claude/rules/context7.md)",
+      "evidence": "The ctx7 CLI has library and docs subcommands.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "API-LOOKUP-039",
+      "file": "references/api-lookup.md",
+      "quote": "For deprecations, check",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "API-LOOKUP-040",
+      "file": "references/api-lookup.md",
+      "quote": "`deprecated-index.json` → `deprecated/<ClassName>.json` → `robloxapi.github.io/ref` → Context7 (`resolve-library-id` → `query-docs`).",
+      "status": "source",
+      "kind": "negative",
+      "source": "~/RobloxDocs/RobloxAPI/deprecated-index.json",
+      "evidence": "File exists: classes (48) and members (477).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "API-LOOKUP-085",
+      "file": "references/api-lookup.md",
+      "quote": "Measured on **0.751.0.7511598**: the full dump is **9,165,949 bytes**; the **983** split class files run",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Updated from upstream v2.25.0 SKILL.md",
+      "checked": "2026-12-24, engine 0.751.0.7511598"
+    },
+    {
+      "id": "API-LOOKUP-086",
+      "file": "references/api-lookup.md",
+      "quote": "**101 B min, 2,093 B median, 4,976 B mean, 107,988 B max** (~0.02% of the dump per typical class).",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Updated from upstream v2.25.0 SKILL.md",
+      "checked": "2026-12-24, engine 0.751.0.7511598"
+    },
+    {
+      "id": "API-LOOKUP-095",
+      "file": "references/api-lookup.md",
+      "quote": "**0.751.0.7511598**: the full dump is **9,165,949 bytes**; the **983** split class files run",
+      "status": "dump",
+      "kind": "number",
+      "source": "0.748.0.7481526-Full-API-Dump.json",
+      "evidence": "Updated from upstream v2.25.0 SKILL.md",
+      "checked": "2026-12-24, engine 0.751.0.7511598"
+    }
+  ]
+}

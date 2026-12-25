@@ -8,7 +8,8 @@ Security changes, one of which proved a shipped code example had never been exec
 Reports, with developer-visible changes triaged ahead of internal ones:
   * added / removed classes and enums
   * added / removed members
-  * changed Security, Capabilities, Tags (Deprecated!, ReadOnly) and signatures
+  * changed Security, Capabilities, Tags (Deprecated!, ReadOnly), signatures, Default values,
+    and Serialization (CanLoad/CanSave) on properties
   * class-level Tags and Superclass; enum Tags; enum item Tags and Values
   * optional grep-back: which skill reference files mention each changed identifier
 
@@ -48,24 +49,33 @@ def caps_pair(m):
 def sig(m):
     return json.dumps({k: m.get(k) for k in ('ValueType', 'ReturnType', 'Parameters')}, sort_keys=True)
 
+def ser_pair(m):
+    s = m.get('Serialization')
+    if isinstance(s, dict):
+        return (s.get('CanLoad'), s.get('CanSave'))
+    return (None, None)
+
 def elevated(s):
     return s not in (None, 'None')
 
 def developer_visible(entry):
     """Would a game developer notice this? Filters out RobloxScriptSecurity churn."""
-    for key in ('security_before', 'security_after'):
-        v = entry.get(key)
-        if v and any(x in ('None', None) for x in (v if isinstance(v, tuple) else (v,))):
-            return True
+    # A public getter still matters when the setter is private (Player.Presence).
+    # Handle both in-memory pairs and arrays reloaded from the JSON report.
+    for key in ('security', 'security_before', 'security_after'):
+        if key in entry:
+            value = entry[key]
+            sides = value if isinstance(value, (list, tuple)) else (value,)
+            if any(not elevated(side) for side in sides):
+                return True
     if entry.get('kind') in ('class_removed', 'enum_removed', 'enum_item_removed'):
         return True
     if entry.get('class_level'):   # rare, and a whole class or enum changing is never noise
         return True
     if 'Deprecated' in str(entry.get('tags_gained', '')):
         return True
-    if entry.get('security') in (None, 'None') or entry.get('security') == ('None', 'None'):
-        return True
-    return False
+    # Class and enum events have no member security.
+    return not any(k in entry for k in ('security', 'security_before', 'security_after'))
 
 
 def diff(old, new):
@@ -126,6 +136,19 @@ def diff(old, new):
             if sig(a) != sig(b):
                 ev.append(dict(kind='signature_changed', target=f'{cn}.{k}',
                                detail='signature changed', security=sec_pair(b)))
+            if a.get('MemberType') == 'Property' or b.get('MemberType') == 'Property':
+                if a.get('Default') != b.get('Default'):
+                    ev.append(dict(kind='default_changed', target=f'{cn}.{k}',
+                                   detail=f'Default {a.get("Default")!r} -> {b.get("Default")!r}',
+                                   default_before=a.get('Default'), default_after=b.get('Default'),
+                                   security=sb))
+                sra, srb = ser_pair(a), ser_pair(b)
+                if sra != srb:
+                    ev.append(dict(kind='serialization_changed', target=f'{cn}.{k}',
+                                   detail=f'Serialization CanLoad/CanSave {sra[0]}/{sra[1]} -> {srb[0]}/{srb[1]}',
+                                   serialization_before=dict(CanLoad=sra[0], CanSave=sra[1]),
+                                   serialization_after=dict(CanLoad=srb[0], CanSave=srb[1]),
+                                   security=sb))
 
     for n in sorted(set(ne) - set(oe)):
         ev.append(dict(kind='enum_added', target=f'Enum.{n}',
@@ -308,7 +331,7 @@ def main():
               f"use --json to see everything)")
 
     if jsonout:
-        os.makedirs(os.path.dirname(jsonout), exist_ok=True)
+        os.makedirs(os.path.dirname(os.path.abspath(jsonout)), exist_ok=True)
         with open(jsonout, 'w', encoding='utf-8') as f:
             json.dump(dict(old=label(oldp), new=label(newp), total=len(events),
                            developer_visible=len(vis), events=events), f, indent=2)

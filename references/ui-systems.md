@@ -160,10 +160,11 @@ label.Parent = screenGui
 
 ### ImageLabel / ImageButton
 
-<!-- skilltest: prelude screen-gui -->
+<!-- skilltest: prelude screen-gui; expect image-loaded -->
 ```luau
+--!strict
 local icon = Instance.new("ImageLabel")
-icon.Image = "rbxassetid://123456789"
+icon.Image = "rbxasset://textures/whiteCircle.png" -- or your own image URI
 icon.ScaleType = Enum.ScaleType.Fit
 icon.Size = UDim2.fromOffset(48, 48)
 icon.BackgroundTransparency = 1
@@ -287,6 +288,8 @@ end)
 ## StarterGui & LocalScript Interaction
 
 UI code runs on the **client** in `LocalScripts`.
+
+> **`StarterGui.InteractionMode` (`Enum.UIInteractionMode`, engine `0.749.0.7491426`):** Although the 0.749 API dump lists Read `['UI', 'PluginOrOpenCloud']` and Write `['PluginOrOpenCloud']`, plain game `Script`, `LocalScript`, and `Actor` threads fail on **both read and write** with `lacking capability PluginOrOpenCloud` *(tested 2026-12-06; Plugin / `execute_luau` works)*. Configure `StarterGui.InteractionMode` in the Studio Properties window rather than from game code.
 
 ```luau
 --!strict
@@ -472,13 +475,14 @@ card.Parent = screenGui
 
 **Legacy comparison — before `UIShadow`:**
 
-<!-- skilltest: prelude ui-frames -->
+<!-- skilltest: prelude ui-frames; expect shadow-loaded -->
 ```luau
+--!strict
 -- OLD approach: 9-slice ImageLabel behind the frame
 local shadowImage = Instance.new("ImageLabel")
-shadowImage.Image = "rbxassetid://SHADOW_ASSET_ID"
+shadowImage.Image = "rbxasset://textures/shadowblurmask.png"
 shadowImage.ScaleType = Enum.ScaleType.Slice
-shadowImage.SliceCenter = Rect.new(24, 24, 232, 232)
+shadowImage.SliceCenter = Rect.new(24, 24, 40, 40)
 shadowImage.Size = UDim2.new(1, 20, 1, 20)
 shadowImage.Position = UDim2.fromOffset(-10, -6)
 shadowImage.BackgroundTransparency = 1
@@ -499,15 +503,22 @@ clients; the UI guide still labels them under the **Upgraded UIGradients** beta,
 not visually verified here, so check visually in a playtest before relying on non-`Linear` gradients
 in production.
 
-### `GuiObject.SelectionGained` / `SelectionLost` and `ParticleEmitter2D` (0.748)
+### `GuiObject.SelectionGained` / `SelectionLost`, `ParticleEmitter`, and `ParticleEmitter2D` (0.748–0.749)
 
 - **`GuiObject.SelectionGained` / `SelectionLost`** now include `inputDirection: Enum.GuiNavigationDirection`
-  in the 0.748 dump (`None`, `Up`, `Down`, `Left`, `Right`, `Forward`, `Backward`), and `SelectionGained`
+  in the 0.748+ dump (`None`, `Up`, `Down`, `Left`, `Right`, `Forward`, `Backward`), and `SelectionGained`
   passes one argument (`Enum.GuiNavigationDirection.None`) in Studio `0.748.0.7481526` *(Studio)*.
+- **`ParticleEmitter` (+19 properties in `0.749.0.7491426`)**: gained `AlphaErosion`, 9 `Detail*` properties
+  (`DetailEnabled`, `DetailContent`, `DetailSize`, `DetailSquash`, `DetailRotation`, `DetailRotSpeed`,
+  `DetailScrollSpeedX`, `DetailScrollSpeedY`, `DetailWarpStrength`), and 9 `Warp*` / `BaseWarpStrength`
+  properties (`WarpEnabled`, `WarpContent`, `WarpSize`, `WarpSquash`, `WarpRotation`, `WarpRotSpeed`,
+  `WarpScrollSpeedX`, `WarpScrollSpeedY`, `BaseWarpStrength`) — all `Security: None`, not `NotBrowsable`,
+  and tested writable in Studio `0.749.0.7491426` *(2026-12-06)*.
 - **`ParticleEmitter2D`** (2D UI particles emitted from a `GuiObject` under `ScreenGui`, `SurfaceGui`,
   or `BillboardGui`): behind the **UI Particles** Studio beta (`ui/2D-particle-emitters.md`,
   2026-11-19). In 0.748 `ParticleEmitter2D.LightEmission` was removed and replaced by
-  `ParticleEmitter2D.LightInfluence`. Treat as Studio beta until full release.
+  `ParticleEmitter2D.LightInfluence`; in 0.749 it gained the same 19 `AlphaErosion` / `Detail*` / `Warp*`
+  properties. The 0.751 dump drops `NotBrowsable`. Construction worked in Studio, which alone cannot establish publish eligibility.
 
 ---
 
