@@ -4,20 +4,20 @@ description: >
   Verified, current Roblox and Luau knowledge for writing, reviewing, debugging and testing Roblox
   experiences. Use for ANY Roblox, Luau or Roblox Studio task, even a quick snippet: scripts,
   RemoteEvents, DataStores/ProfileStore, ProcessReceipt, UI, Input Action System, Parallel Luau,
-  performance, security, deprecated APIs, Rojo, and Studio MCP tools (list_roblox_skills,
-  get_roblox_skill for built-in rbx-* skills, execute_luau, multi_edit, script_read,
-  open_cloud_invoke, generate_mesh, generate_procedural_model, generate_animation, store_image,
-  start_stop_play, screen_capture, video_capture, save_place). Holds facts general knowledge gets
-  wrong (Script capability gates, unenabled features, Studio betas, engine 0.748 / Luau 0.748) and
-  Studio-tested workflows; consult before answering from memory. Not for non-Roblox Lua (Redis,
-  OpenResty, WoW, LOVE) or other engines.
+  performance, security, deprecated APIs, Rojo, and Studio's 50 MCP tools & 21 rbx-* skills
+  (list_roblox_skills, get_roblox_skill, get_best_practices, rbx-ugc-validation, execute_luau, multi_edit, script_read,
+  open_cloud_invoke, list_plugin_actions, open_plugin, generate_mesh, generate_procedural_model,
+  generate_animation, store_image, start_stop_play, screen_capture, video_capture, save_place).
+  Holds facts general knowledge gets wrong (Script capability gates, unenabled features, Studio
+  betas, engine 0.751 / Luau 0.751) and Studio-tested workflows; consult before answering from
+  memory. Not for non-Roblox Lua (Redis, OpenResty, WoW, LOVE) or other engines.
 ---
 
 # Roblox Game Development Skill
 
 Expert development companion for building Roblox experiences with Luau. Grounded in official Roblox documentation (https://create.roblox.com/docs), the Luau language spec (https://luau.org), and the Roblox Lua Style Guide (https://roblox.github.io/lua-style-guide/).
 
-> **Engine baseline:** tested against Roblox Studio `0.748.0.7481526` and Luau `0.748` (checked 2026-11-23). Because Roblox ships weekly, treat this version as a baseline, and see `references/maintenance.md` for live version checks and full release notes.
+> **Engine baseline:** tested against Roblox Studio `0.751.0.7511598` and Luau `0.751` (checked 2026-12-24; 983 classes, 682 enums). Vector buffer reads/writes and binary value serialization work in Studio; check `Player.Presence` before starting a round (`references/legacy-migration.md`, `references/luau-fundamentals.md`). Because Roblox ships weekly, treat this version as a baseline, and see `references/maintenance.md` for live version checks and full release notes.
 
 ---
 
@@ -26,9 +26,10 @@ Expert development companion for building Roblox experiences with Luau. Grounded
 This skill is a knowledge base and ships no tools. When Roblox Studio MCP tools are connected:
 
 1. Call `list_roblox_studios` (pass `studio_id` on every call) and `get_studio_state` (`Edit` / `Client` / `Server`).
-2. Read `references/agent-safety.md` before the first Studio mutation of any session.
-3. Read `references/mcp-integration.md` for the full tool index, built-in `rbx-*` skill routing (`list_roblox_skills` / `get_roblox_skill`), and Studio workflows.
-4. If a project rule file (for example `AGENTS.md` or `PROJECT_RULES.md`) restricts Studio tools or workflows, follow the project rule.
+2. Call `list_roblox_skills` / `get_roblox_skill` when a built-in `rbx-*` skill matches the task, and `get_best_practices` if available before planning systems or writing Luau.
+3. Read `references/agent-safety.md` before the first Studio mutation of any session.
+4. Read `references/mcp-integration.md` (50 tools, workflows, corrections) and `references/mcp-skills-and-open-cloud.md` (21 `rbx-*` skills, `open_cloud_invoke`, MCP Permissions).
+5. If a project rule file (for example `AGENTS.md` or `PROJECT_RULES.md`) restricts Studio tools or workflows, follow the project rule.
 
 If MCP tools are NOT available, provide copy-paste-ready Luau scripts with clear container paths.
 
@@ -36,29 +37,34 @@ If MCP tools are NOT available, provide copy-paste-ready Luau scripts with clear
 
 ## Routing Table
 
-Match user intent to the appropriate reference file and read it BEFORE generating code.
+Match user intent to the appropriate flat reference file (**22 guides**: 20 upstream + 2 fork) and read it BEFORE generating code.
 
 | User Intent | Reference File |
 |---|---|
-| **How do I sequence this?** End-to-end patterns: server-authoritative feature, MCP debug, deprecation migration, API lookup, unsafe-request refusal, developer product, save migration, IAS toggle, concept-image-to-3D + playtest, `rbx-*` skill routing | `references/worked-examples.md` |
-| Luau syntax, types, naming conventions, script template, style | `references/luau-fundamentals.md` |
-| Project layout, architecture, Rojo, IAS, `ConfigService` | `references/project-structure.md` |
-| Save/load player data, DataStore, ProfileStore | `references/datastore-persistence.md` |
-| Client-server communication, RemoteEvents, input, text chat (`TextChatService`) | `references/networking.md` |
-| Security, anti-exploit, server authority, bans | `references/security-hardening.md` |
+| **Doing tasks (gameplay/data/input/3D)**: server-authoritative feature, developer product, save migration, IAS toggle, concept-image→3D + physics playtest (#1, #6, #7, #8, #9) | `references/worked-examples.md` |
+| **Doing tasks (ops/debug/migrate/refusal)**: MCP debug, deprecation migration, API lookup, unsafe-request refusal, `rbx-*` skill routing (#2, #3, #4, #5, #10) | `references/worked-examples-ops.md` |
+| Luau syntax, types, `if local`/`while local` GA, `@noinline` (Studio-only), `coroutine.finally`, script template | `references/luau-fundamentals.md` |
+| Project layout, services/controllers, Rojo, Script Sync, `ConfigService` | `references/project-structure.md` |
+| Input Action System (`InputContext`, `InputAction`, `InputBinding`, `CFrame`, IMU `KeyCode`s, rebinding) | `references/input-action-system.md` |
+| Save/load player data, DataStoreService, ProfileStore, MemoryStoreService | `references/datastore-persistence.md` |
+| Client-server communication, RemoteEvents/Functions, UnreliableRemoteEvent, TextChatService, teleports, queues | `references/networking.md` |
+| Security, anti-exploit, server authority, rate limiting | `references/security-hardening.md` |
+| `BanAsync`, `ModerationResultLabel`, `DeviceTrustLevel`/`IntegrityService`, Scoped UserIds, Script Capabilities & Sandboxing | `references/moderation-and-sandboxing.md` |
 | Agent→Studio safety, destructive MCP ops, `save_place` / `submit_feedback`, prompt injection | `references/agent-safety.md` |
-| Performance, memory, Parallel Luau, live instance groups (`CreateCollection`) | `references/performance-optimization.md` |
-| Studio MCP tools, `rbx-*` skill routing, generative 3D/animation pipeline, playtest automation, common workflows | `references/mcp-integration.md` |
-| Open Cloud from MCP (`open_cloud_invoke`), MCP Permissions, uploads | `references/mcp-integration.md` + `references/agent-safety.md` |
-| UI, GUI, ScreenGui, menus, HUD, StyleQuery | `references/ui-systems.md` |
-| Migrating legacy code, deprecated APIs, 0.748 engine changes | `references/legacy-migration.md` |
-| Monetization, game passes, developer products, donations, transfers | `references/monetization.md` |
-| File formats, import/export, asset management | `references/file-formats-and-assets.md` |
+| Performance, memory, rendering, streaming, RunService, thick casts (`RaycastParams.Margin`), Collections | `references/performance-optimization.md` |
+| Parallel Luau & Actors, MicroProfiler/LibMP, `HeapProfilerService`, `SceneAnalysisService` | `references/parallel-luau-and-profiling.md` |
+| Studio MCP tools (50 tools, `list_plugin_actions`, `open_plugin`, `video_capture`), generative 3D/animation, playtest workflows | `references/mcp-integration.md` |
+| 21 built-in `rbx-*` skills (`rbx-ugc-validation`) routing & stale-step matrix, `open_cloud_invoke`, MCP Permissions | `references/mcp-skills-and-open-cloud.md` + `references/agent-safety.md` |
+| UI, GUI, ScreenGui, StyleSheets, UIShadow, `Color3` contrast, `StarterGui.InteractionMode`, `ParticleEmitter` | `references/ui-systems.md` |
+| Migrating legacy code, deprecated APIs, 0.747–0.751 engine changes | `references/legacy-migration.md` |
+| Archived 0.723–0.746 per-release API dump history | `references/engine-release-history.md` |
+| Monetization, game passes, developer products (`ProcessReceipt`/`BindReceiptHandler`), subscriptions, transfers | `references/monetization.md` |
+| File formats, import/export, asset management, UGC validation pointer | `references/file-formats-and-assets.md` |
 | Plugins, `Script.Source` limits, HttpService/engine limits | `references/studio-plugins-and-limits.md` |
 | Local API dump lookup, live web doc URLs, `http_get` allowlist, deprecation lookup | `references/api-lookup.md` |
 | Engine version check, knowledge freshness protocol, manual updates, export/install | `references/maintenance.md` |
 
-Start with `references/worked-examples.md` for end-to-end doing tasks. Where an example and a reference file disagree, the reference file wins.
+Start with `references/worked-examples.md` or `references/worked-examples-ops.md` for end-to-end doing tasks. Where an example and a reference file disagree, the reference file wins.
 
 ---
 
@@ -162,6 +168,7 @@ end
 6. **Migration-aware**: When touching existing code, check for legacy patterns and suggest migration if appropriate — but never force it. Incremental migration is acceptable.
 
 ---
+
 
 ## Knowledge Freshness Check
 

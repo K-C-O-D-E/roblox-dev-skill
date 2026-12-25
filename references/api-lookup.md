@@ -3,8 +3,8 @@
 ### Priority 1: Local API Reference (`~/RobloxDocs/`)
 
 **Always check local files first** — they are pre-split and require no network. Measured on
-**0.748.0.7481526**: the full dump is **8,798,639 bytes**; the **960** split class files run
-**101 B min, 2,065 B median, 4,887 B mean, 106,393 B max** (~0.02% of the dump per typical class).
+**0.751.0.7511598**: the full dump is **9,165,949 bytes**; the **983** split class files run
+**101 B min, 2,093 B median, 4,976 B mean, 107,988 B max** (~0.02% of the dump per typical class).
 
 ```bash
 # Portable size check (macOS/Linux/Windows; avoid `stat -f %z`, which misreports symlinks/Linux)

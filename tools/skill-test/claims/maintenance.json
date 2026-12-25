@@ -1,0 +1,154 @@
+{
+  "claims": [
+    {
+      "id": "MAINT-SKILL-008",
+      "file": "references/maintenance.md",
+      "quote": "Roblox ships roughly weekly, so this line is stale by design — never quote it as today's version.",
+      "status": "source",
+      "kind": "negative",
+      "source": "https://setup.rbxcdn.com/DeployHistory.txt",
+      "evidence": "New Studio64 versions 0.736..0.742 deployed 8/24, 9/2, 9/8, 9/14, 9/21, 9/28, 10/5/2026.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "MAINT-SKILL-009",
+      "file": "references/maintenance.md",
+      "quote": "The `WindowsStudio` (no `64`) endpoint returns a long-stale value — use `WindowsStudio64` or",
+      "status": "studio",
+      "kind": "number",
+      "source": "https://clientsettings.roblox.com/v2/client-version/WindowsStudio",
+      "evidence": "Re-measured 2026-10-11: still 0.578.0.5780566 (WindowsStudio64: 0.742.0.7421053).",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "MAINT-SKILL-047",
+      "file": "references/maintenance.md",
+      "quote": "**NEVER auto-update** without user approval — always ask first",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "MAINT-SKILL-048",
+      "file": "references/maintenance.md",
+      "quote": "**Decision maker**: Always the user (never the AI alone)",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "MAINT-SKILL-049",
+      "file": "references/maintenance.md",
+      "quote": "**`/roblox-update` is NOT a registered slash command.** Earlier versions of this file presented it",
+      "status": "source",
+      "kind": "negative",
+      "source": "ls ~/.claude/commands; repo tree",
+      "evidence": "No roblox-update command in ~/.claude/commands (2026-10-11); the repo ships no commands/ directory.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "MAINT-SKILL-050",
+      "file": "references/maintenance.md",
+      "quote": "as one; it has never been installed in `~/.claude/commands/` or shipped by a plugin, so typing it",
+      "status": "source",
+      "kind": "negative",
+      "source": "ls ~/.claude/commands; repo tree",
+      "evidence": "No roblox-update command in ~/.claude/commands (2026-10-11); the repo ships no commands/ directory.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "MAINT-SKILL-051",
+      "file": "references/maintenance.md",
+      "quote": "`name` field above, and stricter agents skip a skill whose folder does not.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "agentskills specification (skills-ref)",
+      "evidence": "Spec: the skill directory name must match the name field; skills-ref validate rejects a mismatch (2.16.0).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "MAINT-SKILL-070",
+      "file": "references/maintenance.md",
+      "quote": "**Engine**: Roblox Studio **0.751.0.7511598** with **Luau 0.751** (checked **2026-12-24**)",
+      "status": "dump",
+      "kind": "number",
+      "source": "dump 0.745 -> 0.746.0.7461264 (diff-api-dumps)",
+      "evidence": "Updated from upstream v2.25.0 SKILL.md and metadata.json",
+      "checked": "2026-12-24, engine 0.751.0.7511598"
+    },
+    {
+      "id": "MAINT-001",
+      "file": "references/maintenance.md",
+      "quote": "instruction to *you*, the agent reading this file: **when this skill is invoked**, read only the",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "MAINT-002",
+      "file": "references/maintenance.md",
+      "quote": "file: its `update_history` makes it about 72 KB, about 18,000 tokens, for one date.",
+      "status": "source",
+      "kind": "limit",
+      "source": "metadata.json file size in repository",
+      "evidence": "metadata.json in the repository is 77665 bytes (~72 KB, ~18,000 tokens at 4 bytes/token) due to update_history.",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "MAINT-003",
+      "file": "references/maintenance.md",
+      "quote": "stop the task. This agrees with the obsolescence check above: staleness never blocks the answer.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "MAINT-004",
+      "file": "references/maintenance.md",
+      "quote": "because the freshness check reads only those lines.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "MAINT-751-01",
+      "file": "references/maintenance.md",
+      "quote": "full dump compared with 0.749. The 983 classes and 682 enums include gated APIs.",
+      "kind": "version",
+      "status": "dump",
+      "checked": "2026-12-24, engine 0.751.0.7511598",
+      "source": "upstream v2.25.0 SKILL.md and metadata.json",
+      "evidence": "Copied from upstream v2.25.0 SKILL.md baseline"
+    },
+    {
+      "id": "MAINT-751-02",
+      "file": "references/maintenance.md",
+      "quote": "`while local` / `while const` are GA across all 6 apps (`@noinline` is Studio-only).",
+      "kind": "negative",
+      "status": "source",
+      "checked": "2026-12-24, engine 0.751.0.7511598",
+      "source": "upstream v2.24.0 CHANGELOG.md and metadata.json",
+      "evidence": "Verified in upstream v2.24.0 metadata.json update_history"
+    },
+    {
+      "id": "MAINT-751-03",
+      "file": "references/maintenance.md",
+      "quote": "0.747–0.751 limits and `references/engine-release-history.md` for archived 0.723–0.746 history.",
+      "kind": "version",
+      "status": "advice",
+      "checked": "2026-12-24, engine 0.751.0.7511598",
+      "source": "upstream v2.25.0 SKILL.md",
+      "evidence": "Pointer to references/legacy-migration.md and references/engine-release-history.md"
+    }
+  ]
+}

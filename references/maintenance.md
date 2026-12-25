@@ -2,15 +2,12 @@
 
 ## Current Tested Engine Baseline
 
-> **Engine**: Roblox Studio **0.748.0.7481526** with **Luau 0.748** (released 2026-11-20) — dump
-> downloaded, re-split, and diffed against 0.746 on **2026-11-23**, with every developer-visible
-> change run in Studio 0.748. 960 classes / 664 enums; locally, 270 class files named `*Service`
-> (351 classes carry the `Service` tag) and 48 deprecated classes (579 members). The official docs
-> were checked through 2026-11-23. Newly usable in 0.748: `EditableMesh:AddFace`,
-> `SceneAnalysisService:GetCollisionGeometryMemoryAsync`, `AssetService:GetLatestVersionUriAsync`,
-> `BoxHandleAdornment.DoubleSided`, `PhysicsActivitySensor`, and `GuiObject.SelectionGained`
-> direction. Also usable: `RaycastParams.Margin` / `SizeGradient`, `Color3` contrast methods,
-> `GamepadService:EnableGamepadCursor()` with no argument.
+> **Engine**: Roblox Studio **0.751.0.7511598** with **Luau 0.751** (checked **2026-12-24**) —
+> full dump compared with 0.749. The 983 classes and 682 enums include gated APIs. Vector buffer
+> reads/writes and binary value serialization worked in Studio; `if local` / `if const` and
+> `while local` / `while const` are GA across all 6 apps (`@noinline` is Studio-only). Check
+> `Player.Presence` before starting a round. See `references/legacy-migration.md` for measured
+> 0.747–0.751 limits and `references/engine-release-history.md` for archived 0.723–0.746 history.
 >
 > Roblox ships roughly weekly, so this line is stale by design — never quote it as today's version.
 > Re-derive it instead:
