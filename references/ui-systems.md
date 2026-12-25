@@ -585,7 +585,7 @@ mobileQuery.Parent = styleSheet
 Roblox provides pre-configured selectors you can use in `StyleRule.Selector`
 without creating your own `StyleQuery` instances (list from the `StyleRule` reference, 2026-12-18):
 
-- `@PreferredTextSizeMedium` / `Large` / `Larger` / `Largest` — the text size that the player selected
+- `@PreferredTextSizeMedium` / `Large` / `Larger` / `Largest`: the text size that the player selected
 - `@PreferredInputTouch` / `@PreferredInputGamepad` / `@PreferredInputKeyboardAndMouse`
 - `@ViewportDisplaySizeSmall` / `Medium` / `Large`
 - `@ReducedMotionEnabledTrue` / `@ReducedMotionEnabledFalse`

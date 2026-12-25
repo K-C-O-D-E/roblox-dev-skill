@@ -303,11 +303,11 @@
     {
       "id": "input-action-system-vds-01",
       "file": "references/input-action-system.md",
-      "quote": "**`ContextActionService` (CAS)** | Not deprecated in 0.749 dump; docs note `BindAction()` and related binding methods *\"aren't recommended for new work and are planned for deprecation\"* | Existing codebases; keep working without rushing a rewrite",
+      "quote": "related binding methods *\"aren't recommended for new work and are planned for deprecation\"*",
       "status": "docs",
       "kind": "negative",
-      "source": "Roblox/creator-docs reference/engine/classes/ContextActionService (last_updated 2026-12-18); API dump 0.751.0.7511605",
-      "evidence": "ContextActionService has no Deprecated tag in the dump; the reference says that the binding methods \"aren't recommended for new work and are planned for deprecation\".",
+      "source": "Roblox/creator-docs reference/engine/classes/ContextActionService (last_updated 2026-12-18) and API dump 0.751.0.7511605",
+      "evidence": "ContextActionService has no Deprecated tag in the dump. The reference says that the binding methods \"aren't recommended for new work and are planned for deprecation\".",
       "checked": "2026-12-25"
     },
     {
@@ -316,8 +316,8 @@
       "quote": "2026-04-08 (enable it in Avatar Settings), although the guide pages still say \"currently in beta\"",
       "status": "docs",
       "kind": "number",
-      "source": "DevForum topics 4565267 (Roblox Staff, 2026-04-08), 4863739 (2026-09-10), 5023799 (2026-12-08), 5026502 (2026-12-10); Roblox/creator-docs characters/character-controller-library.md",
-      "evidence": "\"we are officially releasing the Character Controller Library for use in live experiences\"; the guide: \"The CCL is currently in beta\"; the 3 later posts are Studio Beta posts.",
+      "source": "DevForum topics 4565267 (Roblox Staff, 2026-04-08), 4863739 (2026-09-10), 5023799 (2026-12-08), 5026502 (2026-12-10) and Roblox/creator-docs characters/character-controller-library.md",
+      "evidence": "\"we are officially releasing the Character Controller Library for use in live experiences\". The guide says: \"The CCL is currently in beta\". The 3 later posts are Studio Beta posts.",
       "checked": "2026-12-25"
     },
     {
@@ -326,8 +326,8 @@
       "quote": "(checked 2026-12-25). These parts are still a Studio beta: custom abilities (2026-09-10),",
       "status": "docs",
       "kind": "number",
-      "source": "DevForum topics 4565267 (Roblox Staff, 2026-04-08), 4863739 (2026-09-10), 5023799 (2026-12-08), 5026502 (2026-12-10); Roblox/creator-docs characters/character-controller-library.md",
-      "evidence": "\"we are officially releasing the Character Controller Library for use in live experiences\"; the guide: \"The CCL is currently in beta\"; the 3 later posts are Studio Beta posts.",
+      "source": "DevForum topics 4565267 (Roblox Staff, 2026-04-08), 4863739 (2026-09-10), 5023799 (2026-12-08), 5026502 (2026-12-10) and Roblox/creator-docs characters/character-controller-library.md",
+      "evidence": "\"we are officially releasing the Character Controller Library for use in live experiences\". The guide says: \"The CCL is currently in beta\". The 3 later posts are Studio Beta posts.",
       "checked": "2026-12-25"
     },
     {
@@ -336,8 +336,8 @@
       "quote": "High-Fidelity Motion (2026-12-08) and object abilities (2026-12-10).",
       "status": "docs",
       "kind": "number",
-      "source": "DevForum topics 4565267 (Roblox Staff, 2026-04-08), 4863739 (2026-09-10), 5023799 (2026-12-08), 5026502 (2026-12-10); Roblox/creator-docs characters/character-controller-library.md",
-      "evidence": "\"we are officially releasing the Character Controller Library for use in live experiences\"; the guide: \"The CCL is currently in beta\"; the 3 later posts are Studio Beta posts.",
+      "source": "DevForum topics 4565267 (Roblox Staff, 2026-04-08), 4863739 (2026-09-10), 5023799 (2026-12-08), 5026502 (2026-12-10) and Roblox/creator-docs characters/character-controller-library.md",
+      "evidence": "\"we are officially releasing the Character Controller Library for use in live experiences\". The guide says: \"The CCL is currently in beta\". The 3 later posts are Studio Beta posts.",
       "checked": "2026-12-25"
     }
   ]

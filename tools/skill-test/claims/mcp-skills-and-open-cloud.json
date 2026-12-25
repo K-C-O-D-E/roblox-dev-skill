@@ -583,11 +583,11 @@
     {
       "id": "mcp-skills-and-open-cloud-vds-01",
       "file": "references/mcp-skills-and-open-cloud.md",
-      "quote": "points to **Start Page → Background agents → Permissions**; the docs page (2026-12-18) says to click",
+      "quote": "points to **Start Page**, then **Background agents**, then **Permissions**. The docs page (2026-12-18)",
       "status": "docs",
       "kind": "number",
-      "source": "https://create.roblox.com/docs/studio/mcp-open-cloud (last_updated 2026-12-18); rbx-permissions guide in Studio 0.751",
-      "evidence": "\"click MCP in the bottom-right corner of Studio, then select the MCP Permissions tab\". The guide gives a different path; which one is correct was not checked in Studio.",
+      "source": "https://create.roblox.com/docs/studio/mcp-open-cloud (last_updated 2026-12-18) and the rbx-permissions guide in Studio 0.751",
+      "evidence": "\"click MCP in the bottom-right corner of Studio, then select the MCP Permissions tab\". The guide gives a different path. This skill did not check in Studio which one is correct.",
       "checked": "2026-12-25"
     },
     {
@@ -597,7 +597,7 @@
       "status": "docs",
       "kind": "negative",
       "source": "https://create.roblox.com/docs/studio/mcp-open-cloud (last_updated 2026-12-18)",
-      "evidence": "\"can't be granted to an MCP client. These include universe-datastores.control:*, universe-datastores.objects:create, and analytics alerts\"; \"Your client can use legacy Open Cloud APIs, such as badges, when you enable their scopes.\"",
+      "evidence": "\"can't be granted to an MCP client. These include universe-datastores.control:*, universe-datastores.objects:create, and analytics alerts\". \"Your client can use legacy Open Cloud APIs, such as badges, when you enable their scopes.\"",
       "checked": "2026-12-25"
     },
     {
@@ -607,7 +607,7 @@
       "status": "docs",
       "kind": "number",
       "source": "https://create.roblox.com/docs/studio/mcp-open-cloud (last_updated 2026-12-18)",
-      "evidence": "\"can't be granted to an MCP client. These include universe-datastores.control:*, universe-datastores.objects:create, and analytics alerts\"; \"Your client can use legacy Open Cloud APIs, such as badges, when you enable their scopes.\"",
+      "evidence": "\"can't be granted to an MCP client. These include universe-datastores.control:*, universe-datastores.objects:create, and analytics alerts\". \"Your client can use legacy Open Cloud APIs, such as badges, when you enable their scopes.\"",
       "checked": "2026-12-25"
     },
     {
@@ -617,7 +617,7 @@
       "status": "studio",
       "kind": "negative",
       "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
-      "evidence": "scopes [legacy-universe.badge:read]: Could not acquire an Open Cloud access token: Scope ... has not been granted. The page of 2026-12-18: \"Your client can use legacy Open Cloud APIs, such as badges, when you enable their scopes.\"",
+      "evidence": "scopes [legacy-universe.badge:read]: \"Could not acquire an Open Cloud access token: Scope ... has not been granted.\" The page of 2026-12-18: \"Your client can use legacy Open Cloud APIs, such as badges, when you enable their scopes.\"",
       "checked": "2026-11-07, engine 0.746.0.7461269"
     },
     {

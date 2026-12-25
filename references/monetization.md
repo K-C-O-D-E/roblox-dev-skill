@@ -22,7 +22,7 @@ Roblox monetization (checked 2026-12-25) consists of:
 2. **Developer Products** — Repeatable purchases (consumables)
 3. **Transfers API** — Player-to-player Robux transfers (NEW, replaces cross-game sales)
 4. **Subscriptions** — Recurring in-experience subscriptions
-5. **Creator Rewards** — Automatic rewards; they replaced Engagement-Based Payouts on July 24, 2025
+5. **Creator Rewards**: automatic rewards. They replaced Engagement-Based Payouts on July 24, 2025
 
 ---
 
@@ -207,7 +207,7 @@ MarketplaceService:PromptSubscriptionPurchase(player, SUBSCRIPTION_ID)
 - `Players.UserSubscriptionStatusChanged` fires only after the server re-checks, which it does when
   the purchase modal closes. A player who subscribed outside the experience must still be prompted
   (the prompt says they are already subscribed) before the event fires
-- Revenue split: a price in Robux gives you 70% each month; a price in local currency gives you 70%
+- Revenue split: a price in Robux gives you 70% each month. A price in local currency gives you 70%
   in the first month and 100% from the second month
 - Players can cancel anytime; access continues until the billing period ends
 - Use `GetUserSubscriptionDetailsAsync` for plan details (price, period)
@@ -231,7 +231,7 @@ MarketplaceService:PromptSubscriptionPurchase(player, SUBSCRIPTION_ID)
 |-------------|--------|
 | Sender | Must have active **Roblox Plus** subscription |
 | Recipient | No subscription required |
-| Age | Sender and recipient: 18+ must be age checked; under 16 (under 18 in some regions) need a linked parental account and parental approval for **each** transfer (staff update, 2026-06-02) |
+| Age | Sender and recipient: a user of 18 or older must be age checked. A user under 16 (under 18 in some regions) must have a linked parental account and parental approval for **each** transfer (staff update, 2026-06-02) |
 | Per-transaction | 10–500 Robux (official *Robux transfers* page) |
 | Daily / monthly limit | 500 Robux per day and 1,000 per month. An account in good standing with 2-Step Verification has 5,000 per day and 10,000 per month (staff update, 2026-05-20) |
 | Reversibility | All transfers are **FINAL** |
@@ -335,7 +335,7 @@ end
 - **Refunded** when the game keeps 25 highly engaged players for 60 days without moderation
   (*Publish games and places* page, 2026-12-18). The staff post of 2026-05-11 gives a different rule: an
   automatic refund 90 days after the game becomes eligible for Kids or Select. The page is newer
-- **Expedited review fee** (optional): a refundable 50,000 Robux per game for a faster review; you can
+- **Expedited review fee** (optional): a refundable 50,000 Robux per game for a faster review. You can
   request the refund after 90 days
 - **Forfeited** only if the game is permanently removed for severe Community Standards violations
 

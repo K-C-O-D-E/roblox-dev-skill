@@ -308,7 +308,7 @@ failure recovery. Data loss is irreversible.
 
 | Change | Date | Action Required |
 |--------|------|-----------------|
-| Publishing requirement: a one-time, **refundable** 1,000 Robux fee per game, as an alternative to 2 consecutive months of a Plus/Premium subscription, to publish to all ages (rollout began May 19) | May 19 | Budget for new game launches |
+| Publishing requirement: a one-time, **refundable** 1,000 Robux fee per game to publish to all ages. The alternative is 2 consecutive months of a Plus/Premium subscription (rollout began May 19) | May 19 | Budget for new game launches |
 | **Cross-game sales DISABLED** | May 29 | Use Transfers API for donations. See `references/monetization.md` |
 
 ### June 2026
@@ -468,8 +468,8 @@ documentation names no change of its return value, so keep it in a `pcall`.
 ### What Does NOT Change
 - **Single-game DataStores**: `Player_{UserId}` pattern **still works**. No migration needed.
 - `player.UserId` continues to return a numeric value (Global for existing players, Scoped for new)
-- Scoped and global IDs do not collide: "A scoped user ID does not collide with any existing
-  global user ID" (official *Users and scoped user IDs* page, checked 2026-12-25)
+- Scoped and global IDs do not collide: "A scoped user ID does not collide with any existing global user ID"
+  (official *Users and scoped user IDs* page, checked 2026-12-25)
 - Friends, chat, avatar services continue working
 
 ### What BREAKS
@@ -501,7 +501,7 @@ local user = User.fromId(numericId)
 | Solution | Expected | Purpose |
 |----------|----------|---------|
 | **User Account Linking API** | Promised before the broad rollout (the June roadmap said August 2026; timeline under revision since 2026-09-01) | Consent-based cross-game identity linking |
-| **Ban lists** | 2027-01-29, before the scoped IDs (staff post, November 2026) | One list bans a player in many games; `BanAsync` gets a `BanListIds` parameter |
+| **Ban lists** | 2027-01-29, before the scoped IDs (staff post, November 2026) | One list bans a player in many games. `BanAsync` receives a `BanListIds` parameter |
 
 ### What to Do NOW
 1. **Audit** cross-game systems (bans, progression, gifting)

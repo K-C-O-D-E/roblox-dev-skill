@@ -231,8 +231,8 @@ fallback branch.
 ### What Needs Adaptation
 
 - **Cross-game ban systems**: If you maintain a shared ban list across multiple experiences
-  using raw `UserId` values, those IDs will no longer match across games. The planned replacement is
-  a Roblox **ban list** (2027-01-29): `BanAsync` gets a `BanListIds` parameter, and one list can ban a
+  using raw `UserId` values, those IDs will not match across games. The planned replacement is
+  a Roblox **ban list** (2027-01-29): `BanAsync` receives a `BanListIds` parameter, and one list can ban a
   player in many games
 - **Cross-experience analytics**: Any system that correlates players across different
   experiences by `UserId` will need to use the new scoped identifier APIs
@@ -267,7 +267,7 @@ end
 > ⚠️ **`Sandboxed = true` does nothing on its own.** Script capabilities are **experimental and
 > available as a client beta** (official docs, re-read 2026-10-11), and your own sandboxes are **off by
 > default**. (Studio has its own sandbox for assets that you insert from the Creator Store since
-> 2026-05-13; see [security-hardening.md](security-hardening.md) §8.) You must first change
+> 2026-05-13. See [security-hardening.md](security-hardening.md) §8.) You must first change
 > `Workspace.SandboxedInstanceMode` from `Default` to `Experimental` in the Properties window — it is `NotScriptable`, so no script can flip it (unlike
 > `Sandboxed` and `Capabilities`, which a script can set); only then does marking a `Model` /
 > `Folder` / `Script` as `Sandboxed` constrain anything.

@@ -409,13 +409,13 @@ Automated notifications are sent at:
 | **60%** | Info notification |
 | **80%** | Warning notification |
 | **90%** | Critical warning |
-| **100%** | Overage begins; Robux deductions start after the grace period |
+| **100%** | Overage begins. Robux deductions start after the grace period |
 
 ### Monitoring Dashboard
 Two Creator Hub pages show different data:
-- **Configurations → Data stores manager**: total size, storage limit, estimated monthly cost of an
+- **Configurations**, then **Data stores manager**: total size, storage limit, estimated monthly cost of an
   overage, and the size and key count of each data store
-- **Monitoring → Data Stores** (the observability dashboard): real-time charts of the request counts
+- **Monitoring**, then **Data Stores** (the observability dashboard): real-time charts of the request counts
   and of the use of the limits
 
 > [!TIP]
@@ -580,7 +580,7 @@ DataStore2 was an early community wrapper that introduced:
 Roblox status):
 - Its `OrderedBackups` saving method writes a new key on every save (many DataStore keys)
 - No session locking in its source — vulnerable to data duplication across servers
-- Last commit to its repository: March 2023; it does not use DataStore versioning or metadata
+- Last commit to its repository: March 2023. It does not use DataStore versioning or metadata
 - Roblox's native versioning now covers the backup use case
 
 ### Migration: DataStore2 → ProfileStore

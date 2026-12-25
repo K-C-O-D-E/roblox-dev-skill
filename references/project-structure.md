@@ -645,7 +645,7 @@ vice versa.
 ### Quick Start
 
 ```text
-1. In the Explorer, right-click a folder → Script Sync → Sync with Directory…
+1. In the Explorer, right-click a folder and select **Script Sync**, then **Sync with Directory…**
 2. Choose or create a local directory
 3. Open the directory in your external editor
 4. Edits in either location are reflected immediately

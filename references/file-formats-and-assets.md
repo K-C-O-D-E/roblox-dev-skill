@@ -145,8 +145,8 @@ The **Universal Importer** handles all third-party 3D asset imports.
 **Access methods:**
 - **File → Import**
 - **Ribbon Bar → Import button**
-- **Keyboard:** `Cmd+M` (Mac) or `Ctrl+M` (Windows). The Importer page names only **File → Import** (checked
-  2026-12-25), so use the menu when the shortcut does nothing
+- **Keyboard:** `Cmd+M` (Mac) or `Ctrl+M` (Windows). The Importer page names only **Import** in the **File**
+  menu (checked 2026-12-25), so use the menu when the shortcut does nothing
 - **Asset Manager → Import button** (routes to Universal Importer)
 
 **Supported 3D formats:**
@@ -237,7 +237,7 @@ When importing 3D models, the Importer provides these key settings:
 ## 5. Asset Management
 
 ### Asset Manager
-- Access: **Window → Asset Manager** or the **Home** tab
+- Access: **Window**, then **Asset Manager**, or the **Home** tab
 - Manage all assets in the current experience: images, meshes, audio, video, packages
 - Bulk import via Import button (routes to Universal Importer)
 - Right-click assets for options: Copy ID, Insert, Rename
@@ -246,9 +246,9 @@ When importing 3D models, the Importer provides these key settings:
 - Reusable asset hierarchies that you can use in many places and experiences
 - Create: right-click object → **Convert to Package**
 - Publish updates: right-click package → **Publish**
-- A copy updates by itself only when its `PackageLink.AutoUpdate` is on (default `false`; a Properties
-  window setting, `RobloxScriptSecurity`), at the time when a place opens in Studio. A change to the copy turns the option off. Update the other copies
-  one by one or with a mass update
+- A copy updates by itself only when its `PackageLink.AutoUpdate` is on, at the time when a place
+  opens in Studio. The default is `false`. It is a Properties window setting (`RobloxScriptSecurity`).
+  A change to the copy turns the option off. Update the other copies one by one or with a mass update
 - Great for shared UI components, modules, or prefab models
 - Docs: `https://create.roblox.com/docs/projects/assets/packages`
 
@@ -260,7 +260,7 @@ When importing 3D models, the Importer provides these key settings:
 
 ### Creator Store
 - Browse and insert community/Roblox-made assets
-- Access: **Window → Toolbox**, the **Home** tab, or visit `https://create.roblox.com/store`
+- Access: **Window**, then **Toolbox**, the **Home** tab, or visit `https://create.roblox.com/store`
 - Includes models, plugins, images, meshes, audio, video
 
 #### MeshContent — New-Generation Asset Reference

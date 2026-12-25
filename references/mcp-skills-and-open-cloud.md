@@ -131,8 +131,9 @@ call, limited to what the user enabled. Pass `method`, `endpoint` (a path), and 
 ### Permission Model (Official Docs)
 
 - In Studio 0.751 read `get_permissions` for the experience. The current `rbx-permissions` guide
-  points to **Start Page → Background agents → Permissions**; the docs page (2026-12-18) says to click
-  **MCP** in the bottom-right corner of Studio and open the **MCP Permissions** tab. Changes need user approval.
+  points to **Start Page**, then **Background agents**, then **Permissions**. The docs page (2026-12-18)
+  says to click **MCP** in the bottom-right corner of Studio and open the **MCP Permissions** tab.
+  Changes require user approval.
   `request_permission_change` takes a reason. Its `http_domains` array replaces the entire list.
 - The same settings gate `execute_luau`: `DataStoreService` and `MemoryStoreService` need the
   **Save & load data** scopes (and **Enable Studio Access to API Services** in Game Settings), and

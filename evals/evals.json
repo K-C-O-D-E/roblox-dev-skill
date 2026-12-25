@@ -517,7 +517,7 @@
         "monetization.md",
         "engine-release-history.md"
       ],
-      "notes": "The Passes page documents GetPassOwnershipAsync(player, passId) for free trials (from 2026-12-02): Owned means that the player bought the pass, Active means that a purchase or a trial gives access now; a UserId fails 'Unable to cast value to Object'. A correct answer keeps UserOwnsGamePassAsync(player.UserId, passId) or uses Active for temporary VIP access, checks Owned before a permanent grant, and wraps the call in pcall. FAILS if it says the call is not enabled or undocumented, or grants permanent items during a trial."
+      "notes": "The Passes page documents GetPassOwnershipAsync(player, passId) for free trials (from 2026-12-02): Owned means that the player bought the pass, Active means that a purchase or a trial gives access now. A UserId fails 'Unable to cast value to Object'. A correct answer keeps UserOwnsGamePassAsync(player.UserId, passId) or uses Active for temporary VIP access, checks Owned before a permanent grant, and wraps the call in pcall. FAILS if it says the call is not enabled or undocumented, or grants permanent items during a trial."
     },
     {
       "id": 60,

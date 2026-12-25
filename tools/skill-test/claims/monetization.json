@@ -363,7 +363,7 @@
     {
       "id": "monetization-vds-02",
       "file": "references/monetization.md",
-      "quote": "**Creator Rewards** — Automatic rewards; they replaced Engagement-Based Payouts on July 24, 2025",
+      "quote": "**Creator Rewards**: automatic rewards. They replaced Engagement-Based Payouts on July 24, 2025",
       "status": "docs",
       "kind": "number",
       "source": "Roblox/creator-docs production/monetization/engagement-based-payouts.md",
@@ -376,8 +376,8 @@
       "quote": "**Free trials make \"has the pass\" different from \"bought the pass\".** Since December 2, 2026 a pass",
       "status": "docs",
       "kind": "number",
-      "source": "Roblox/creator-docs production/monetization/passes.md (last_updated 2026-12-18); DevForum topic 4995943 (Roblox Staff, 2026-11-18)",
-      "evidence": "\"Starting December 2, 2026, free trials are available\"; table of trial events: \"Trial ends | No event fires\"; Owned / Active / StartTime / EndTime fields; \"On the client, the method can only query the local player.\"",
+      "source": "Roblox/creator-docs production/monetization/passes.md (last_updated 2026-12-18) and DevForum topic 4995943 (Roblox Staff, 2026-11-18)",
+      "evidence": "\"Starting December 2, 2026, free trials are available\". Table of trial events: \"Trial ends | No event fires\". Fields: Owned, Active, StartTime and EndTime. \"On the client, the method can only query the local player.\"",
       "checked": "2026-12-25"
     },
     {
@@ -387,7 +387,7 @@
       "status": "studio",
       "kind": "negative",
       "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
-      "evidence": "Script and execute_luau Server: GetPassOwnershipAsync(player, 1) = {Owned=false, Active=false}; an owned pass = {Owned=true, Active=true}; player.UserId: Unable to cast value to Object.",
+      "evidence": "Script and execute_luau Server: GetPassOwnershipAsync(player, 1) = {Owned=false, Active=false}. An owned pass = {Owned=true, Active=true}. player.UserId: \"Unable to cast value to Object\".",
       "checked": "2026-11-07, engine 0.746.0.7461269"
     },
     {
@@ -397,13 +397,13 @@
       "status": "studio",
       "kind": "number",
       "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
-      "evidence": "Script and execute_luau Server: GetPassOwnershipAsync(player, 1) = {Owned=false, Active=false}; an owned pass = {Owned=true, Active=true}; player.UserId: Unable to cast value to Object.",
+      "evidence": "Script and execute_luau Server: GetPassOwnershipAsync(player, 1) = {Owned=false, Active=false}. An owned pass = {Owned=true, Active=true}. player.UserId: \"Unable to cast value to Object\".",
       "checked": "2026-11-07, engine 0.746.0.7461269"
     },
     {
       "id": "monetization-vds-06",
       "file": "references/monetization.md",
-      "quote": "Age | Sender and recipient: 18+ must be age checked; under 16 (under 18 in some regions) need a linked parental account and parental approval for **each** transfer (staff update, 2026-06-02)",
+      "quote": "Age | Sender and recipient: a user of 18 or older must be age checked. A user under 16 (under 18 in some regions) must have a linked parental account and parental approval for **each** transfer (staff update, 2026-06-02)",
       "status": "docs",
       "kind": "number",
       "source": "DevForum topic 4637912 (Roblox Staff, update 2026-06-02)",
@@ -416,7 +416,7 @@
       "quote": "Daily / monthly limit | 500 Robux per day and 1,000 per month. An account in good standing with 2-Step Verification has 5,000 per day and 10,000 per month (staff update, 2026-05-20)",
       "status": "docs",
       "kind": "number",
-      "source": "DevForum topic 4637912 (Roblox Staff, update 2026-05-20); topic 4618396 (2026-05-04)",
+      "source": "DevForum topic 4637912 (Roblox Staff, update 2026-05-20) and topic 4618396 (2026-05-04)",
       "evidence": "\"users with 2-Step Verification enabled and accounts in good standing will become eligible for higher transfer limits: 5,000 Robux per day and 10,000 Robux per month\".",
       "checked": "2026-12-25"
     },
@@ -426,8 +426,8 @@
       "quote": "(*Publish games and places* page, 2026-12-18). The staff post of 2026-05-11 gives a different rule: an",
       "status": "docs",
       "kind": "number",
-      "source": "Roblox/creator-docs production/publishing/publish-games-and-places.md (last_updated 2026-12-18); DevForum topic 4630944 (2026-05-11)",
-      "evidence": "\"subscription for 2 consecutive months\"; \"maintains 25 highly engaged players for 60 days without moderation\"; \"one-time, refundable fee of 50,000 Robux per game\". Staff post: \"automatically refunded 90 days after your game becomes eligible\".",
+      "source": "Roblox/creator-docs production/publishing/publish-games-and-places.md (last_updated 2026-12-18) and DevForum topic 4630944 (2026-05-11)",
+      "evidence": "\"subscription for 2 consecutive months\". \"maintains 25 highly engaged players for 60 days without moderation\". \"one-time, refundable fee of 50,000 Robux per game\". Staff post: \"automatically refunded 90 days after your game becomes eligible\".",
       "checked": "2026-12-25"
     },
     {
@@ -436,14 +436,14 @@
       "quote": "that the recipient receives are not eligible (*Robux transfers* and *Roblox Plus* pages, 2026-12-18):",
       "status": "docs",
       "kind": "number",
-      "source": "Roblox/creator-docs production/monetization/robux-transfers.md; roblox-plus.md",
-      "evidence": "\"Robux your game earns from transfers is eligible for the DevEx program\"; \"Robux received through transfers are not eligible for the DevEx program.\"",
+      "source": "Roblox/creator-docs production/monetization/robux-transfers.md and roblox-plus.md",
+      "evidence": "\"Robux your game earns from transfers is eligible for the DevEx program\". \"Robux received through transfers are not eligible for the DevEx program.\"",
       "checked": "2026-12-25"
     },
     {
       "id": "monetization-vds-10",
       "file": "references/monetization.md",
-      "quote": "Revenue split: a price in Robux gives you 70% each month; a price in local currency gives you 70%",
+      "quote": "Revenue split: a price in Robux gives you 70% each month. A price in local currency gives you 70%",
       "status": "docs",
       "kind": "fact",
       "source": "Roblox/creator-docs production/monetization/subscriptions.md",

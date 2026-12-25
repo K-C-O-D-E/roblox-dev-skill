@@ -953,7 +953,7 @@
     {
       "id": "mcp-integration-vds-01",
       "file": "references/mcp-integration.md",
-      "quote": "open in Studio, not only the place you have open. Make sure to only connect clients you trust.\"* Read",
+      "quote": "open in Studio, not only the place you have open.",
       "status": "docs",
       "kind": "negative",
       "source": "https://create.roblox.com/docs/studio/mcp (last_updated 2026-12-18)",

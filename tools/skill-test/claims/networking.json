@@ -471,26 +471,6 @@
       "checked": "2026-11-05, engine 0.746.0.7461264"
     },
     {
-      "id": "networking-052",
-      "file": "references/networking.md",
-      "quote": "`ReservedServerAccessCode` and `ShouldReserveServer` `Deprecated`, so use the new fields in new",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
-      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403; VipServerId and plain TeleportAsync Request Context Failure; ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
-      "checked": "2026-11-05, engine 0.746.0.7461264"
-    },
-    {
-      "id": "networking-053",
-      "file": "references/networking.md",
-      "quote": "code and try them between two places of a **published** game before you ship. The docs say servers",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
-      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403; VipServerId and plain TeleportAsync Request Context Failure; ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
-      "checked": "2026-11-05, engine 0.746.0.7461264"
-    },
-    {
       "id": "networking-054",
       "file": "references/networking.md",
       "quote": "made with access codes keep working, so existing code still runs.",
@@ -747,17 +727,17 @@
       "status": "docs",
       "kind": "negative",
       "source": "Roblox/creator-docs scripting/events/deferred.md",
-      "evidence": "SignalBehavior \"controls whether event handlers are fired immediately or deferred\"; \"Template places are directly set to Enum.SignalBehavior.Deferred by default\".",
+      "evidence": "SignalBehavior \"controls whether event handlers are fired immediately or deferred\". \"Template places are directly set to Enum.SignalBehavior.Deferred by default\".",
       "checked": "2026-12-25"
     },
     {
       "id": "networking-vds-02",
       "file": "references/networking.md",
-      "quote": "(`NotScriptable`: set it in the Properties window) is `Immediate`; `Default` is the same at this",
+      "quote": "(`NotScriptable`: set it in the Properties window) is `Immediate`. `Default` is the same at this",
       "status": "docs",
       "kind": "negative",
       "source": "Roblox/creator-docs scripting/events/deferred.md",
-      "evidence": "SignalBehavior \"controls whether event handlers are fired immediately or deferred\"; \"Template places are directly set to Enum.SignalBehavior.Deferred by default\".",
+      "evidence": "SignalBehavior \"controls whether event handlers are fired immediately or deferred\". \"Template places are directly set to Enum.SignalBehavior.Deferred by default\".",
       "checked": "2026-12-25"
     },
     {
@@ -773,50 +753,60 @@
     {
       "id": "networking-vds-04",
       "file": "references/networking.md",
-      "quote": "non-GUID string is accepted too). The Access Code V2 refusal that 0.745 gave is gone, but that",
+      "quote": "non-GUID string is accepted too). The Access Code V2 refusal that 0.745 gave is gone. No teleport",
       "status": "studio",
       "kind": "number",
       "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
-      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403; VipServerId and plain TeleportAsync Request Context Failure; ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
+      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403. VipServerId and plain TeleportAsync Request Context Failure. ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
       "checked": "2026-11-05, engine 0.746.0.7461264"
     },
     {
       "id": "networking-vds-05",
       "file": "references/networking.md",
-      "quote": "`VipServerId` still fails there. This skill did not run the new modes or a live server.",
-      "status": "docs",
-      "kind": "negative",
-      "source": "Roblox/creator-docs projects/teleport.md#test-teleports-in-studio (last_updated 2026-12-18); Studio 0.746 run of 2026-11-05",
-      "evidence": "\"You can test TeleportAsync() teleports in Studio's Test and Team Test modes without publishing\"; \"Teleports that use VipServerId fail in testing because Team Test servers have no owner.\"",
-      "checked": "2026-12-25"
+      "quote": "completed in Studio 0.746: `ReservedServerId` failed `HTTP 403 (Forbidden)`, `VipServerId` and a plain",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403. VipServerId and plain TeleportAsync Request Context Failure. ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
     },
     {
       "id": "networking-vds-06",
+      "file": "references/networking.md",
+      "quote": "`VipServerId` still fails there. This skill did not run the new modes or a live server.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs projects/teleport.md#test-teleports-in-studio (last_updated 2026-12-18) and Studio 0.746 run of 2026-11-05",
+      "evidence": "\"You can test TeleportAsync() teleports in Studio's Test and Team Test modes without publishing\". \"Teleports that use VipServerId fail in testing because Team Test servers have no owner.\"",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "networking-vds-07",
       "file": "references/networking.md",
       "quote": "The 0.746 dump tags `ReserveServerAsync`, `ReservedServerAccessCode` and `ShouldReserveServer`",
       "status": "studio",
       "kind": "number",
       "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
-      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403; VipServerId and plain TeleportAsync Request Context Failure; ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
-      "checked": "2026-11-05, engine 0.746.0.7461264"
-    },
-    {
-      "id": "networking-vds-07",
-      "file": "references/networking.md",
-      "quote": "`Deprecated`, so use the new fields in new code and try them between two places of a **published**",
-      "status": "studio",
-      "kind": "negative",
-      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
-      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403; VipServerId and plain TeleportAsync Request Context Failure; ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
+      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403. VipServerId and plain TeleportAsync Request Context Failure. ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
       "checked": "2026-11-05, engine 0.746.0.7461264"
     },
     {
       "id": "networking-vds-08",
       "file": "references/networking.md",
-      "quote": "-- Studio 0.746 gave \"HTTP 403 (Forbidden)\" here. Use Test or Team Test in a newer build.",
+      "quote": "`Deprecated`. Use the new fields in new code, and try them between two places of a **published**",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403. VipServerId and plain TeleportAsync Request Context Failure. ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-vds-09",
+      "file": "references/networking.md",
+      "quote": "Studio 0.746 gave \"HTTP 403 (Forbidden)\" here. Use Test or Team Test in a newer build.",
       "status": "docs",
       "kind": "fact",
-      "source": "Roblox/creator-docs projects/teleport.md#test-teleports-in-studio (last_updated 2026-12-18); Studio 0.746 run of 2026-11-05",
+      "source": "Roblox/creator-docs projects/teleport.md#test-teleports-in-studio (last_updated 2026-12-18) and Studio 0.746 run of 2026-11-05",
       "evidence": "Test and Team Test support TeleportAsync.",
       "checked": "2026-12-25"
     },

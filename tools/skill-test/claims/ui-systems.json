@@ -366,8 +366,8 @@
       "quote": "**Upgraded UIShadows (full release 2026-11-05, staff post):** text shadows (`Mode =",
       "status": "docs",
       "kind": "number",
-      "source": "DevForum topic 4934553 (Roblox Staff, update 2026-11-05); Roblox/creator-docs ui/appearance-modifiers.md; reference/engine/classes/UIShadow",
-      "evidence": "\"now fully released and available to publish in your games\"; \"we have removed the Upgraded UIShadows flag\"; Limitations: no Path2D, no textures.",
+      "source": "DevForum topic 4934553 (Roblox Staff, update 2026-11-05) and Roblox/creator-docs ui/appearance-modifiers.md and reference/engine/classes/UIShadow",
+      "evidence": "\"now fully released and available to publish in your games\". \"we have removed the Upgraded UIShadows flag\". Limitations: no Path2D, no textures.",
       "checked": "2026-12-25"
     },
     {
@@ -376,8 +376,8 @@
       "quote": "and the *Upgraded UIShadows* beta flag was removed.",
       "status": "docs",
       "kind": "negative",
-      "source": "DevForum topic 4934553 (Roblox Staff, update 2026-11-05); Roblox/creator-docs ui/appearance-modifiers.md; reference/engine/classes/UIShadow",
-      "evidence": "\"now fully released and available to publish in your games\"; \"we have removed the Upgraded UIShadows flag\"; Limitations: no Path2D, no textures.",
+      "source": "DevForum topic 4934553 (Roblox Staff, update 2026-11-05) and Roblox/creator-docs ui/appearance-modifiers.md and reference/engine/classes/UIShadow",
+      "evidence": "\"now fully released and available to publish in your games\". \"we have removed the Upgraded UIShadows flag\". Limitations: no Path2D, no textures.",
       "checked": "2026-12-25"
     },
     {
@@ -386,8 +386,8 @@
       "quote": "Cannot apply textures to a `UIShadow`.",
       "status": "docs",
       "kind": "negative",
-      "source": "DevForum topic 4934553 (Roblox Staff, update 2026-11-05); Roblox/creator-docs ui/appearance-modifiers.md; reference/engine/classes/UIShadow",
-      "evidence": "\"now fully released and available to publish in your games\"; \"we have removed the Upgraded UIShadows flag\"; Limitations: no Path2D, no textures.",
+      "source": "DevForum topic 4934553 (Roblox Staff, update 2026-11-05) and Roblox/creator-docs ui/appearance-modifiers.md and reference/engine/classes/UIShadow",
+      "evidence": "\"now fully released and available to publish in your games\". \"we have removed the Upgraded UIShadows flag\". Limitations: no Path2D, no textures.",
       "checked": "2026-12-25"
     },
     {
@@ -397,7 +397,7 @@
       "status": "docs",
       "kind": "number",
       "source": "DevForum topic 4846594 (Roblox Staff, update 2026-10-29)",
-      "evidence": "\"now fully released and available to publish in your experiences\"; \"we have removed the Upgraded UIGradients flag from the Studio Beta Features tab\".",
+      "evidence": "\"now fully released and available to publish in your experiences\". \"we have removed the Upgraded UIGradients flag from the Studio Beta Features tab\".",
       "checked": "2026-12-25"
     },
     {
@@ -407,7 +407,7 @@
       "status": "docs",
       "kind": "negative",
       "source": "DevForum topic 4846594 (Roblox Staff, update 2026-10-29)",
-      "evidence": "\"now fully released and available to publish in your experiences\"; \"we have removed the Upgraded UIGradients flag from the Studio Beta Features tab\".",
+      "evidence": "\"now fully released and available to publish in your experiences\". \"we have removed the Upgraded UIGradients flag from the Studio Beta Features tab\".",
       "checked": "2026-12-25"
     },
     {
@@ -417,7 +417,7 @@
       "status": "docs",
       "kind": "number",
       "source": "Roblox/creator-docs reference/engine/classes/StyleRule (last_updated 2026-12-18)",
-      "evidence": "The Selector text lists the built-in selectors; WideContainer is not in the list.",
+      "evidence": "The Selector text lists the built-in selectors. WideContainer is not in the list.",
       "checked": "2026-12-25"
     },
     {
@@ -427,7 +427,7 @@
       "status": "docs",
       "kind": "negative",
       "source": "Roblox/creator-docs reference/engine/classes/StyleRule (last_updated 2026-12-18)",
-      "evidence": "The Selector text lists the built-in selectors; WideContainer is not in the list.",
+      "evidence": "The Selector text lists the built-in selectors. WideContainer is not in the list.",
       "checked": "2026-12-25"
     },
     {
@@ -436,8 +436,8 @@
       "quote": "Only one `StyleSheet` can apply to a given tree",
       "status": "docs",
       "kind": "negative",
-      "source": "Roblox/creator-docs ui/styling.md; reference/engine/classes/StyleRule",
-      "evidence": "\"A StyleLink instance links a StyleSheet and its associated rules to a parent ScreenGui ... Only one StyleSheet can apply to a given tree\"; StyleRule.Priority: higher priority values take precedence.",
+      "source": "Roblox/creator-docs ui/styling.md and reference/engine/classes/StyleRule",
+      "evidence": "\"A StyleLink instance links a StyleSheet and its associated rules to a parent ScreenGui ... Only one StyleSheet can apply to a given tree\". StyleRule.Priority: higher priority values take precedence.",
       "checked": "2026-12-25"
     },
     {
@@ -446,8 +446,8 @@
       "quote": "`ShowBehindParent` | `boolean` | `false` masks the shadow behind a transparent parent (default `true`)",
       "status": "docs",
       "kind": "fact",
-      "source": "DevForum topic 4934553 (Roblox Staff, update 2026-11-05); Roblox/creator-docs ui/appearance-modifiers.md; reference/engine/classes/UIShadow",
-      "evidence": "\"now fully released and available to publish in your games\"; \"we have removed the Upgraded UIShadows flag\"; Limitations: no Path2D, no textures.",
+      "source": "DevForum topic 4934553 (Roblox Staff, update 2026-11-05) and Roblox/creator-docs ui/appearance-modifiers.md and reference/engine/classes/UIShadow",
+      "evidence": "\"now fully released and available to publish in your games\". \"we have removed the Upgraded UIShadows flag\". Limitations: no Path2D, no textures.",
       "checked": "2026-12-25"
     },
     {
@@ -463,7 +463,7 @@
     {
       "id": "false-widecontainer-builtin",
       "file": "references/ui-systems.md",
-      "quote": "`@WideContainer` — active when the parent container is wide",
+      "quote": "active when the parent container is wide",
       "status": "false",
       "kind": "regression",
       "source": "",

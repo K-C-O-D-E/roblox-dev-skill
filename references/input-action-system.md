@@ -27,7 +27,7 @@ input events everywhere.
 | System | Status (0.749) | Best For |
 |---|---|---|
 | **Input Action System (IAS)** (`InputContext` / `InputAction` / `InputBinding`) | **Recommended for new work** (GA June 2026) | Cross-platform gameplay/UI actions, priority/sinking contexts, rebinding, Server Authority, Character Controller Library |
-| **`ContextActionService` (CAS)** | Not deprecated in 0.749 dump; docs note `BindAction()` and related binding methods *"aren't recommended for new work and are planned for deprecation"* | Existing codebases; keep working without rushing a rewrite |
+| **`ContextActionService` (CAS)** | Not deprecated in the 0.749 dump. The docs say that `BindAction()` and related binding methods *"aren't recommended for new work and are planned for deprecation"* | Existing codebases. Keep working without rushing a rewrite |
 | **`UserInputService` (UIS)** | Active (not deprecated) | Low-level device queries (`PreferredInput`, `TouchEnabled`, `KeyboardEnabled`), raw pointer/virtual input |
 
 > **It does not deprecate `UserInputService` or remove `ContextActionService`.** Verified against

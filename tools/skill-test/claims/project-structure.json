@@ -213,7 +213,7 @@
     {
       "id": "project-structure-vds-02",
       "file": "references/project-structure.md",
-      "quote": "In the Explorer, right-click a folder → Script Sync → Sync with Directory…",
+      "quote": "In the Explorer, right-click a folder and select **Script Sync**, then **Sync with Directory…**",
       "status": "docs",
       "kind": "fact",
       "source": "Roblox/creator-docs scripting/sync.md (last_updated 2026-12-18)",
@@ -233,7 +233,7 @@
     {
       "id": "false-scriptsync-menu",
       "file": "references/project-structure.md",
-      "quote": "In Studio: File → Script Sync → Enable Script Sync",
+      "quote": "Enable Script Sync",
       "status": "false",
       "kind": "regression",
       "source": "",

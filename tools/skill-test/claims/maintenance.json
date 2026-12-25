@@ -157,7 +157,7 @@
       "status": "docs",
       "kind": "fact",
       "source": "HTTP check of both links, 2026-12-25",
-      "evidence": "release-notes/62 gives HTTP 200; release-notes/58 gives HTTP 404.",
+      "evidence": "release-notes/62 gives HTTP 200. release-notes/58 gives HTTP 404.",
       "checked": "2026-12-25"
     },
     {

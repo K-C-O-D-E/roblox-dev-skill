@@ -255,7 +255,7 @@ local damage = calcFunc:Invoke(50, 1.5)  --> 75
 > 3. **Cyclic table references cause errors** — tables referencing themselves fail
 > 4. **Large tables have performance cost** — deep-copy is O(n) on table size
 > 5. `BindableEvent:Fire()` runs listeners before it returns only when `Workspace.SignalBehavior`
->    (`NotScriptable`: set it in the Properties window) is `Immediate`; `Default` is the same at this
+>    (`NotScriptable`: set it in the Properties window) is `Immediate`. `Default` is the same at this
 >    time. Template places use `Deferred`: the listeners run at the next resumption point, so do
 >    not read a listener's result right after `Fire()`
 >
@@ -562,13 +562,13 @@ players must reach that server later. `TeleportAsyncResult.ReservedServerAccessC
 these teleports; read `result.PrivateServerId`.
 
 **What Studio 0.746 does with them (2026-11-05):** both fields can be set and read back (a
-non-GUID string is accepted too). The Access Code V2 refusal that 0.745 gave is gone, but that
-build could not complete a teleport: `ReservedServerId` failed `HTTP 403 (Forbidden)`, `VipServerId`
-and a plain `TeleportAsync` failed `Request Context Failure`, and `ReserveServerAsync` failed `HTTP
-403`. **Test** and **Team Test** can now run `TeleportAsync` teleports (see below), but a teleport with
+non-GUID string is accepted too). The Access Code V2 refusal that 0.745 gave is gone. No teleport
+completed in Studio 0.746: `ReservedServerId` failed `HTTP 403 (Forbidden)`, `VipServerId` and a plain
+`TeleportAsync` failed `Request Context Failure`, and `ReserveServerAsync` failed `HTTP 403`.
+**Test** and **Team Test** can run `TeleportAsync` teleports (see below), but a teleport with
 `VipServerId` still fails there. This skill did not run the new modes or a live server.
 The 0.746 dump tags `ReserveServerAsync`, `ReservedServerAccessCode` and `ShouldReserveServer`
-`Deprecated`, so use the new fields in new code and try them between two places of a **published**
+`Deprecated`. Use the new fields in new code, and try them between two places of a **published**
 game before you ship. The docs say servers
 made with access codes keep working, so existing code still runs.
 
