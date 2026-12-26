@@ -419,32 +419,24 @@ replacing image-based shadow workarounds. Add as a child of any `GuiObject`.
 | `Spread` | `UDim2` | Expands or shrinks the shadow relative to the parent size |
 | `ZIndex` | `number` | Render order among sibling `UIShadow` instances (negative values only) |
 | `Enabled` | `boolean` | Toggle shadow visibility (default `true`) |
-| `Mode` | `Enum.ApplyShadowMode` | `Shape` (default) or `Text` — *Upgraded UIShadows beta* |
-| `Inset` | `boolean` | Shadow inside the parent instead of behind (default `false`) — *beta* |
-| `ShowBehindParent` | `boolean` | `false` masks the shadow behind a transparent parent (default `true`) — *beta* |
+| `Mode` | `Enum.ApplyShadowMode` | `Shape` (default) or `Text` (follows the glyphs of a text object) |
+| `Inset` | `boolean` | Shadow inside the parent instead of behind (default `false`) |
+| `ShowBehindParent` | `boolean` | `false` masks the shadow behind a transparent parent (default `true`) |
 
 **Key behaviors:**
 - Automatically respects `UICorner` rounding on the parent.
 - Rotates with the parent's `Rotation` property.
 - Multiple `UIShadow` children are supported; order via `ZIndex`.
 
-**Upgraded UIShadows (Studio beta, documented 2026-10-13):** the UI guide (*Appearance
-modifiers → Shadow*) now describes text shadows (`Mode = Enum.ApplyShadowMode.Text` follows the
-glyphs of a `TextLabel`, `TextButton` or `TextBox`), inset shadows, `ShowBehindParent`, and a
-`UIGradient` child that colors the shadow — behind **File ⟩ Beta Features ⟩ Upgraded UIShadows**.
-The three properties are in the 0.742 API dump. In Studio 0.742 a plugin, a server `Script` and a
-`LocalScript` each set and read back `Mode = Text`, `Inset`, `ShowBehindParent` and a `UIGradient`
-child without error — so a write succeeding does **not** tell you the beta is on; whether they
-render without the beta or in a published game was not checked. Since 2026-10-15 the `UIShadow`
-class reference documents them too (without a beta notice), and its only remaining limits are
-`Path2D` and textures; the UI guide still marks them as the beta. Treat them like any Studio beta: do not rely on them in a published game
-until the beta is released.
+**Upgraded UIShadows (full release 2026-11-05, staff post):** text shadows (`Mode =
+Enum.ApplyShadowMode.Text` follows the glyphs of a `TextLabel`, `TextButton` or `TextBox`), inset
+shadows, `ShowBehindParent`, and a `UIGradient` child that colors the shadow. You can publish them,
+and the *Upgraded UIShadows* beta flag was removed.
 
-**Limitations (without the beta):**
-- Does **not** render text-shaped shadows — only the rectangular bounding box.
-- Does **not** support inset shadows.
-- Cannot apply `UIGradient` to a `UIShadow`.
-- Does **not** work with `Path2D` (the beta does not change this).
+**Limitations:**
+- `Spread`, `Inset` and `ShowBehindParent` have no effect in text mode.
+- Does **not** work with `Path2D`.
+- Cannot apply textures to a `UIShadow`.
 
 <!-- skilltest: prelude screen-gui; expect ui-shadow -->
 ```luau
@@ -496,12 +488,10 @@ shadowImage.Parent = card  -- layered behind content
 Since 2026-10-15 the UI guide (*Appearance modifiers → Gradient*) documents `UIGradient.Type`
 (`Enum.GradientType.Linear` / `Radial` / `Elliptical` / `Conical`), `Scale` and `TileMode`
 (`Enum.GradientTileMode.Clamp` / `Repeat` / `Mirror`). All three were `NotBrowsable` in the 0.743
-API dump and lost the tag in 0.746 (a Script reads `Linear`, `1`, `Clamp` on a new gradient). In
-published flags (`clientsettingscdn`, 2026-11-23), `FFlagUpgradedUIGradientsBetaFeature` is now
-`False` in Studio while `FFlagUIGradientExtendedModes4` is `True` across Studio and all player
-clients; the UI guide still labels them under the **Upgraded UIGradients** beta, and rendering was
-not visually verified here, so check visually in a playtest before relying on non-`Linear` gradients
-in production.
+API dump and lost the tag in 0.746 (a Script reads `Linear`, `1`, `Clamp` on a new gradient). They
+are in **full release** since 2026-10-29 (staff post): you can publish them, and the *Upgraded
+UIGradients* beta flag was removed. Staff names one known issue: more visible color bands in some
+dark gradients. This skill did not check the rendering, so look at them in a playtest.
 
 ### `GuiObject.SelectionGained` / `SelectionLost`, `ParticleEmitter`, and `ParticleEmitter2D` (0.748–0.749)
 
@@ -593,10 +583,14 @@ mobileQuery.Parent = styleSheet
 ### Built-in Selectors
 
 Roblox provides pre-configured selectors you can use in `StyleRule.Selector`
-without creating your own `StyleQuery` instances:
+without creating your own `StyleQuery` instances (list from the `StyleRule` reference, 2026-12-18):
 
-- `@PreferredTextSizeLarge` — active when the player has selected large text
-- `@WideContainer` — active when the parent container is wide
+- `@PreferredTextSizeMedium` / `Large` / `Larger` / `Largest`: the text size that the player selected
+- `@PreferredInputTouch` / `@PreferredInputGamepad` / `@PreferredInputKeyboardAndMouse`
+- `@ViewportDisplaySizeSmall` / `Medium` / `Large`
+- `@ReducedMotionEnabledTrue` / `@ReducedMotionEnabledFalse`
+
+A name such as `@WideContainer` is not built in: make a `StyleQuery` with that name first.
 
 ### Style Editor Improvements (Studio)
 
@@ -608,24 +602,25 @@ without creating your own `StyleQuery` instances:
 ### StyleSheet & StyleRule Architecture
 
 `StyleSheet` and `StyleRule` provide a cascading style system similar to CSS.
-A `StyleSheet` is parented to a `ScreenGui` (or any `GuiObject`) and contains
-`StyleRule` children that match UI elements via `StyleQuery` selectors.
+A `StyleSheet` contains `StyleRule` children. Keep it in `ReplicatedStorage`, and put a `StyleLink`
+in each `ScreenGui` that uses it (`StyleLink.StyleSheet = designSheet`).
 
 **Hierarchy:**
 ```
+ReplicatedStorage
+└─ StyleSheet
+    ├─ StyleRule (Selector: ".button", property overrides such as BackgroundColor3)
+    └─ StyleRule (Selector: ".header")
 ScreenGui
-├─ StyleSheet
-│   ├─ StyleRule (Selector: ".button")
-│   │   ├─ StyleQuery (matches Tag "button")
-│   │   └─ Property overrides (BackgroundColor3, etc.)
-│   └─ StyleRule (Selector: ".header")
-├─ Frame
-│   └─ TextButton (Tag: "button")
+├─ StyleLink (StyleSheet = the sheet above)
+└─ Frame
+    └─ TextButton (Tag: "button")
 ```
 
 **Key points:**
-- `StyleSheet` must be a descendant of the UI tree it styles
-- `StyleRule` children are evaluated in order (later rules override earlier ones)
+- The `StyleLink` applies the sheet to its parent `ScreenGui` and all `GuiObject`s in it
+- Only one `StyleSheet` can apply to a given tree
+- `StyleRule.Priority` decides between rules that set the same property: the higher value wins
 - Selectors use `CollectionService` tags for matching
 - Properties set directly on instances override stylesheet values
 

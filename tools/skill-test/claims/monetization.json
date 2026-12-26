@@ -11,16 +11,6 @@
       "checked": "2026-10-11, engine 0.742.0.7421053"
     },
     {
-      "id": "false-publish-refund-60",
-      "file": "references/monetization.md",
-      "quote": "After 60+ days of maintained engagement",
-      "kind": "regression",
-      "status": "false",
-      "source": "",
-      "evidence": "Refunded 90 days after eligibility (or payment).",
-      "checked": "2026-10-11, engine 0.742.0.7421053"
-    },
-    {
       "id": "false-quote-originally",
       "file": "references/monetization.md",
       "quote": "\"never originally designed for",
@@ -38,16 +28,6 @@
       "status": "false",
       "source": "",
       "evidence": "Not a member in the 0.742 API dump; strict type check of the composed fragment failed on it.",
-      "checked": "2026-10-11, engine 0.742.0.7421053"
-    },
-    {
-      "id": "false-transfer-2sv",
-      "file": "references/monetization.md",
-      "quote": "| Daily limit (with 2SV) | 5,000 Robux/day |",
-      "kind": "regression",
-      "status": "false",
-      "source": "",
-      "evidence": "No source; staff FAQ gives 500/day, 1,000/month.",
       "checked": "2026-10-11, engine 0.742.0.7421053"
     },
     {
@@ -141,26 +121,6 @@
       "checked": "2026-10-11, engine 0.742.0.7421053"
     },
     {
-      "id": "monetization-015",
-      "file": "references/monetization.md",
-      "quote": "Roblox monetization (checked 2026-10-11) consists of:",
-      "status": "advice",
-      "kind": "number",
-      "source": "",
-      "evidence": "",
-      "checked": ""
-    },
-    {
-      "id": "monetization-016",
-      "file": "references/monetization.md",
-      "quote": "Daily / monthly limit | 500 Robux per day, 1,000 per month. Asked whether this would scale by age or verification, Roblox said it is \"intentionally starting with this limit\" (staff FAQ, May 2026). No higher tier is documented",
-      "status": "docs",
-      "kind": "number",
-      "source": "DevForum topic 4618396 (Roblox, 2026-05-04) and its FAQ update",
-      "evidence": "FAQ: \"Transfers API limits (500 Robux/day, 1000/month) ... intentionally starting with this limit\".",
-      "checked": "2026-10-11, engine 0.742.0.7421053"
-    },
-    {
       "id": "monetization-017",
       "file": "references/monetization.md",
       "quote": "(2026-10-11) calls `ProcessReceipt` \"legacy\" and documents",
@@ -216,16 +176,6 @@
       "quote": "Roblox staff, 2026-05-11).",
       "status": "docs",
       "kind": "number",
-      "source": "DevForum topic 4630944 (Roblox Staff, 2026-05-11)",
-      "evidence": "As above.",
-      "checked": "2026-10-11, engine 0.742.0.7421053"
-    },
-    {
-      "id": "monetization-023",
-      "file": "references/monetization.md",
-      "quote": "or 90 days after payment if it never does",
-      "status": "docs",
-      "kind": "negative",
       "source": "DevForum topic 4630944 (Roblox Staff, 2026-05-11)",
       "evidence": "As above.",
       "checked": "2026-10-11, engine 0.742.0.7421053"
@@ -309,46 +259,6 @@
       "source": "Roblox/creator-docs 8ebfd797 / 65621e8c production/monetization/private-servers.md",
       "evidence": "Alert: Plus subscribers get paid private servers at no cost; \"You still earn up to 100 Robux per subscriber each month based on the time they spend\"; price change cancels active subscriptions",
       "checked": "2026-10-21, engine 0.743.0.7431133"
-    },
-    {
-      "id": "monetization-034",
-      "file": "references/monetization.md",
-      "quote": "**`GetPassOwnershipAsync` now answers, but it is undocumented.** Engine 0.743 added",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
-      "evidence": "Script and execute_luau Server: GetPassOwnershipAsync(player, 1) = {Owned=false, Active=false}; an owned pass = {Owned=true, Active=true}; player.UserId: Unable to cast value to Object. http_get on MarketplaceService.md: no match for the name.",
-      "checked": "2026-11-07, engine 0.746.0.7461269"
-    },
-    {
-      "id": "monetization-035",
-      "file": "references/monetization.md",
-      "quote": "0.746.0.7461264; on 2026-11-07 (0.746.0.7461269) a server Script got `{ Owned, Active }`:",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
-      "evidence": "Script and execute_luau Server: GetPassOwnershipAsync(player, 1) = {Owned=false, Active=false}; an owned pass = {Owned=true, Active=true}; player.UserId: Unable to cast value to Object. http_get on MarketplaceService.md: no match for the name.",
-      "checked": "2026-11-07, engine 0.746.0.7461269"
-    },
-    {
-      "id": "monetization-036",
-      "file": "references/monetization.md",
-      "quote": "`false, false` for a pass the player does not own, and `true, true` for one they do. It takes a",
-      "status": "studio",
-      "kind": "negative",
-      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
-      "evidence": "Script and execute_luau Server: GetPassOwnershipAsync(player, 1) = {Owned=false, Active=false}; an owned pass = {Owned=true, Active=true}; player.UserId: Unable to cast value to Object. http_get on MarketplaceService.md: no match for the name.",
-      "checked": "2026-11-07, engine 0.746.0.7461269"
-    },
-    {
-      "id": "monetization-037",
-      "file": "references/monetization.md",
-      "quote": "`Player`: a UserId fails with `Unable to cast value to Object`. There is no docs page, so what",
-      "status": "studio",
-      "kind": "negative",
-      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
-      "evidence": "Script and execute_luau Server: GetPassOwnershipAsync(player, 1) = {Owned=false, Active=false}; an owned pass = {Owned=true, Active=true}; player.UserId: Unable to cast value to Object. http_get on MarketplaceService.md: no match for the name.",
-      "checked": "2026-11-07, engine 0.746.0.7461269"
     },
     {
       "id": "monetization-038",
@@ -439,6 +349,156 @@
       "source": "Roblox/creator-docs reference/engine/classes/Players.yaml (UserSubscriptionStatusChanged)",
       "evidence": "Official reference: fires after the purchase modal closes; params (user, subscriptionId); only server scripts receive it. API dump 0.742: MarketplaceService has no SubscriptionStatusChanged (the old example used it); MarketplaceService.UserSubscriptionStatusChanged is RobloxScriptSecurity.",
       "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-vds-01",
+      "file": "references/monetization.md",
+      "quote": "Roblox monetization (checked 2026-12-25) consists of:",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs production/monetization (index)",
+      "evidence": "Page checked 2026-12-25.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "monetization-vds-02",
+      "file": "references/monetization.md",
+      "quote": "**Creator Rewards**: automatic rewards. They replaced Engagement-Based Payouts on July 24, 2025",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs production/monetization/engagement-based-payouts.md",
+      "evidence": "The page says that the program is deprecated and that Creator Rewards replaced it.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "monetization-vds-03",
+      "file": "references/monetization.md",
+      "quote": "**Free trials make \"has the pass\" different from \"bought the pass\".** Since December 2, 2026 a pass",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs production/monetization/passes.md (last_updated 2026-12-18) and DevForum topic 4995943 (Roblox Staff, 2026-11-18)",
+      "evidence": "\"Starting December 2, 2026, free trials are available\". Table of trial events: \"Trial ends | No event fires\". Fields: Owned, Active, StartTime and EndTime. \"On the client, the method can only query the local player.\"",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "monetization-vds-04",
+      "file": "references/monetization.md",
+      "quote": "only the local player. It takes a `Player`: a UserId fails with `Unable to cast value to Object`",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "Script and execute_luau Server: GetPassOwnershipAsync(player, 1) = {Owned=false, Active=false}. An owned pass = {Owned=true, Active=true}. player.UserId: \"Unable to cast value to Object\".",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "monetization-vds-05",
+      "file": "references/monetization.md",
+      "quote": "(measured in Studio 0.746.0.7461269).",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "Script and execute_luau Server: GetPassOwnershipAsync(player, 1) = {Owned=false, Active=false}. An owned pass = {Owned=true, Active=true}. player.UserId: \"Unable to cast value to Object\".",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "monetization-vds-06",
+      "file": "references/monetization.md",
+      "quote": "Age | Sender and recipient: a user of 18 or older must be age checked. A user under 16 (under 18 in some regions) must have a linked parental account and parental approval for **each** transfer (staff update, 2026-06-02)",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4637912 (Roblox Staff, update 2026-06-02)",
+      "evidence": "\"we have lowered the minimum age for transfers without parental approval from 18 to 16 in most regions ... certain regions continue to require parental approval for users under 18\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "monetization-vds-07",
+      "file": "references/monetization.md",
+      "quote": "Daily / monthly limit | 500 Robux per day and 1,000 per month. An account in good standing with 2-Step Verification has 5,000 per day and 10,000 per month (staff update, 2026-05-20)",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4637912 (Roblox Staff, update 2026-05-20) and topic 4618396 (2026-05-04)",
+      "evidence": "\"users with 2-Step Verification enabled and accounts in good standing will become eligible for higher transfer limits: 5,000 Robux per day and 10,000 Robux per month\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "monetization-vds-08",
+      "file": "references/monetization.md",
+      "quote": "(*Publish games and places* page, 2026-12-18). The staff post of 2026-05-11 gives a different rule: an",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs production/publishing/publish-games-and-places.md (last_updated 2026-12-18) and DevForum topic 4630944 (2026-05-11)",
+      "evidence": "\"subscription for 2 consecutive months\". \"maintains 25 highly engaged players for 60 days without moderation\". \"one-time, refundable fee of 50,000 Robux per game\". \"As long as your game remains in good standing and maintains 25 highly engaged players, you can withdraw your fee and maintain Roblox Kids and Select eligibility.\" Staff post: \"automatically refunded 90 days after your game becomes eligible\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "monetization-vds-09",
+      "file": "references/monetization.md",
+      "quote": "that the recipient receives are not eligible (*Robux transfers* and *Roblox Plus* pages, 2026-12-18):",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs production/monetization/robux-transfers.md and roblox-plus.md",
+      "evidence": "\"Robux your game earns from transfers is eligible for the DevEx program\". \"Robux received through transfers are not eligible for the DevEx program.\"",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "monetization-vds-10",
+      "file": "references/monetization.md",
+      "quote": "Revenue split: a price in Robux gives you 70% each month. A price in local currency gives you 70%",
+      "status": "docs",
+      "kind": "fact",
+      "source": "Roblox/creator-docs production/monetization/subscriptions.md",
+      "evidence": "Payouts: \"70% of subscription earnings each month | 70% in the first month, then 100% in subsequent months\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "monetization-vds-11",
+      "file": "references/monetization.md",
+      "quote": "Trade and resale of limited items by Plus or Premium subscribers (platform-level)",
+      "status": "docs",
+      "kind": "fact",
+      "source": "Roblox/creator-docs production/monetization/roblox-plus.md",
+      "evidence": "\"Subscribers can trade and resell limited items ... Premium subscribers have the same Marketplace access.\"",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "monetization-vds-12",
+      "file": "references/monetization.md",
+      "quote": "**Publish your experience** (1,000 Robux fee, or 2 consecutive months of Roblox Plus or Premium)",
+      "status": "docs",
+      "kind": "fact",
+      "source": "Roblox/creator-docs production/publishing/publish-games-and-places.md",
+      "evidence": "\"subscription for 2 consecutive months\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-passownership-undocumented",
+      "file": "references/monetization.md",
+      "quote": "now answers, but it is undocumented",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "The Passes page documents the method and its fields (free trials from 2026-12-02).",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-transfer-no-higher-tier",
+      "file": "references/monetization.md",
+      "quote": "No higher tier is documented",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "Staff update of 2026-05-20: 5,000 per day and 10,000 per month with 2-Step Verification.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-subscription-split",
+      "file": "references/monetization.md",
+      "quote": "Revenue split: same as other in-experience purchases",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "Local currency gives 70% in the first month and 100% from the second month.",
+      "checked": "2026-12-25"
     }
   ]
 }

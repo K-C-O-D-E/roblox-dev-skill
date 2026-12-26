@@ -187,7 +187,7 @@ end
 MarketplaceService.PromptGamePassPurchaseFinished:Connect(
     function(player: Player, passId: number, wasPurchased: boolean)
         if wasPurchased and passId == GAME_PASS_ID then
-            -- Grant benefit
+            -- Grant the session benefit. Check `Owned` before a permanent grant.
         end
     end
 )
@@ -308,7 +308,7 @@ failure recovery. Data loss is irreversible.
 
 | Change | Date | Action Required |
 |--------|------|-----------------|
-| Publishing requirement: a one-time, **refundable** 1,000 Robux fee per game, as an alternative to a Plus/Premium subscription, to publish to all ages (rollout began May 19) | May 19 | Budget for new game launches |
+| Publishing requirement: a one-time, **refundable** 1,000 Robux fee per game to publish to all ages. The alternative is 2 consecutive months of a Plus/Premium subscription (rollout began May 19) | May 19 | Budget for new game launches |
 | **Cross-game sales DISABLED** | May 29 | Use Transfers API for donations. See `references/monetization.md` |
 
 ### June 2026
@@ -405,13 +405,15 @@ Derived by diffing the **0.746.0.7461269 and 0.748.0.7481526 Full API Dumps loca
 
 ### `PlayerOwnsAsset` Breaking Change (Early 2026)
 
-Inventory privacy enforcement changed the behavior of `PlayerOwnsAsset` and
-inventory web APIs. Player inventory is now private by default.
+Since January 27, 2026 the client follows the inventory visibility setting of each player. A
+`LocalScript` call about **another** player can throw an error (HTTP 403). A server call has no
+change, and a client can always check `Players.LocalPlayer`. The same rule starts for
+`PlayerOwnsBundleAsync` on January 15, 2027 (staff post, 2026-12-15).
 
 <!-- skilltest: prelude ownership-ids -->
 ```lua
--- ⚠️ This may now return false even if the player owns the asset
--- due to privacy settings. (PlayerOwnsAsset, without Async, is deprecated.)
+-- Call this on the server. A failed call does not mean "not owned": treat it as unknown.
+-- (PlayerOwnsAsset, without Async, is deprecated.)
 local success, owns = pcall(function()
     return MarketplaceService:PlayerOwnsAssetAsync(player, assetId)
 end)
@@ -429,14 +431,18 @@ end)
 | Game Passes | `MarketplaceService:UserOwnsGamePassAsync(player.UserId, passId)` |
 | Badges | `BadgeService:UserHasBadgeAsync(player.UserId, badgeId)` |
 | Avatar items | Open Cloud Inventory API for a server-side check. `AvatarEditorService:GetItemDetailsAsync()` returns an `Owned` field, but per the official page it describes the **current user** only — a client-side answer about the local player, so never trust it to grant anything. (Its non-Async form `GetItemDetails()` is deprecated) |
-| Generic assets | Open Cloud `GET /cloud/v2/users/{userId}/inventory-items` |
+| Generic assets | `MarketplaceService:PlayerOwnsAssetAsync(player, assetId)` on the server, or Open Cloud `GET /cloud/v2/users/{userId}/inventory-items` |
 
-**Migration**: Use the new Economy API endpoints for asset ownership checks.
-Consult https://create.roblox.com/docs for the latest API reference.
+**Migration**: Move each check about another player from a `LocalScript` to a server `Script`, inside
+`pcall`. Replace calls to `inventory.roblox.com` with the Open Cloud Inventory API.
 
-### `UserHasBadgeAsync` / `CheckUserBadgesAsync` (March 2026)
+### `UserHasBadgeAsync` / `CheckUserBadgesAsync`
 
-Modified return behavior. Check current documentation for updated return values.
+`CheckUserBadgesAsync` is **deprecated**: use `GetUserBadgesAsync`. `UserHasBadgeAsync` is current.
+Keep it in a `pcall`. It has 2 limits (*BadgeService* page, checked 2026-12-25):
+- **Server call:** for a user who was not in the server recently, it checks only the badges of the same
+  experience. For a different badge it returns `false` with no error.
+- **Client call:** it operates only for the local user.
 
 ---
 
@@ -458,12 +464,17 @@ Modified return behavior. Check current documentation for updated return values.
 > 0.745 does not match that last point** for the account tested here (see step 3 below). In-game
 > group checks (`IsInGroupAsync`, `GetRankInGroupAsync`) do not change; Open Cloud group APIs use
 > the group's domain. When another domain reads a stored identity, store `user:ToString()`.
+>
+> **Re-checked 2026-12-25:** the page still says "have not rolled out broadly yet". Staff plans **ban
+> lists** for 2027-01-29, "before Scoped User IDs" (DevForum topic 4984348). Staff gives no exact date for the
+> scoped IDs. The same post says: "we will be sure to communicate updates on Scoped User IDs as we get closer to rollout in January."
+> The post does not say if this is the rollout of the ban lists or of the scoped IDs.
 
 ### What Does NOT Change
 - **Single-game DataStores**: `Player_{UserId}` pattern **still works**. No migration needed.
 - `player.UserId` continues to return a numeric value (Global for existing players, Scoped for new)
-- Scoped and global IDs do not collide: "A domain-scoped user ID does not collide with any existing
-  global user ID" (official *Users and domain-scoped user IDs* page, checked 2026-10-11)
+- Scoped and global IDs do not collide: "A scoped user ID does not collide with any existing global user ID"
+  (official *Users and scoped user IDs* page, checked 2026-12-25)
 - Friends, chat, avatar services continue working
 
 ### What BREAKS
@@ -495,7 +506,7 @@ local user = User.fromId(numericId)
 | Solution | Expected | Purpose |
 |----------|----------|---------|
 | **User Account Linking API** | Promised before the broad rollout (the June roadmap said August 2026; timeline under revision since 2026-09-01) | Consent-based cross-game identity linking |
-| **Ban API improvements** | Promised before the broad rollout (timeline under revision) | Cross-experience ban lists |
+| **Ban lists** | 2027-01-29, before the scoped IDs (staff post, November 2026) | One list bans a player in many games. `BanAsync` receives a `BanListIds` parameter |
 
 ### What to Do NOW
 1. **Audit** cross-game systems (bans, progression, gifting)
@@ -529,7 +540,7 @@ script_grep("PlayerOwnsAsset")       -- breaking change (early 2026)
 script_grep("CrossGameSale")         -- discontinued (May 2026)
 script_grep("AdService")             -- removed signals (June 2026)
 script_grep("Accoutrement")          -- removed props (June 2026)
-script_grep("UserHasBadge")          -- modified behavior (March 2026)
+script_grep("CheckUserBadgesAsync")  -- deprecated (use GetUserBadgesAsync)
 script_grep("LoadCharacterBlocking") -- deprecated in 0.749 (use LoadCharacterAsync)
 script_grep("PromptPhoneBook")       -- deprecated in 0.749 (Call Invite sunset)
 ```

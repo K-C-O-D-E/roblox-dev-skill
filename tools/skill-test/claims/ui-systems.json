@@ -61,26 +61,6 @@
       "checked": "2026-10-11, engine 0.742.0.7421053"
     },
     {
-      "id": "ui-systems-005",
-      "file": "references/ui-systems.md",
-      "quote": "Does **not** render text-shaped shadows — only the rectangular bounding box.",
-      "status": "docs",
-      "kind": "negative",
-      "source": "Roblox/creator-docs UIShadow.yaml",
-      "evidence": "\"renders a shadow of the object's rectangular bounding area, not of the text\".",
-      "checked": "2026-10-11, engine 0.742.0.7421053"
-    },
-    {
-      "id": "ui-systems-006",
-      "file": "references/ui-systems.md",
-      "quote": "Cannot apply `UIGradient` to a `UIShadow`.",
-      "status": "docs",
-      "kind": "negative",
-      "source": "Roblox/creator-docs UIShadow.yaml",
-      "evidence": "\"You cannot apply textures or UIGradients to a UIShadow.\"",
-      "checked": "2026-10-11, engine 0.742.0.7421053"
-    },
-    {
       "id": "ui-systems-007",
       "file": "references/ui-systems.md",
       "quote": "`StyleQuery.IsActive` (read-only `boolean`) — `true` when all conditions match.",
@@ -161,26 +141,6 @@
       "checked": "2026-10-11, engine 0.742.0.7421053"
     },
     {
-      "id": "ui-systems-016",
-      "file": "references/ui-systems.md",
-      "quote": "**Upgraded UIShadows (Studio beta, documented 2026-10-13):** the UI guide (*Appearance",
-      "status": "docs",
-      "kind": "positive",
-      "source": "Roblox/creator-docs ui/appearance-modifiers.md#shadow (commit 2026-10-13)",
-      "evidence": "BetaAlert betaName=\"Upgraded UIShadows\" (File > Beta Features); Mode Shape/Text follows text glyphs of TextLabel/TextButton/TextBox; Inset; ShowBehindParent; \"insert a UIGradient as a child of the UIShadow\". No DevForum announcement found 2026-10-14 (staff jaydubs808 in topic 4896854, 2026-09-30: \"Yes we're working on it\").",
-      "checked": "2026-10-14, engine 0.742.0.7421053"
-    },
-    {
-      "id": "ui-systems-017",
-      "file": "references/ui-systems.md",
-      "quote": "The three properties are in the 0.742 API dump. In Studio 0.742 a plugin, a server `Script` and a",
-      "status": "studio",
-      "kind": "positive",
-      "source": "API dump 0.742 UIShadow",
-      "evidence": "API dump 0.742: Inset (bool, false), Mode (ApplyShadowMode, Shape), ShowBehindParent (bool, true); enum ApplyShadowMode {Shape=0, Text=1}. Studio 0.742.0.7421053 on 2026-10-14: execute_luau in Edit read those defaults and set/read back Mode=Text, Inset=true, ShowBehindParent=false and parented a UIGradient to the UIShadow; a playtest server Script and StarterPlayerScripts LocalScript printed Mode=ok Inset=ok SBP=ok Gradient=ok. Rendering was not inspected.",
-      "checked": "2026-10-14, engine 0.742.0.7421053"
-    },
-    {
       "id": "ui-systems-018",
       "file": "references/ui-systems.md",
       "quote": "render without the beta or in a published game was not checked, and the class reference still",
@@ -188,46 +148,6 @@
       "kind": "regression",
       "source": "Roblox/creator-docs reference/engine/classes/UIShadow.yaml",
       "evidence": "Outdated 2026-10-15: UIShadow.yaml now documents Mode, Inset, ShowBehindParent and the UIGradient child; remaining limits are Path2D and textures.",
-      "checked": "2026-10-17, engine 0.743.0.7431133"
-    },
-    {
-      "id": "ui-systems-019",
-      "file": "references/ui-systems.md",
-      "quote": "- Does **not** work with `Path2D` (the beta does not change this).",
-      "status": "docs",
-      "kind": "negative",
-      "source": "Roblox/creator-docs ui/appearance-modifiers.md#shadow (commit 2026-10-13)",
-      "evidence": "Guide (beta-era text): \"UIShadow doesn't support Path2D or textures.\" Class reference: \"UIShadow does not support Path2D.\"",
-      "checked": "2026-10-14, engine 0.742.0.7421053"
-    },
-    {
-      "id": "ui-systems-020",
-      "file": "references/ui-systems.md",
-      "quote": "child without error — so a write succeeding does **not** tell you the beta is on; whether they",
-      "status": "studio",
-      "kind": "negative",
-      "source": "Studio 0.742.0.7421053 probe 2026-10-14",
-      "evidence": "Writes succeeded from plugin, server Script and LocalScript; the beta toggle state of that Studio was not read, so success is not evidence the beta is enabled (the property writes are not gated by script context).",
-      "checked": "2026-10-14, engine 0.742.0.7421053"
-    },
-    {
-      "id": "ui-systems-022",
-      "file": "references/ui-systems.md",
-      "quote": "render without the beta or in a published game was not checked. Since 2026-10-15 the `UIShadow`",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.742 plugin/Script/LocalScript probes (2.17.1); UIShadow.yaml 2026-10-15",
-      "evidence": "Set/read back without error; rendering not inspected; class reference now documents Mode, Inset, ShowBehindParent, UIGradient child.",
-      "checked": "2026-10-17, engine 0.743.0.7431133"
-    },
-    {
-      "id": "ui-systems-023",
-      "file": "references/ui-systems.md",
-      "quote": "class reference documents them too (without a beta notice), and its only remaining limits are",
-      "status": "docs",
-      "kind": "negative",
-      "source": "UIShadow.yaml (creator-docs 2026-10-15)",
-      "evidence": "Limitations section: no Path2D, no textures; no beta wording (grep 'beta' empty).",
       "checked": "2026-10-17, engine 0.743.0.7431133"
     },
     {
@@ -259,26 +179,6 @@
       "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
       "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: LocalScript: Type=Elliptical, Scale 1->0.25, TileMode Clamp->Mirror, no error.",
       "checked": "2026-11-05, engine 0.746.0.7461264"
-    },
-    {
-      "id": "ui-systems-027",
-      "file": "references/ui-systems.md",
-      "quote": "published flags (`clientsettingscdn`, 2026-11-23), `FFlagUpgradedUIGradientsBetaFeature` is now `False` in Studio while `FFlagUIGradientExtendedModes4` is `True` across Studio and all player",
-      "status": "studio",
-      "kind": "negative",
-      "source": "playtest Script/LocalScript + execute_luau, Studio 0.743.0.7431133 (place 118652544255235), 2026-10-17",
-      "evidence": "clientsettingscdn 2026-11-23: FFlagUpgradedUIGradientsBetaFeature=False in Studio, FFlagUIGradientExtendedModes4=True across all 6 apps.",
-      "checked": "2026-11-23"
-    },
-    {
-      "id": "ui-systems-028",
-      "file": "references/ui-systems.md",
-      "quote": "not visually verified here, so check visually in a playtest before relying on non-`Linear` gradients",
-      "status": "advice",
-      "kind": "negative",
-      "source": "",
-      "evidence": "",
-      "checked": "2026-10-17, engine 0.743.0.7431133"
     },
     {
       "id": "ui-systems-029",
@@ -381,16 +281,6 @@
       "checked": "2026-11-05, engine 0.746.0.7461264"
     },
     {
-      "id": "ui-systems-039",
-      "file": "references/ui-systems.md",
-      "quote": "published flags (`clientsettingscdn`, 2026-11-23), `FFlagUpgradedUIGradientsBetaFeature` is now",
-      "status": "source",
-      "kind": "number",
-      "source": "clientsettingscdn 2026-11-23",
-      "evidence": "clientsettingscdn PCStudioApp/MacStudioApp + 4 clients: FFlagUpgradedUIGradientsBetaFeature=False in Studio, FFlagUIGradientExtendedModes4=True across all 6 apps.",
-      "checked": "2026-11-23"
-    },
-    {
       "id": "ui-systems-041",
       "file": "references/ui-systems.md",
       "quote": "passes one argument (`Enum.GuiNavigationDirection.None`) in Studio `0.748.0.7481526` *(Studio)*.",
@@ -469,6 +359,136 @@
       "source": "docs/studio-0.751.csv",
       "evidence": "ParticleEmitter2D constructed in each context. NotBrowsable removed in the dump.",
       "checked": "2026-12-24"
+    },
+    {
+      "id": "ui-systems-vds-01",
+      "file": "references/ui-systems.md",
+      "quote": "**Upgraded UIShadows (full release 2026-11-05, staff post):** text shadows (`Mode =",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4934553 (Roblox Staff, update 2026-11-05) and Roblox/creator-docs ui/appearance-modifiers.md and reference/engine/classes/UIShadow",
+      "evidence": "\"now fully released and available to publish in your games\". \"we have removed the Upgraded UIShadows flag\". Limitations: no Path2D, no textures.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ui-systems-vds-02",
+      "file": "references/ui-systems.md",
+      "quote": "and the *Upgraded UIShadows* beta flag was removed.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4934553 (Roblox Staff, update 2026-11-05) and Roblox/creator-docs ui/appearance-modifiers.md and reference/engine/classes/UIShadow",
+      "evidence": "\"now fully released and available to publish in your games\". \"we have removed the Upgraded UIShadows flag\". Limitations: no Path2D, no textures.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ui-systems-vds-03",
+      "file": "references/ui-systems.md",
+      "quote": "Cannot apply textures to a `UIShadow`.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4934553 (Roblox Staff, update 2026-11-05) and Roblox/creator-docs ui/appearance-modifiers.md and reference/engine/classes/UIShadow",
+      "evidence": "\"now fully released and available to publish in your games\". \"we have removed the Upgraded UIShadows flag\". Limitations: no Path2D, no textures.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ui-systems-vds-04",
+      "file": "references/ui-systems.md",
+      "quote": "are in **full release** since 2026-10-29 (staff post): you can publish them, and the *Upgraded",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4846594 (Roblox Staff, update 2026-10-29)",
+      "evidence": "\"now fully released and available to publish in your experiences\". \"we have removed the Upgraded UIGradients flag from the Studio Beta Features tab\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ui-systems-vds-05",
+      "file": "references/ui-systems.md",
+      "quote": "UIGradients* beta flag was removed. Staff names one known issue: more visible color bands in some",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4846594 (Roblox Staff, update 2026-10-29)",
+      "evidence": "\"now fully released and available to publish in your experiences\". \"we have removed the Upgraded UIGradients flag from the Studio Beta Features tab\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ui-systems-vds-06",
+      "file": "references/ui-systems.md",
+      "quote": "without creating your own `StyleQuery` instances (list from the `StyleRule` reference, 2026-12-18):",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs reference/engine/classes/StyleRule (last_updated 2026-12-18)",
+      "evidence": "The Selector text lists the built-in selectors. WideContainer is not in the list.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ui-systems-vds-07",
+      "file": "references/ui-systems.md",
+      "quote": "A name such as `@WideContainer` is not built in: make a `StyleQuery` with that name first.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs reference/engine/classes/StyleRule (last_updated 2026-12-18)",
+      "evidence": "The Selector text lists the built-in selectors. WideContainer is not in the list.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ui-systems-vds-08",
+      "file": "references/ui-systems.md",
+      "quote": "Only one `StyleSheet` can apply to a given tree",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs ui/styling.md and reference/engine/classes/StyleRule",
+      "evidence": "\"A StyleLink instance links a StyleSheet and its associated rules to a parent ScreenGui ... Only one StyleSheet can apply to a given tree\". StyleRule.Priority: higher priority values take precedence.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ui-systems-vds-09",
+      "file": "references/ui-systems.md",
+      "quote": "`ShowBehindParent` | `boolean` | `false` masks the shadow behind a transparent parent (default `true`)",
+      "status": "docs",
+      "kind": "fact",
+      "source": "DevForum topic 4934553 (Roblox Staff, update 2026-11-05) and Roblox/creator-docs ui/appearance-modifiers.md and reference/engine/classes/UIShadow",
+      "evidence": "\"now fully released and available to publish in your games\". \"we have removed the Upgraded UIShadows flag\". Limitations: no Path2D, no textures.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-uishadow-beta",
+      "file": "references/ui-systems.md",
+      "quote": "do not rely on them in a published game",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "Upgraded UIShadows: full release on 2026-11-05.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-widecontainer-builtin",
+      "file": "references/ui-systems.md",
+      "quote": "active when the parent container is wide",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "The StyleRule reference does not list it. It is a custom StyleQuery name.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-stylesheet-descendant",
+      "file": "references/ui-systems.md",
+      "quote": "`StyleSheet` must be a descendant of the UI tree it styles",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "A StyleLink in the ScreenGui links a sheet that can be in ReplicatedStorage.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-stylerule-order",
+      "file": "references/ui-systems.md",
+      "quote": "later rules override earlier ones",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "StyleRule.Priority decides: the higher value wins.",
+      "checked": "2026-12-25"
     }
   ]
 }

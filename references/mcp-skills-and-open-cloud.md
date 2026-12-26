@@ -131,7 +131,9 @@ call, limited to what the user enabled. Pass `method`, `endpoint` (a path), and 
 ### Permission Model (Official Docs)
 
 - In Studio 0.751 read `get_permissions` for the experience. The current `rbx-permissions` guide
-  points to **Start Page → Background agents → Permissions**. Changes need user approval.
+  points to **Start Page**, then **Background agents**, then **Permissions**. The docs page (2026-12-18)
+  says to click **MCP** in the bottom-right corner of Studio and open the **MCP Permissions** tab.
+  Changes require user approval.
   `request_permission_change` takes a reason. Its `http_domains` array replaces the entire list.
 - The same settings gate `execute_luau`: `DataStoreService` and `MemoryStoreService` need the
   **Save & load data** scopes (and **Enable Studio Access to API Services** in Game Settings), and
@@ -142,8 +144,9 @@ call, limited to what the user enabled. Pass `method`, `endpoint` (a path), and 
   bring a model in from Blender or another tool, follow `get_roblox_skill("rbx-import-asset")`:
   the importer changes scale, rotation, colours and anchoring, so it records what to expect before
   uploading.
-- **Cannot be granted to MCP at all:** badge scopes, `universe-datastores.control:*`,
-  `universe-datastores.objects:create`, analytics alerts, and every `legacy-*` scope.
+- **Cannot be granted to MCP at all:** `universe-datastores.control:*`,
+  `universe-datastores.objects:create` and analytics alerts. Legacy Open Cloud APIs, such as badges,
+  work when the user enables their scopes (docs page, 2026-12-18).
 
 ### Measured `open_cloud_invoke` Behavior
 
@@ -153,7 +156,7 @@ Measured 2026-11-07 on a published test place, with read-only calls (no write wa
 |---|---|
 | `GET /cloud/v2/universes/<id>` with `scopes: ["universe:read"]`, or with no `scopes` | `200`, with the universe's settings |
 | Same, `scopes: ["universe:reed"]` (a typo) | `Could not acquire an Open Cloud access token: Scope 'universe:reed' has not been granted…`. **A misspelled scope reads exactly like a disabled one** |
-| Same, `scopes: ["legacy-universe.badge:read"]` | The same error: an ungrantable scope looks disabled too |
+| Same, `scopes: ["legacy-universe.badge:read"]` | The same error. The docs page (2026-12-18) says that the user can enable the badge scopes |
 | `endpoint: "https://apis.roblox.com/…"` | `endpoint must be a path starting with /, such as /cloud/v2/universes/123` |
 | `GET /cloud/v2/universes/<id>/data-stores` with `scopes: ["universe-datastores.objects:read"]` | `403 Forbidden`, `Scope not authorized`. The scope probe passes and the call still fails, while the tool's text suggests asking for a grant: this listing needs `universe-datastores.control:*`, which cannot be granted |
 | A `files` path outside an approved folder | Refused before any request: `… is not inside a directory approved for uploads. Ask the creator to add the file's directory…` |

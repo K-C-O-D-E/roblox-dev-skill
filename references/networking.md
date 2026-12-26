@@ -254,8 +254,10 @@ local damage = calcFunc:Invoke(50, 1.5)  --> 75
 > 2. **Metatables are stripped** during copy — OOP objects lose their methods
 > 3. **Cyclic table references cause errors** — tables referencing themselves fail
 > 4. **Large tables have performance cost** — deep-copy is O(n) on table size
-> 5. `BindableEvent:Fire()` executes listeners **synchronously** before returning
->    (unlike `RemoteEvent` which is async across the network boundary)
+> 5. `BindableEvent:Fire()` runs listeners before it returns only when `Workspace.SignalBehavior`
+>    (`NotScriptable`: set it in the Properties window) is `Immediate`. `Default` is the same at this
+>    time. Template places use `Deferred`: the listeners run at the next resumption point, so do
+>    not read a listener's result right after `Fire()`
 >
 > **Preference:** For same-context communication (server-to-server or client-to-client),
 > prefer direct `ModuleScript` method calls over BindableEvents. They avoid the
@@ -441,6 +443,8 @@ every filtered player-text surface drops to one submission per 60 seconds and sh
 Player-editable text others can see (signs, pet names, comments) is not chat only if it is filtered **and**
 rate-limited to one submission per minute per player; filtering alone is not enough, and comments
 may not support replies. Preset phrases from a fixed list and one-way developer text are not chat.
+By May 2027, preset phrases that players can use must go through **Quick Words** and follow the
+preset system guidelines (`chat/quick-words.md`, `chat/preset-system-guidelines.md`).
 
 **Platform-integrated chat** is an opt-in `TextChatService` mode in which Roblox delivers and
 renders chat, and **your code can no longer read what players type**. The docs page says it
@@ -558,12 +562,14 @@ players must reach that server later. `TeleportAsyncResult.ReservedServerAccessC
 these teleports; read `result.PrivateServerId`.
 
 **What Studio 0.746 does with them (2026-11-05):** both fields can be set and read back (a
-non-GUID string is accepted too). The Access Code V2 refusal that 0.745 gave is gone, but Studio
-still cannot complete any teleport: `ReservedServerId` fails `HTTP 403 (Forbidden)`, `VipServerId`
-and a plain `TeleportAsync` fail `Request Context Failure`, and `ReserveServerAsync` fails `HTTP
-403`. A live server was not tested. The 0.746 dump tags `ReserveServerAsync`,
-`ReservedServerAccessCode` and `ShouldReserveServer` `Deprecated`, so use the new fields in new
-code and try them between two places of a **published** game before you ship. The docs say servers
+non-GUID string is accepted too). The Access Code V2 refusal that 0.745 gave is gone. No teleport
+completed in Studio 0.746: `ReservedServerId` failed `HTTP 403 (Forbidden)`, `VipServerId` and a plain
+`TeleportAsync` failed `Request Context Failure`, and `ReserveServerAsync` failed `HTTP 403`.
+**Test** and **Team Test** can run `TeleportAsync` teleports (see below), but a teleport with
+`VipServerId` still fails there. This skill did not run the new modes or a live server.
+The 0.746 dump tags `ReserveServerAsync`, `ReservedServerAccessCode` and `ShouldReserveServer`
+`Deprecated`. Use the new fields in new code, and try them between two places of a **published**
+game before you ship. The docs say servers
 made with access codes keep working, so existing code still runs.
 
 **VIP server access is checked per player at connect time** (*docs*, 2026-11-03): the server's
@@ -593,7 +599,7 @@ local function sendToReservedServer(placeId: number, party: { Player }, reserved
 		return TeleportService:TeleportAsync(placeId, party, options)
 	end)
 	if not ok then
-		-- In Studio 0.746 this is "HTTP 403 (Forbidden)": Studio cannot complete a teleport.
+		-- Studio 0.746 gave "HTTP 403 (Forbidden)" here. Use Test or Team Test in a newer build.
 		warn("Reserved-server teleport failed:", err)
 		return false, id
 	end

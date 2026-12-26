@@ -161,16 +161,6 @@
       "checked": "2026-10-11, engine 0.742.0.7421053"
     },
     {
-      "id": "security-hardening-021",
-      "file": "references/security-hardening.md",
-      "quote": "immediately leaves the game. If the trade completes but their DataStore save fails, they",
-      "status": "advice",
-      "kind": "negative",
-      "source": "",
-      "evidence": "",
-      "checked": ""
-    },
-    {
       "id": "security-hardening-022",
       "file": "references/security-hardening.md",
       "quote": "Implement error handling that **reverts all changes** if any part fails",
@@ -331,46 +321,6 @@
       "checked": "2026-11-05, engine 0.746.0.7461264"
     },
     {
-      "id": "security-hardening-066",
-      "file": "references/security-hardening.md",
-      "quote": "What the guide added on 2026-10-22 (*docs*, not run here: it needs `AuthorityMode = Server`):",
-      "status": "docs",
-      "kind": "number",
-      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) BasePart.yaml, MarketplaceService.yaml, parts/custom-terrain-materials.md, projects/server-authority/index.md",
-      "evidence": "Text as quoted; ExpandedTerrain NotScriptable confirmed in Studio ('is not a valid member of Workspace')",
-      "checked": "2026-10-29, engine 0.745.0.7451137"
-    },
-    {
-      "id": "security-hardening-067",
-      "file": "references/security-hardening.md",
-      "quote": "too, while an unwelded model parented to the character is not; inside a `BindToSimulation`",
-      "status": "docs",
-      "kind": "negative",
-      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) BasePart.yaml, MarketplaceService.yaml, parts/custom-terrain-materials.md, projects/server-authority/index.md",
-      "evidence": "Text as quoted; ExpandedTerrain NotScriptable confirmed in Studio ('is not a valid member of Workspace')",
-      "checked": "2026-10-29, engine 0.745.0.7451137"
-    },
-    {
-      "id": "security-hardening-068",
-      "file": "references/security-hardening.md",
-      "quote": "callback `Instance.new` / `Clone` work but `Destroy()` and re-parenting error, so destroy from",
-      "status": "docs",
-      "kind": "negative",
-      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) BasePart.yaml, MarketplaceService.yaml, parts/custom-terrain-materials.md, projects/server-authority/index.md",
-      "evidence": "Text as quoted; ExpandedTerrain NotScriptable confirmed in Studio ('is not a valid member of Workspace')",
-      "checked": "2026-10-29, engine 0.745.0.7451137"
-    },
-    {
-      "id": "security-hardening-069",
-      "file": "references/security-hardening.md",
-      "quote": "`RunService.PostSimulation`; `Humanoid:EquipTool()` / `UnequipTools()` cannot be called there,",
-      "status": "docs",
-      "kind": "negative",
-      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) BasePart.yaml, MarketplaceService.yaml, parts/custom-terrain-materials.md, projects/server-authority/index.md",
-      "evidence": "Text as quoted; ExpandedTerrain NotScriptable confirmed in Studio ('is not a valid member of Workspace')",
-      "checked": "2026-10-29, engine 0.745.0.7451137"
-    },
-    {
       "id": "security-hardening-070",
       "file": "references/security-hardening.md",
       "quote": "whether an instance is predicted. The parallel `BindToSimulationParallel` is not enabled in 0.745.",
@@ -388,16 +338,6 @@
       "kind": "negative",
       "source": "",
       "evidence": "Security hygiene advice for third-party community assets.",
-      "checked": "2026-12-06"
-    },
-    {
-      "id": "security-hardening-072",
-      "file": "references/security-hardening.md",
-      "quote": "that `Sandboxed = true` does nothing unless `Workspace.SandboxedInstanceMode` (`NotScriptable`)",
-      "status": "dump",
-      "kind": "negative",
-      "source": "0.740-0.749 API dumps + creator-docs",
-      "evidence": "Workspace.SandboxedInstanceMode is NotScriptable; Sandboxed=true has no effect until enabled in Studio Properties.",
       "checked": "2026-12-06"
     },
     {
@@ -549,6 +489,116 @@
       "source": "Roblox/creator-docs reference/engine/classes/GlobalDataStore.md#UpdateAsync",
       "evidence": "Omitting userIds or metadata in the UpdateAsync transform return clears existing associated IDs and metadata.",
       "checked": "2026-11-26, engine 0.748.0.7481526"
+    },
+    {
+      "id": "security-hardening-vds-01",
+      "file": "references/security-hardening.md",
+      "quote": "The guide added these facts on 2026-10-22 (*docs*, not run here: they require `AuthorityMode = Server`).",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) BasePart.yaml, MarketplaceService.yaml, parts/custom-terrain-materials.md, projects/server-authority/index.md",
+      "evidence": "Text as quoted. ExpandedTerrain NotScriptable confirmed in Studio ('is not a valid member of Workspace')",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-vds-02",
+      "file": "references/security-hardening.md",
+      "quote": "An unwelded model parented to the character is not predicted. Inside a `BindToSimulation` callback",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) BasePart.yaml, MarketplaceService.yaml, parts/custom-terrain-materials.md, projects/server-authority/index.md",
+      "evidence": "Text as quoted. ExpandedTerrain NotScriptable confirmed in Studio ('is not a valid member of Workspace')",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-vds-03",
+      "file": "references/security-hardening.md",
+      "quote": "`Instance.new` / `Clone` work, but `Destroy()` and re-parenting error. Destroy from",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) BasePart.yaml, MarketplaceService.yaml, parts/custom-terrain-materials.md, projects/server-authority/index.md",
+      "evidence": "Text as quoted. ExpandedTerrain NotScriptable confirmed in Studio ('is not a valid member of Workspace')",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-vds-04",
+      "file": "references/security-hardening.md",
+      "quote": "`RunService.PostSimulation` instead. You cannot call `Humanoid:EquipTool()` / `UnequipTools()` there,",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) BasePart.yaml, MarketplaceService.yaml, parts/custom-terrain-materials.md, projects/server-authority/index.md",
+      "evidence": "Text as quoted. ExpandedTerrain NotScriptable confirmed in Studio ('is not a valid member of Workspace')",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-vds-05",
+      "file": "references/security-hardening.md",
+      "quote": "but their DataStore save fails due to invalid data, they rejoin with their original items while the other player keeps the traded items",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs scripting/security/client-server-boundary.md (last_updated 2026-12-18)",
+      "evidence": "Quoted verbatim.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "security-hardening-vds-06",
+      "file": "references/security-hardening.md",
+      "quote": "The *Third-party vulnerabilities* page (2026-12-18) gives it as a plan",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4634642 (Roblox Staff, 2026-05-13) and Roblox/creator-docs scripting/security/third-party-vulnerabilities.md (last_updated 2026-12-18)",
+      "evidence": "The 2 sources disagree. Page: \"In the future, we plan to automatically sandbox all assets from the Creator Store\". Staff post: \"when you insert an asset from the Creator Store, Studio will automatically sandbox it\". Banned capabilities: LoadUnownedAsset, LoadAsset, LoadString, CapabilityControl. \"sandboxed assets will not be able to use getfenv /setfenv\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "security-hardening-vds-07",
+      "file": "references/security-hardening.md",
+      "quote": "A staff post says that since 2026-05-13 Studio puts each inserted Creator Store asset in a **sandbox**,",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4634642 (Roblox Staff, 2026-05-13) and Roblox/creator-docs scripting/security/third-party-vulnerabilities.md (last_updated 2026-12-18)",
+      "evidence": "The 2 sources disagree. Page: \"In the future, we plan to automatically sandbox all assets from the Creator Store\". Staff post: \"when you insert an asset from the Creator Store, Studio will automatically sandbox it\". Banned capabilities: LoadUnownedAsset, LoadAsset, LoadString, CapabilityControl. \"sandboxed assets will not be able to use getfenv /setfenv\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "security-hardening-vds-08",
+      "file": "references/security-hardening.md",
+      "quote": "them. It does not replace the review, because the other capabilities still work. The post names only",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4634642 (Roblox Staff, 2026-05-13) and Roblox/creator-docs scripting/security/third-party-vulnerabilities.md (last_updated 2026-12-18)",
+      "evidence": "The 2 sources disagree. Page: \"In the future, we plan to automatically sandbox all assets from the Creator Store\". Staff post: \"when you insert an asset from the Creator Store, Studio will automatically sandbox it\". Banned capabilities: LoadUnownedAsset, LoadAsset, LoadString, CapabilityControl. \"sandboxed assets will not be able to use getfenv /setfenv\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "security-hardening-vds-09",
+      "file": "references/security-hardening.md",
+      "quote": "Your `Sandboxed = true` does nothing unless `Workspace.SandboxedInstanceMode` (`NotScriptable`)",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.740-0.749 API dumps + creator-docs",
+      "evidence": "Workspace.SandboxedInstanceMode is NotScriptable. Sandboxed=true has no effect until enabled in Studio Properties.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "security-hardening-vds-10",
+      "file": "references/security-hardening.md",
+      "quote": "and Tools \"aren't fully supported\" yet.",
+      "status": "docs",
+      "kind": "fact",
+      "source": "Roblox/creator-docs projects/server-authority.md (last_updated 2026-12-18)",
+      "evidence": "The page says that tools \"aren't fully supported\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-tools-quote",
+      "file": "references/security-hardening.md",
+      "quote": "Tools are \"not fully supported\" yet",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "The page says \"aren't fully supported\".",
+      "checked": "2026-12-25"
     }
   ]
 }

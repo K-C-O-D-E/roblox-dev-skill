@@ -231,16 +231,6 @@
       "checked": "2026-12-06"
     },
     {
-      "id": "engine-release-history-203",
-      "file": "references/engine-release-history.md",
-      "quote": "`TeleportOptions.ReservedServerId` / `VipServerId` (in the dump since 0.740); the docs deprecate `TeleportService:ReserveServerAsync` and `TeleportOptions.ReservedServerAccessCode` / `ShouldReserveServer` (2026-10-27) | **The replacement refused in Studio 0.745.** `TeleportAsync` with `ReservedServerId` failed in Studio 0.745 with an Access Code V2 error *(Studio)*. **Update (0.746):** that error is gone and the fields reach the teleport backend, then fail `HTTP 403` / `Request Context Failure`, as every Studio teleport does; the dump tags `ReserveServerAsync` as deprecated; the docs say it keeps working. See `networking.md` → *Teleporting to reserved and VIP servers*",
-      "status": "studio",
-      "kind": "negative",
-      "source": "Studio 0.745 (2026-10-29) & 0.746 (2026-11-05) + 0.746 dump",
-      "evidence": "ReservedServerId failed Access Code V2 in 0.745; in 0.746 reached backend then HTTP 403 in Studio; ReserveServerAsync tagged Deprecated in 0.746 dump.",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "engine-release-history-204",
       "file": "references/engine-release-history.md",
       "quote": "`+RunService:BindToSimulationParallel()` / `BindToAnimationParallel()` (`Basic`) | **Work since 2026-11-07** from a script under an `Actor`; see `parallel-luau-and-profiling.md`. The `RunService` page documents both",
@@ -298,16 +288,6 @@
       "kind": "negative",
       "source": "Studio 0.745 (2026-10-29) & 0.748 (2026-11-23)",
       "evidence": "PhysicsActivitySensor required InternalTest in 0.745 and opened to Basic in 0.748.",
-      "checked": "2026-12-06"
-    },
-    {
-      "id": "engine-release-history-210",
-      "file": "references/engine-release-history.md",
-      "quote": "`ContextActionService:BindAction()` and the related binding methods are \"not recommended for new work and planned for deprecation\" in favour of the Input Action System | **Not deprecated yet**: `BindAction` has no `Deprecated` tag in the 0.745 dump. Write new input code with IAS (`input-action-system.md`); existing CAS code keeps working",
-      "status": "docs",
-      "kind": "negative",
-      "source": "ContextActionService creator-docs (2026-10-22) + 0.745 dump",
-      "evidence": "Docs note BindAction is planned for deprecation while 0.745 dump has no Deprecated tag.",
       "checked": "2026-12-06"
     },
     {
@@ -1211,16 +1191,6 @@
       "checked": "2026-10-17, engine 0.743.0.7431133"
     },
     {
-      "id": "legacy-migration-132",
-      "file": "references/engine-release-history.md",
-      "quote": "Docs only: `Enum.GradientType.Elliptical` and `Conical` are documented now (2026-10-15), behind the **Upgraded UIGradients** Studio beta (`FFlagUpgradedUIGradientsBetaFeature = True` in Studio's published flags) | A LocalScript can set `UIGradient.Type = Enum.GradientType.Elliptical` *(Studio)*. Rendering was not checked. Treat it like any Studio beta: not for a published game until it is released",
-      "status": "studio",
-      "kind": "negative",
-      "source": "playtest Script/LocalScript + execute_luau, Studio 0.743.0.7431133 (place 118652544255235), 2026-10-17; GradientType.yaml, appearance-modifiers.md 2026-10-15; clientsettingscdn PCStudioApp",
-      "evidence": "LocalScript sets Type=Elliptical; BetaAlert 'Upgraded UIGradients' in the guide; FFlagUpgradedUIGradientsBetaFeature=True.",
-      "checked": "2026-10-17, engine 0.743.0.7431133"
-    },
-    {
       "id": "legacy-migration-133",
       "file": "references/engine-release-history.md",
       "quote": "Roblox-internal, not callable by you (*dump only*): `Humanoid.InternalAvatarRulesRootPartSize*` (`Hidden`, `NotScriptable`), `TestCase.Check` / `Require` (`CustomLuaState`), `AdPlacement` now `NotBrowsable`, `Enum.FeatureChannelEncoding` / `FeatureNormalization` / `MetadataFieldType`, `Enum.AssetType.AnimatedImage`, 85 `RobloxScriptSecurity`-only changes | Ignore for game code",
@@ -1228,16 +1198,6 @@
       "kind": "negative",
       "source": "API dumps 0.742.0.7421053 and 0.743.0.7431133 (diff-api-dumps.py)",
       "evidence": "Humanoid.InternalAvatarRulesRootPartSize(+ScalesWithBody) Hidden+NotScriptable; TestCase.Check/Require CustomLuaState; AdPlacement +NotBrowsable; 85 changes suppressed as internal.",
-      "checked": "2026-10-17, engine 0.743.0.7431133"
-    },
-    {
-      "id": "legacy-migration-134",
-      "file": "references/engine-release-history.md",
-      "quote": "`Enum.GradientType` +`Elliptical` (Value 3) — exists at runtime *(Studio)* | New `UIGradient.Type` option. **Update (2026-10-15):** the enum page and the UI guide now document `Elliptical` (radii are half the element's width and height; `Offset` shifts it, `Rotation` rotates its axes), behind the **Upgraded UIGradients** Studio beta; see the 0.743 section",
-      "status": "docs",
-      "kind": "number",
-      "source": "GradientType.yaml (creator-docs 2026-10-15); Studio 0.741 runtime check",
-      "evidence": "Elliptical (Value 3) documented with radii half width/height, Offset shift, Rotation rotates axes, behind Upgraded UIGradients beta.",
       "checked": "2026-10-17, engine 0.743.0.7431133"
     },
     {
@@ -2141,16 +2101,6 @@
       "checked": "2026-11-05, engine 0.746.0.7461264"
     },
     {
-      "id": "legacy-migration-262",
-      "file": "references/engine-release-history.md",
-      "quote": "Studio cannot complete a teleport with the replacement fields (0.745 and 0.746 rows) |",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
-      "evidence": "As above.",
-      "checked": "2026-11-05, engine 0.746.0.7461264"
-    },
-    {
       "id": "legacy-migration-263",
       "file": "references/engine-release-history.md",
       "quote": "but `TeleportAsync` with either one failed in Studio 0.745; see the 0.745 and 0.746 rows.",
@@ -2301,16 +2251,6 @@
       "checked": "2026-11-07, engine 0.746.0.7461269"
     },
     {
-      "id": "legacy-migration-282",
-      "file": "references/engine-release-history.md",
-      "quote": "`+MarketplaceService:GetPassOwnershipAsync(user: Player, gamePassId: int64)` → `Dictionary`, Yields, `AssetRead` capability | **Answers since 2026-11-07,** with `{ Owned, Active }` *(Studio)*; see the re-run of that date. Passing a UserId instead of the `Player` fails with \"Unable to cast value to Object\". There is no docs page. Keep `UserOwnsGamePassAsync(player.UserId, passId)` for now (`monetization.md`)",
-      "status": "studio",
-      "kind": "negative",
-      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
-      "evidence": "Script and execute_luau Server: GetPassOwnershipAsync(player, 1) = {Owned=false, Active=false}; an owned pass = {Owned=true, Active=true}; player.UserId: Unable to cast value to Object. http_get on MarketplaceService.md: no match for the name.",
-      "checked": "2026-11-07, engine 0.746.0.7461269"
-    },
-    {
       "id": "performance-optimization-039",
       "file": "references/engine-release-history.md",
       "quote": "Studio 0.742).",
@@ -2319,6 +2259,96 @@
       "source": "metadata.json 2.16.0 verified_by",
       "evidence": "As 038.",
       "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "engine-release-history-vds-01",
+      "file": "references/engine-release-history.md",
+      "quote": "**`MarketplaceService:GetPassOwnershipAsync(player, passId)`** | **Answers:** `{ Owned = false, Active = false }` for a pass not owned, `{ Owned = true, Active = true }` for an owned one. The Passes page documents it for free trials (from 2026-12-02): `Active` is `true` during a trial too. Not run in a published game. See `monetization.md`",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs production/monetization/passes.md (last_updated 2026-12-18)",
+      "evidence": "The page documents Owned, Active, StartTime and EndTime for free trials from 2026-12-02.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "engine-release-history-vds-02",
+      "file": "references/engine-release-history.md",
+      "quote": "`TeleportOptions.ReservedServerId` / `VipServerId` (in the dump since 0.740). The docs deprecate `TeleportService:ReserveServerAsync` and `TeleportOptions.ReservedServerAccessCode` / `ShouldReserveServer` (2026-10-27) | **The replacement refused in Studio 0.745.** `TeleportAsync` with `ReservedServerId` failed in Studio 0.745 with an Access Code V2 error *(Studio)*. **Update (0.746):** that error is gone. The fields reach the teleport backend, then fail `HTTP 403` / `Request Context Failure`, as each teleport did in that Studio build. The dump tags `ReserveServerAsync` as deprecated. The docs say it keeps working. **Update (docs, 2026-12-18):** **Test** and **Team Test** can run `TeleportAsync`, but `VipServerId` fails there. See `networking.md`, *Teleporting to reserved and VIP servers*",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.745 (2026-10-29) & 0.746 (2026-11-05) + 0.746 dump",
+      "evidence": "ReservedServerId failed Access Code V2 in 0.745. In 0.746 reached backend then HTTP 403 in Studio. ReserveServerAsync tagged Deprecated in 0.746 dump. Page projects/teleport.md (last_updated 2026-12-18): Test and Team Test support TeleportAsync.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "engine-release-history-vds-03",
+      "file": "references/engine-release-history.md",
+      "quote": "**Teleport to private servers** (`projects/teleport-private-servers.md`, new). It describes `TeleportService:ReserveServerAsync`, `TeleportToPrivateServer`, `TeleportOptions.ReservedServerAccessCode` / `ShouldReserveServer` as deprecated. The text of `DataModel.PrivateServerId` says \"VIP server or reserved server\" | See `networking.md`, *Teleporting to reserved and VIP servers*. Studio 0.745 and 0.746 did not complete a teleport with the replacement fields. **Update (docs, 2026-12-18):** **Test** and **Team Test** can run `TeleportAsync`, but `VipServerId` fails there",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403. VipServerId Request Context Failure. Page projects/teleport.md (last_updated 2026-12-18): Test and Team Test support TeleportAsync.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "engine-release-history-vds-04",
+      "file": "references/engine-release-history.md",
+      "quote": "`ContextActionService:BindAction()` and the related binding methods \"aren't recommended for new work and are planned for deprecation\" in favour of the Input Action System | **Not deprecated yet**: `BindAction` has no `Deprecated` tag in the 0.745 dump. Write new input code with IAS (`input-action-system.md`). Existing CAS code keeps working",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs reference/engine/classes/ContextActionService (last_updated 2026-12-18) and API dump 0.751.0.7511605",
+      "evidence": "The reference says that the binding methods \"aren't recommended for new work and are planned for deprecation\". No Deprecated tag in the dump.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "engine-release-history-vds-05",
+      "file": "references/engine-release-history.md",
+      "quote": "**Answers since 2026-11-07,** with `{ Owned, Active }` *(Studio)*. See the re-run of that date.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "Script and execute_luau Server: GetPassOwnershipAsync(player, 1) = {Owned=false, Active=false}. An owned pass = {Owned=true, Active=true}. player.UserId: \"Unable to cast value to Object\". The Passes page (last_updated 2026-12-18) documents Owned, Active, StartTime and EndTime.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "engine-release-history-vds-06",
+      "file": "references/engine-release-history.md",
+      "quote": "Docs only: `Enum.GradientType.Elliptical` and `Conical` are documented (2026-10-15). They were behind the **Upgraded UIGradients** Studio beta (`FFlagUpgradedUIGradientsBetaFeature = True` in Studio's published flags) | A LocalScript can set `UIGradient.Type = Enum.GradientType.Elliptical` *(Studio)*. Rendering was not checked. **Update (2026-10-29):** full release (staff post), so you can publish them",
+      "status": "studio",
+      "kind": "negative",
+      "source": "playtest Script/LocalScript + execute_luau, Studio 0.743.0.7431133 (place 118652544255235), 2026-10-17 and GradientType.yaml, appearance-modifiers.md 2026-10-15 and clientsettingscdn PCStudioApp",
+      "evidence": "LocalScript sets Type=Elliptical. BetaAlert 'Upgraded UIGradients' in the guide. FFlagUpgradedUIGradientsBetaFeature=True. Staff post (DevForum topic 4846594, update 2026-10-29): full release.",
+      "checked": "2026-10-17, engine 0.743.0.7431133"
+    },
+    {
+      "id": "engine-release-history-vds-07",
+      "file": "references/engine-release-history.md",
+      "quote": "`Enum.GradientType` +`Elliptical` (Value 3). It exists at runtime *(Studio)* | New `UIGradient.Type` option. **Update (2026-10-15):** the enum page and the UI guide document `Elliptical`. Its radii are half the element's width and height. `Offset` shifts it, and `Rotation` rotates its axes. **Update (2026-10-29):** full release of the **Upgraded UIGradients** (staff post). See the 0.743 section",
+      "status": "docs",
+      "kind": "number",
+      "source": "GradientType.yaml (creator-docs 2026-10-15) and Studio 0.741 runtime check",
+      "evidence": "Elliptical (Value 3) documented with radii half width/height, Offset shift, Rotation rotates axes, behind Upgraded UIGradients beta. Staff post (DevForum topic 4846594, update 2026-10-29): full release.",
+      "checked": "2026-10-17, engine 0.743.0.7431133"
+    },
+    {
+      "id": "false-gradient-beta",
+      "file": "references/engine-release-history.md",
+      "quote": "Treat it like any Studio beta: not for a published game until it is released",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "Upgraded UIGradients: full release on 2026-10-29 (staff post).",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-studio-teleport",
+      "file": "references/engine-release-history.md",
+      "quote": "Studio cannot complete a teleport with the replacement fields",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "The page projects/teleport.md (2026-12-18) says that Test and Team Test support TeleportAsync.",
+      "checked": "2026-12-25"
     }
   ]
 }

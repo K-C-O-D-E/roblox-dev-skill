@@ -1,9 +1,10 @@
 # Agent Safety Reference — the Agent → Studio Trust Boundary
 
-> **Primary source (re-verified 2026-12-06, Studio 0.749.0.7491426):** https://create.roblox.com/docs/studio/mcp
+> **Primary source (re-verified 2026-12-25):** https://create.roblox.com/docs/studio/mcp
 >
 > Roblox's own warning on that page, quoted in full: *"MCP clients can read and modify content in
-> your open Roblox places. Make sure to only connect clients you trust."*
+> any place you can open in Studio, not only the place you have open. Make sure to only connect
+> clients you trust."*
 
 ## Why this file exists
 

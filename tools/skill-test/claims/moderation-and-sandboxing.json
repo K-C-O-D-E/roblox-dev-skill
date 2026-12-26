@@ -341,16 +341,6 @@
       "checked": "2026-10-11, engine 0.742.0.7421053"
     },
     {
-      "id": "security-hardening-044",
-      "file": "references/moderation-and-sandboxing.md",
-      "quote": "using raw `UserId` values, those IDs will no longer match across games",
-      "status": "docs",
-      "kind": "negative",
-      "source": "DevForum topic 4677155",
-      "evidence": "Cross-game shared moderation will be impacted.",
-      "checked": "2026-10-11, engine 0.742.0.7421053"
-    },
-    {
       "id": "security-hardening-047",
       "file": "references/moderation-and-sandboxing.md",
       "quote": "game, but only in games they first visit after the rollout. The June 2026 roadmap put the",
@@ -378,16 +368,6 @@
       "kind": "number",
       "source": "DevForum topic 4677155",
       "evidence": "No staff post after 2026-09-01 as of 2026-10-11.",
-      "checked": "2026-10-11, engine 0.742.0.7421053"
-    },
-    {
-      "id": "security-hardening-055",
-      "file": "references/moderation-and-sandboxing.md",
-      "quote": "available as a client beta** (official docs, re-read 2026-10-11), and the whole system is **off by",
-      "status": "docs",
-      "kind": "number",
-      "source": "Roblox/creator-docs scripting/capabilities.md (read 2026-10-11)",
-      "evidence": "\"Script capabilities are experimental and available as a client beta.\"",
       "checked": "2026-10-11, engine 0.742.0.7421053"
     },
     {
@@ -539,6 +519,56 @@
       "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) players/users.md (46be165, 2026-10-23); DevForum topic 4677155 posts.json (staff posts: last 2026-09-01; #361)",
       "evidence": "UserId 8935399566, User.Id 1237928291809, User.fromId(UserId).Id 8935399566; page says Player.User.Id equals Player.UserId",
       "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "moderation-and-sandboxing-vds-01",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "Re-checked 2026-12-25: staff plans **ban lists** for 2027-01-29, \"before Scoped User IDs\" (DevForum",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4984348 (Roblox Staff, November 2026)",
+      "evidence": "\"planning to launch ban lists on January 29th, 2027 before Scoped User IDs\". \"we will be sure to communicate updates on Scoped User IDs as we get closer to rollout in January.\" BanAsync receives an optional BanListIds parameter.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "moderation-and-sandboxing-vds-02",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "The post does not say if this is the rollout of the ban lists or of the scoped IDs.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4984348 (Roblox Staff, November 2026)",
+      "evidence": "\"planning to launch ban lists on January 29th, 2027 before Scoped User IDs\". \"we will be sure to communicate updates on Scoped User IDs as we get closer to rollout in January.\" BanAsync receives an optional BanListIds parameter.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "moderation-and-sandboxing-vds-03",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "a Roblox **ban list** (2027-01-29): `BanAsync` receives a `BanListIds` parameter, and one list can ban a",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4984348 (Roblox Staff, November 2026)",
+      "evidence": "\"planning to launch ban lists on January 29th, 2027 before Scoped User IDs\". \"we will be sure to communicate updates on Scoped User IDs as we get closer to rollout in January.\" BanAsync receives an optional BanListIds parameter.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "moderation-and-sandboxing-vds-04",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "available as a client beta** (official docs, re-read 2026-10-11), and your own sandboxes are **off by",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4634642 (Roblox Staff, 2026-05-13) and Roblox/creator-docs scripting/security/third-party-vulnerabilities.md (last_updated 2026-12-18)",
+      "evidence": "The 2 sources disagree. Page: \"In the future, we plan to automatically sandbox all assets from the Creator Store\". Staff post: \"when you insert an asset from the Creator Store, Studio will automatically sandbox it\". Banned capabilities: LoadUnownedAsset, LoadAsset, LoadString, CapabilityControl. \"sandboxed assets will not be able to use getfenv /setfenv\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "moderation-and-sandboxing-vds-05",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "2026-05-13. The documentation gives this only as a plan, so check `Sandboxed` on the scripts. See",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4634642 (Roblox Staff, 2026-05-13) and Roblox/creator-docs scripting/security/third-party-vulnerabilities.md (last_updated 2026-12-18)",
+      "evidence": "The 2 sources disagree. Page: \"In the future, we plan to automatically sandbox all assets from the Creator Store\". Staff post: \"when you insert an asset from the Creator Store, Studio will automatically sandbox it\". Banned capabilities: LoadUnownedAsset, LoadAsset, LoadString, CapabilityControl. \"sandboxed assets will not be able to use getfenv /setfenv\".",
+      "checked": "2026-12-25"
     }
   ]
 }

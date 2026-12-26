@@ -283,8 +283,9 @@ end
 
 ## MemoryStoreService
 
-Temporary, low-latency data storage for cross-server coordination. Data is **not persisted**
-across server restarts — all entries have a TTL (Time-To-Live).
+Temporary, low-latency data storage for cross-server coordination. All servers of the game use the
+same data, so a server restart does not remove it. The data is **not durable**: each entry has a
+TTL (Time-To-Live) and goes away when the TTL ends.
 
 ### Data Structures
 
@@ -325,7 +326,7 @@ end)
 ```
 
 > **Caution:** MemoryStoreService is for **temporary** data only. It is not a
-> replacement for DataStoreService. Data loss is expected on server restarts.
+> replacement for DataStoreService. Expect each entry to go away when its TTL ends.
 
 ---
 
@@ -342,7 +343,7 @@ write overwrites them. The latest version never expires.
 |---|---|
 | `ListVersionsAsync(key, sortDir, minDate?, maxDate?)` | List all versions for a key |
 | `GetVersionAsync(key, version)` | Retrieve a specific version |
-| `RemoveVersionAsync(key, version)` | Delete a specific version |
+| `RemoveVersionAsync(key, version)` | Delete a specific version. **Deprecated**: do not use it in new code |
 
 ```luau
 --!strict
@@ -396,8 +397,10 @@ Total latest version storage limit = 500 MB + 1 MB × lifetime user count
 
 ### Overage Handling
 If storage exceeds the limit, Roblox handles overages **without immediate write failures**:
-- Overages are charged via **Robux deductions** or covered by **Extended Services** subscription
-- No data loss — writes continue working during overage
+- Writes continue during an overage, and Roblox tells the owner about the cost
+- After a **grace period of 2 weeks**, Roblox deducts Robux from the owner of the experience (or of the
+  group). With **Extended Services**, the owner pays with its payment method instead
+- If the owner cannot pay the dues, Roblox **unpublishes** the experience (staff post, 2026-03-09)
 
 ### Notification Thresholds
 Automated notifications are sent at:
@@ -406,17 +409,19 @@ Automated notifications are sent at:
 | **60%** | Info notification |
 | **80%** | Warning notification |
 | **90%** | Critical warning |
-| **100%** | Overage begins, Robux billing starts |
+| **100%** | Overage begins. Robux deductions start after the grace period |
 
 ### Monitoring Dashboard
-Monitor storage usage via **Creator Hub → Data Stores Manager**:
-- Real-time storage consumption per DataStore
-- Access rate monitoring
-- Overage billing visibility
+Two Creator Hub pages show different data:
+- **Configurations**, then **Data stores manager**: total size, storage limit, estimated monthly cost of an
+  overage, and the size and key count of each data store
+- **Monitoring**, then **Data Stores** (the observability dashboard): real-time charts of the request counts
+  and of the use of the limits
 
 > [!TIP]
-> Enable the **Extended Services** free monthly tier for additional capacity
-> without per-overage charges. Opt in via Creator Hub → Subscriptions.
+> **Extended Services** is paid use above the default limits, with no free storage tier. Storage above
+> the limit costs $0.12 per GB each month, and the smallest monthly budget is $0.50 USD (checked
+> 2026-12-25). In Creator Hub, select the game under **Creations**, then **Extended Services**.
 
 ---
 
@@ -434,7 +439,8 @@ player data management. It wraps `DataStoreService` with critical safeguards.
 ### Auto-Save
 - Automatically saves data at regular intervals (default: **300 seconds**)
 - Dramatically reduces DataStore API calls vs manual approaches
-- Saves on `PlayerRemoving` and `game:BindToClose`
+- Saves on `game:BindToClose`. It does **not** listen to `PlayerRemoving`: your code must call
+  `profile:EndSession()` there (see the pattern below)
 
 ### Data Migration
 - Supports schema versioning via `Profile.Data` reconciliation
@@ -574,7 +580,7 @@ DataStore2 was an early community wrapper that introduced:
 Roblox status):
 - Its `OrderedBackups` saving method writes a new key on every save (many DataStore keys)
 - No session locking in its source — vulnerable to data duplication across servers
-- Last commit to its repository: June 2023; it does not use DataStore versioning or metadata
+- Last commit to its repository: March 2023. It does not use DataStore versioning or metadata
 - Roblox's native versioning now covers the backup use case
 
 ### Migration: DataStore2 → ProfileStore
@@ -682,7 +688,7 @@ ProfileStore is the direct successor by the same author (loleris). Key changes:
 | **Load method** | `ProfileStore:LoadProfileAsync()` | `ProfileStore:StartSessionAsync()` |
 | **Release method** | `Profile:Release()` | `Profile:EndSession()` |
 | **Auto-save interval** | 30 seconds | 300 seconds (configurable) |
-| **API style** | Callback-heavy | Promise/session-based |
+| **API style** | Yielding load call and listeners | Yielding session call and signals (`OnSessionEnd`, `OnSave`) |
 | **Reconcile** | `Profile:Reconcile()` | `Profile:Reconcile()` (same) |
 | **Module name** | `ProfileService` | `ProfileStore` |
 

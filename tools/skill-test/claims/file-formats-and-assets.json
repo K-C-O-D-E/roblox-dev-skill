@@ -329,6 +329,76 @@
       "source": "get_roblox_skill(\"rbx-ugc-validation\") in Studio 0.749 (2026-12-06)",
       "evidence": "rbx-ugc-validation forbids editing originals or uploading/publishing and documents out-of-scope asset types (makeup, emotes, animations, classic shirts/pants).",
       "checked": "2026-12-06"
+    },
+    {
+      "id": "file-formats-and-assets-vds-01",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "**Keyboard:** `Cmd+M` (Mac) or `Ctrl+M` (Windows). The Importer page names only **Import** in the **File**",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs studio/importer.md (last_updated 2026-12-18)",
+      "evidence": "The page names only \"From Studio's File menu, select Import\". It names no shortcut.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "file-formats-and-assets-vds-02",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "menu (checked 2026-12-25), so use the menu when the shortcut does nothing",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs studio/importer.md (last_updated 2026-12-18)",
+      "evidence": "The page names only \"From Studio's File menu, select Import\". It names no shortcut.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "file-formats-and-assets-vds-03",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "A copy updates by itself only when its `PackageLink.AutoUpdate` is on, at the time when a place",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs projects/assets/packages.md (last_updated 2026-12-18) and API dump 0.751.0.7511605",
+      "evidence": "\"Auto-update of the package copies will take place when a place is opened in Studio\". \"Once you modify a package instance, its AutoUpdate property becomes disabled\". The default in the dump is false.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "file-formats-and-assets-vds-04",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "Access: **Window**, then **Asset Manager**, or the **Home** tab",
+      "status": "docs",
+      "kind": "fact",
+      "source": "Roblox/creator-docs projects/assets/manager.md (last_updated 2026-12-18)",
+      "evidence": "\"accessible from Studio's Window menu or Home tab\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "file-formats-and-assets-vds-05",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "Reusable asset hierarchies that you can use in many places and experiences",
+      "status": "docs",
+      "kind": "fact",
+      "source": "Roblox/creator-docs projects/assets/packages.md (last_updated 2026-12-18)",
+      "evidence": "Auto-update is an option of each copy (PackageLink.AutoUpdate).",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "file-formats-and-assets-vds-06",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "Access: **Window**, then **Toolbox**, the **Home** tab, or visit",
+      "status": "docs",
+      "kind": "fact",
+      "source": "Roblox/creator-docs projects/assets/toolbox.md (last_updated 2026-12-18)",
+      "evidence": "\"accessible from Studio's Window menu or Home tab toolbar\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-package-all-update",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "All instances of a package update when the source is published",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "Only copies with PackageLink.AutoUpdate on update, when a place opens in Studio.",
+      "checked": "2026-12-25"
     }
   ]
 }

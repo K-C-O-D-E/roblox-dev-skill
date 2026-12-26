@@ -27,7 +27,7 @@ input events everywhere.
 | System | Status (0.749) | Best For |
 |---|---|---|
 | **Input Action System (IAS)** (`InputContext` / `InputAction` / `InputBinding`) | **Recommended for new work** (GA June 2026) | Cross-platform gameplay/UI actions, priority/sinking contexts, rebinding, Server Authority, Character Controller Library |
-| **`ContextActionService` (CAS)** | Not deprecated in 0.749 dump; docs note `BindAction()` and related binding methods are *"not recommended for new work and planned for deprecation"* | Existing codebases; keep working without rushing a rewrite |
+| **`ContextActionService` (CAS)** | Not deprecated in the 0.749 dump. The docs say that `BindAction()` and related binding methods *"aren't recommended for new work and are planned for deprecation"* | Existing codebases. Keep working without rushing a rewrite |
 | **`UserInputService` (UIS)** | Active (not deprecated) | Low-level device queries (`PreferredInput`, `TouchEnabled`, `KeyboardEnabled`), raw pointer/virtual input |
 
 > **It does not deprecate `UserInputService` or remove `ContextActionService`.** Verified against
@@ -199,9 +199,12 @@ valid member of "Enum.KeyCode"`).
 IAS underpins two newer systems:
 
 - **Character Controller Library:** A modular, customizable character movement
-  system built on IAS action definitions. Still a Studio beta (latest update:
-  "[Studio Beta] Expanding the Character Controller Library", 2026-09-10; the guide pages say so
-  too since 2026-11-04: enable it under Beta Features, then in Avatar Settings).
+  system built on IAS action definitions. The guide page (2026-12-18) says that it is
+  "currently in beta" and gives 2 steps. First enable **AvatarAbilities Character Controller Library**
+  under **File**, then **Beta Features**. Then select the library in Avatar Settings. A staff post of
+  2026-04-08 releases the base library for live experiences and names only Avatar Settings.
+  These parts are still a Studio beta: custom abilities (2026-09-10),
+  High-Fidelity Motion (2026-12-08) and object abilities (2026-12-10).
 - **Server Authority:** Moves character state validation to the server; fully released
   2026-07-09, and its official setup requires `PlayerScriptsUseInputActionSystem` to be enabled
   (see `security-hardening.md`).

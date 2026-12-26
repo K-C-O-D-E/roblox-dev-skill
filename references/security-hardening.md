@@ -255,12 +255,12 @@ window, which also sets the other requirements the official page lists
 `PluginOrOpenCloud` (tested 2026-11-05). The others are `NotScriptable`, `RobloxScriptSecurity`
 (`PlayerScriptsUseInputActionSystem` since 0.743) or plugin-only, so a script cannot switch a place over.
 
-What the guide added on 2026-10-22 (*docs*, not run here: it needs `AuthorityMode = Server`):
-prediction covers a whole **assembly**, so a sword welded to a predicted character is predicted
-too, while an unwelded model parented to the character is not; inside a `BindToSimulation`
-callback `Instance.new` / `Clone` work but `Destroy()` and re-parenting error, so destroy from
-`RunService.PostSimulation`; `Humanoid:EquipTool()` / `UnequipTools()` cannot be called there,
-and Tools are "not fully supported" yet; `RunService:GetPredictionStatus()` tells a client
+The guide added these facts on 2026-10-22 (*docs*, not run here: they require `AuthorityMode = Server`).
+Prediction covers a whole **assembly**, so a sword welded to a predicted character is predicted too.
+An unwelded model parented to the character is not predicted. Inside a `BindToSimulation` callback
+`Instance.new` / `Clone` work, but `Destroy()` and re-parenting error. Destroy from
+`RunService.PostSimulation` instead. You cannot call `Humanoid:EquipTool()` / `UnequipTools()` there,
+and Tools "aren't fully supported" yet. `RunService:GetPredictionStatus()` tells a client
 whether an instance is predicted. `BindToSimulationParallel` runs from a script under an `Actor`
 (*tested* 2026-11-07; see [parallel-luau-and-profiling.md](parallel-luau-and-profiling.md)).
 
@@ -441,9 +441,7 @@ end
 
 ### Race Condition Handling (Player Leaving During Trades)
 
-Per Roblox docs: *"A player initiates a trade, sends their item to another player, then
-immediately leaves the game. If the trade completes but their DataStore save fails, they
-rejoin with their original items — resulting in duplication."*
+Per Roblox docs: *"A player initiates a trade, sends their item to another player, then immediately leaves the game. If the trade completes but their DataStore save fails due to invalid data, they rejoin with their original items while the other player keeps the traded items - resulting in duplication."*
 
 Prevention strategies:
 - Validate all data **before** any trade operations begin
@@ -462,16 +460,28 @@ before loading, preventing data corruption from dual-sessions.
 
 ## 8. Third-Party Asset Security
 
-Per Roblox docs: *"Third-party assets from the Creator Store are a common source of
+Per Roblox docs: *"Third-party assets from the Creator Store (Toolbox) are a common source of
 security risks, as they can contain malicious scripts called backdoors."*
+
+2 Roblox sources disagree about an automatic sandbox for these assets:
+- The *Third-party vulnerabilities* page (2026-12-18) gives it as a plan: "In the future, we plan to automatically sandbox all assets from the Creator Store with appropriate Capabilities."
+- A staff post says that since 2026-05-13 Studio puts each inserted Creator Store asset in a **sandbox**,
+  except a short list of trusted assets.
+
+Do not trust the sandbox alone. After you insert an asset, check that `Sandboxed` is on for each of its
+scripts. The staff post says that the sandbox blocks `LoadUnownedAsset`
+(`require(id)`, `LoadAssetAsync`), `LoadAsset`, `LoadString`, `CapabilityControl` and
+`getfenv` / `setfenv`. Studio sandboxes the scripts in the asset, not the `Model` or `Folder` around
+them. It does not replace the review, because the other capabilities still work. The post names only
+assets at the time when you insert them, so check older assets by hand.
 
 **Review checklist before keeping any third-party model or plugin:**
 - **Inspect every script** (`Script`, `LocalScript`, `ModuleScript`) inside inserted assets before running
 - **Watch for obfuscated code**, `require(assetId)` calls, or horizontal whitespace hiding code off-screen
 - **Favor highly rated** community assets, but never treat popularity as a safety guarantee
-- **Sandbox third-party models** with `Sandboxed = true` and minimal `Capabilities` — remembering
-  that `Sandboxed = true` does nothing unless `Workspace.SandboxedInstanceMode` (`NotScriptable`)
-  is flipped to `Experimental` in Studio's Properties window. See
+- **Sandbox third-party models** with `Sandboxed = true` and minimal `Capabilities`.
+  Your `Sandboxed = true` does nothing unless `Workspace.SandboxedInstanceMode` (`NotScriptable`)
+  is set to `Experimental` in Studio's Properties window. See
   [moderation-and-sandboxing.md §5](moderation-and-sandboxing.md#5-script-capabilities--instance-sandboxing)
   for the required capability table and `PluginOrOpenCloud` rules.
 

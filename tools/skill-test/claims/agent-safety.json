@@ -1,16 +1,6 @@
 {
   "claims": [
     {
-      "id": "agent-safety-002",
-      "file": "references/agent-safety.md",
-      "quote": "your open Roblox places. Make sure to only connect clients you trust.\"*",
-      "status": "docs",
-      "kind": "negative",
-      "source": "creator-docs studio/mcp.md",
-      "evidence": "Quoted verbatim.",
-      "checked": "2026-10-11, engine 0.742.0.7421053"
-    },
-    {
       "id": "agent-safety-004",
       "file": "references/agent-safety.md",
       "quote": "etiquette: **agent → Studio**. Here the actor is not an exploiter. It is the agent reading this",
@@ -401,16 +391,6 @@
       "checked": "2026-12-06"
     },
     {
-      "id": "agent-safety-048",
-      "file": "references/agent-safety.md",
-      "quote": "**Primary source (re-verified 2026-12-06, Studio 0.749.0.7491426):** https://create.roblox.com/docs/studio/mcp",
-      "status": "docs",
-      "kind": "number",
-      "source": "create.roblox.com/docs/studio/mcp (2026-12-06)",
-      "evidence": "Primary MCP docs URL re-verified against Studio 0.749.0.7491426 on 2026-12-06.",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "agent-safety-049",
       "file": "references/agent-safety.md",
       "quote": "**Never send user source code, PII, or credentials via `submit_feedback` — and stop if the user",
@@ -569,6 +549,26 @@
       "source": "Studio MCP 0.751.0.7511598",
       "evidence": "Enumerated 50 tools and 21 Roblox skills. Retrieved all 21 guides. Studio MCP guide dated Dec 18 has 33 tool rows.",
       "checked": "2026-12-24"
+    },
+    {
+      "id": "agent-safety-vds-01",
+      "file": "references/agent-safety.md",
+      "quote": "**Primary source (re-verified 2026-12-25):** https://create.roblox.com/docs/studio/mcp",
+      "status": "docs",
+      "kind": "number",
+      "source": "https://create.roblox.com/docs/studio/mcp (last_updated 2026-12-18)",
+      "evidence": "Quoted verbatim: \"MCP clients can read and modify content in any place you can open in Studio, not only the place you have open. Make sure to only connect clients you trust.\"",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "agent-safety-vds-02",
+      "file": "references/agent-safety.md",
+      "quote": "open in Studio, not only the place you have open.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "https://create.roblox.com/docs/studio/mcp (last_updated 2026-12-18)",
+      "evidence": "Quoted verbatim: \"MCP clients can read and modify content in any place you can open in Studio, not only the place you have open. Make sure to only connect clients you trust.\"",
+      "checked": "2026-12-25"
     }
   ]
 }

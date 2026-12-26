@@ -81,16 +81,6 @@
       "checked": "2026-11-07, engine 0.746.0.7461269"
     },
     {
-      "id": "mcp-integration-146",
-      "file": "references/mcp-skills-and-open-cloud.md",
-      "quote": "Same, `scopes: [\"legacy-universe.badge:read\"]` | The same error: an ungrantable scope looks disabled too",
-      "status": "studio",
-      "kind": "negative",
-      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
-      "evidence": "scopes [legacy-universe.badge:read]: Could not acquire an Open Cloud access token: Scope ... has not been granted.",
-      "checked": "2026-11-07, engine 0.746.0.7461269"
-    },
-    {
       "id": "mcp-integration-147",
       "file": "references/mcp-skills-and-open-cloud.md",
       "quote": "`GET /cloud/v2/universes/<id>/data-stores` with `scopes: [\"universe-datastores.objects:read\"]` | `403 Forbidden`, `Scope not authorized`. The scope probe passes and the call still fails, while the tool's text suggests asking for a grant: this listing needs `universe-datastores.control:*`, which cannot be granted",
@@ -511,16 +501,6 @@
       "checked": "2026-12-06"
     },
     {
-      "id": "mcp-skills-and-open-cloud-058",
-      "file": "references/mcp-skills-and-open-cloud.md",
-      "quote": "**Cannot be granted to MCP at all:** badge scopes, `universe-datastores.control:*`,",
-      "status": "docs",
-      "kind": "negative",
-      "source": "create.roblox.com/docs/studio/mcp-open-cloud",
-      "evidence": "Docs list badge scopes and universe-datastores.control:* as ungrantable to MCP.",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "mcp-skills-and-open-cloud-060",
       "file": "references/mcp-skills-and-open-cloud.md",
       "quote": "**Your host has its own gate.** In Claude Code on 2026-11-07, the permission classifier refused",
@@ -599,6 +579,56 @@
       "source": "Studio rbx-permissions + request_permission_change schema",
       "evidence": "get_permissions returned per-experience grants. The guide distinguishes grants from endpoint support. No permissions changed.",
       "checked": "2026-12-24"
+    },
+    {
+      "id": "mcp-skills-and-open-cloud-vds-01",
+      "file": "references/mcp-skills-and-open-cloud.md",
+      "quote": "points to **Start Page**, then **Background agents**, then **Permissions**. The docs page (2026-12-18)",
+      "status": "docs",
+      "kind": "number",
+      "source": "https://create.roblox.com/docs/studio/mcp-open-cloud (last_updated 2026-12-18) and the rbx-permissions guide in Studio 0.751",
+      "evidence": "\"click MCP in the bottom-right corner of Studio, then select the MCP Permissions tab\". The guide gives a different path. This skill did not check in Studio which one is correct.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "mcp-skills-and-open-cloud-vds-02",
+      "file": "references/mcp-skills-and-open-cloud.md",
+      "quote": "**Cannot be granted to MCP at all:** `universe-datastores.control:*`,",
+      "status": "docs",
+      "kind": "negative",
+      "source": "https://create.roblox.com/docs/studio/mcp-open-cloud (last_updated 2026-12-18)",
+      "evidence": "\"can't be granted to an MCP client. These include universe-datastores.control:*, universe-datastores.objects:create, and analytics alerts\". \"Your client can use legacy Open Cloud APIs, such as badges, when you enable their scopes.\"",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "mcp-skills-and-open-cloud-vds-03",
+      "file": "references/mcp-skills-and-open-cloud.md",
+      "quote": "work when the user enables their scopes (docs page, 2026-12-18).",
+      "status": "docs",
+      "kind": "number",
+      "source": "https://create.roblox.com/docs/studio/mcp-open-cloud (last_updated 2026-12-18)",
+      "evidence": "\"can't be granted to an MCP client. These include universe-datastores.control:*, universe-datastores.objects:create, and analytics alerts\". \"Your client can use legacy Open Cloud APIs, such as badges, when you enable their scopes.\"",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "mcp-skills-and-open-cloud-vds-04",
+      "file": "references/mcp-skills-and-open-cloud.md",
+      "quote": "Same, `scopes: [\"legacy-universe.badge:read\"]` | The same error. The docs page (2026-12-18) says that the user can enable the badge scopes",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "scopes [legacy-universe.badge:read]: \"Could not acquire an Open Cloud access token: Scope ... has not been granted.\" The page of 2026-12-18: \"Your client can use legacy Open Cloud APIs, such as badges, when you enable their scopes.\"",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "false-badge-scopes",
+      "file": "references/mcp-skills-and-open-cloud.md",
+      "quote": "every `legacy-*` scope",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "The page says that a client can use legacy APIs, such as badges, when the user enables their scopes.",
+      "checked": "2026-12-25"
     }
   ]
 }

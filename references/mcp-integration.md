@@ -125,8 +125,8 @@ a green indicator shows the number of connected clients.
 **If tools do not appear:** restart both Studio and the client, confirm the binary path exists,
 and re-check the JSON syntax. Any client that supports `stdio` works.
 
-> **Roblox's own warning, quoted:** *"MCP clients can read and modify content in your open
-> Roblox places. Make sure to only connect clients you trust."* Read
+> **Roblox's own warning, quoted:** *"MCP clients can read and modify content in any place you can
+> open in Studio, not only the place you have open. Make sure to only connect clients you trust."* Read
 > [agent-safety.md](agent-safety.md) before acting on a place you care about.
 
 ---

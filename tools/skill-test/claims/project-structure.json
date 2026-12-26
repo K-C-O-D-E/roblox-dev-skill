@@ -199,6 +199,56 @@
       "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
       "evidence": "LocalScript and execute_luau Edit: ConfigService is only available in the game server.",
       "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "project-structure-vds-01",
+      "file": "references/project-structure.md",
+      "quote": "Source: https://create.roblox.com/docs/scripting/sync",
+      "status": "docs",
+      "kind": "fact",
+      "source": "Roblox/creator-docs scripting/sync.md (last_updated 2026-12-18)",
+      "evidence": "Set up Script Sync, Limits, Key tips and Sync rules sections of the page.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "project-structure-vds-02",
+      "file": "references/project-structure.md",
+      "quote": "In the Explorer, right-click a folder and select **Script Sync**, then **Sync with Directory…**",
+      "status": "docs",
+      "kind": "fact",
+      "source": "Roblox/creator-docs scripting/sync.md (last_updated 2026-12-18)",
+      "evidence": "Set up Script Sync, Limits, Key tips and Sync rules sections of the page.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "project-structure-vds-03",
+      "file": "references/project-structure.md",
+      "quote": "`.legacy.luau` and `.plugin.luau` are a `Script` with that run context, and `.luau` is a `ModuleScript`.",
+      "status": "docs",
+      "kind": "fact",
+      "source": "Roblox/creator-docs scripting/sync.md (last_updated 2026-12-18)",
+      "evidence": "Set up Script Sync, Limits, Key tips and Sync rules sections of the page.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-scriptsync-menu",
+      "file": "references/project-structure.md",
+      "quote": "Enable Script Sync",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "The page says: right-click a folder in the Explorer, then Script Sync, then Sync with Directory.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "false-scriptsync-extensions",
+      "file": "references/project-structure.md",
+      "quote": "Files without these extensions are treated",
+      "status": "false",
+      "kind": "regression",
+      "source": "",
+      "evidence": "`.client.luau` is a Script with the Client run context, and `.local.luau` is a LocalScript.",
+      "checked": "2026-12-25"
     }
   ]
 }

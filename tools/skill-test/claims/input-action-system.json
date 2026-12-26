@@ -41,16 +41,6 @@
       "checked": "2026-12-06"
     },
     {
-      "id": "input-action-system-021",
-      "file": "references/input-action-system.md",
-      "quote": "**`ContextActionService` (CAS)** | Not deprecated in 0.749 dump; docs note `BindAction()` and related binding methods are *\"not recommended for new work and planned for deprecation\"* | Existing codebases; keep working without rushing a rewrite",
-      "status": "dump",
-      "kind": "negative",
-      "source": "0.749.0.7491426 API dump + ContextActionService creator-docs",
-      "evidence": "ContextActionService has no Deprecated tag in the 0.749 dump; docs state BindAction is not recommended for new work and planned for deprecation.",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "input-action-system-022",
       "file": "references/input-action-system.md",
       "quote": "**`UserInputService` (UIS)** | Active (not deprecated) | Low-level device queries (`PreferredInput`, `TouchEnabled`, `KeyboardEnabled`), raw pointer/virtual input",
@@ -271,26 +261,6 @@
       "checked": "2026-10-21, engine 0.743.0.7431133"
     },
     {
-      "id": "project-structure-038",
-      "file": "references/input-action-system.md",
-      "quote": "\"[Studio Beta] Expanding the Character Controller Library\", 2026-09-10; the guide pages say so",
-      "status": "docs",
-      "kind": "number",
-      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
-      "evidence": "characters/character-controller-library pages in a47045f: BetaAlert \"AvatarAbilities Character Controller Library\"; includes/studio/character-controller.md.",
-      "checked": "2026-11-05, engine 0.746.0.7461264"
-    },
-    {
-      "id": "project-structure-039",
-      "file": "references/input-action-system.md",
-      "quote": "too since 2026-11-04: enable it under Beta Features, then in Avatar Settings).",
-      "status": "docs",
-      "kind": "number",
-      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
-      "evidence": "characters/character-controller-library pages in a47045f: BetaAlert \"AvatarAbilities Character Controller Library\"; includes/studio/character-controller.md.",
-      "checked": "2026-11-05, engine 0.746.0.7461264"
-    },
-    {
       "id": "project-structure-040",
       "file": "references/input-action-system.md",
       "quote": "Measured 2026-11-07 (Studio 0.746.0.7461269) with one context per location, a Bool action in each, and",
@@ -329,6 +299,56 @@
       "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
       "evidence": "execute_luau: Instance.new(\"InputContext\").Priority 1000; Enum.KeyCode.MouseButton1 errors with this text; MouseLeftButton valid.",
       "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "input-action-system-vds-01",
+      "file": "references/input-action-system.md",
+      "quote": "related binding methods *\"aren't recommended for new work and are planned for deprecation\"*",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs reference/engine/classes/ContextActionService (last_updated 2026-12-18) and API dump 0.751.0.7511605",
+      "evidence": "ContextActionService has no Deprecated tag in the dump. The reference says that the binding methods \"aren't recommended for new work and are planned for deprecation\".",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "input-action-system-vds-02",
+      "file": "references/input-action-system.md",
+      "quote": "system built on IAS action definitions. The guide page (2026-12-18) says that it is",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topics 4565267 (Roblox Staff, 2026-04-08), 4863739 (2026-09-10), 5023799 (2026-12-08), 5026502 (2026-12-10) and Roblox/creator-docs characters/character-controller-library.md",
+      "evidence": "\"we are officially releasing the Character Controller Library for use in live experiences\". The guide says: \"The CCL is currently in beta. Enable it through\" File, Beta Features, AvatarAbilities Character Controller Library. The 3 later posts are Studio Beta posts.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "input-action-system-vds-03",
+      "file": "references/input-action-system.md",
+      "quote": "2026-04-08 releases the base library for live experiences and names only Avatar Settings.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topics 4565267 (Roblox Staff, 2026-04-08), 4863739 (2026-09-10), 5023799 (2026-12-08), 5026502 (2026-12-10) and Roblox/creator-docs characters/character-controller-library.md",
+      "evidence": "\"we are officially releasing the Character Controller Library for use in live experiences\". The guide says: \"The CCL is currently in beta. Enable it through\" File, Beta Features, AvatarAbilities Character Controller Library. The 3 later posts are Studio Beta posts.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "input-action-system-vds-04",
+      "file": "references/input-action-system.md",
+      "quote": "These parts are still a Studio beta: custom abilities (2026-09-10),",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topics 4565267 (Roblox Staff, 2026-04-08), 4863739 (2026-09-10), 5023799 (2026-12-08), 5026502 (2026-12-10) and Roblox/creator-docs characters/character-controller-library.md",
+      "evidence": "\"we are officially releasing the Character Controller Library for use in live experiences\". The guide says: \"The CCL is currently in beta. Enable it through\" File, Beta Features, AvatarAbilities Character Controller Library. The 3 later posts are Studio Beta posts.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "input-action-system-vds-05",
+      "file": "references/input-action-system.md",
+      "quote": "High-Fidelity Motion (2026-12-08) and object abilities (2026-12-10).",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topics 4565267 (Roblox Staff, 2026-04-08), 4863739 (2026-09-10), 5023799 (2026-12-08), 5026502 (2026-12-10) and Roblox/creator-docs characters/character-controller-library.md",
+      "evidence": "\"we are officially releasing the Character Controller Library for use in live experiences\". The guide says: \"The CCL is currently in beta. Enable it through\" File, Beta Features, AvatarAbilities Character Controller Library. The 3 later posts are Studio Beta posts.",
+      "checked": "2026-12-25"
     }
   ]
 }
